@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { extractSubdomain, SLUG_TO_SUBDOMAIN } from '@/lib/domain';
+import { extractSubdomain, getPublicOrigin, SLUG_TO_SUBDOMAIN } from '@/lib/domain';
 import type { SchoolSlug } from '@/lib/domain';
 import { verifyAndDecodeToken, SESSION_COOKIE_NAME } from '@/lib/session';
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
@@ -66,8 +66,10 @@ function applySecurityHeaders(res: NextResponse, req: NextRequest): NextResponse
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const rawHost = request.headers.get('host') || 'localhost:3000';
+  const rawHost = request.headers.get('x-forwarded-host')?.split(',')[0].trim() || request.headers.get('host') || 'localhost:3000';
   const host = isAllowedHost(rawHost) ? rawHost : 'alafiyah.id';
+  const publicOrigin = getPublicOrigin(request.headers);
+  const publicProto = publicOrigin.startsWith('http://') ? 'http:' : 'https:';
   const subdomain = extractSubdomain(host);
 
   // ─── 0. API Security Layer (CORS, CSRF, & Rate Limiting) ─────────────────
@@ -193,22 +195,17 @@ export function proxy(request: NextRequest) {
 
     // If visitor lands on /tk while already on tk subdomain, clean up URL to /
     if (pathname === `/${subdomain}`) {
-      const url = request.nextUrl.clone();
-      url.pathname = '/';
-      return NextResponse.redirect(url);
+      const redirectUrl = new URL(`/${request.nextUrl.search}`, publicOrigin);
+      return NextResponse.redirect(redirectUrl);
     }
 
     // Redirect /ppdb routes on school subdomains to proper /spmb paths
     // Prevents falling back to root /ppdb/daftar which is SDIT-specific
     if (pathname === '/ppdb' || pathname.startsWith('/ppdb/')) {
-      const url = request.nextUrl.clone();
       const subpath = pathname.replace(/^\/ppdb/, '');
-      if (subdomain === 'tk') {
-        url.pathname = '/';
-      } else {
-        url.pathname = `/spmb${subpath}`;
-      }
-      return NextResponse.redirect(url);
+      const targetPath = subdomain === 'tk' ? '/' : `/spmb${subpath}`;
+      const redirectUrl = new URL(`${targetPath}${request.nextUrl.search}`, publicOrigin);
+      return NextResponse.redirect(redirectUrl);
     }
 
     // Rewrite clean school subpaths on subdomain (e.g. smpit.alafiyah.id/profil -> /smp/profil)
@@ -224,15 +221,14 @@ export function proxy(request: NextRequest) {
     if (pathname === '/tk' || pathname === '/sd' || pathname === '/smp') {
       const targetSlug = pathname.slice(1) as SchoolSlug;
       const targetSub = SLUG_TO_SUBDOMAIN[targetSlug] || targetSlug;
-      const url = request.nextUrl.clone();
       const [hostname, port] = host.split(':');
-      const portSuffix = port ? `:${port}` : '';
+      const isLocal = hostname === 'localhost' || hostname.endsWith('.localhost');
+      const portSuffix = isLocal && port ? `:${port}` : '';
       const parts = hostname.split('.');
       const rootDomain = parts.slice(1).join('.');
       if (ALLOWED_ROOT_HOSTS.some((a) => rootDomain.endsWith(a))) {
-        url.host = `${targetSub}.${rootDomain}${portSuffix}`;
-        url.pathname = '/';
-        return NextResponse.redirect(url);
+        const targetOrigin = `${publicProto}//${targetSub}.${rootDomain}${portSuffix}`;
+        return NextResponse.redirect(new URL(`/${request.nextUrl.search}`, targetOrigin));
       }
     }
   } else {
@@ -246,15 +242,14 @@ export function proxy(request: NextRequest) {
 
     // Legacy link /ppdb/daftar?school=smp -> dedicated SMP IT form (never the SDIT form)
     if (pathname === '/ppdb/daftar' && request.nextUrl.searchParams.get('school')?.toLowerCase() === 'smp') {
-      const url = request.nextUrl.clone();
-      url.searchParams.delete('school');
+      const searchParams = new URLSearchParams(request.nextUrl.searchParams);
+      searchParams.delete('school');
+      const qs = searchParams.toString() ? `?${searchParams.toString()}` : '';
       if (supportsSubdomains) {
-        url.host = buildSchoolHost(host, 'smp');
-        url.pathname = '/spmb/daftar';
-      } else {
-        url.pathname = '/smp/spmb/daftar';
+        const targetOrigin = `${publicProto}//${buildSchoolHost(hostname, 'smp')}`;
+        return NextResponse.redirect(new URL(`/spmb/daftar${qs}`, targetOrigin));
       }
-      return NextResponse.redirect(url);
+      return NextResponse.redirect(new URL(`/smp/spmb/daftar${qs}`, publicOrigin));
     }
 
     if (supportsSubdomains) {
@@ -264,10 +259,8 @@ export function proxy(request: NextRequest) {
         const restPath = rest.length ? `/${rest.join('/')}` : '/';
         // Only redirect paths the subdomain can serve; anything else (icons, assets) stays path-based
         if (restPath === '/' || isSchoolSubpath(restPath)) {
-          const url = request.nextUrl.clone();
-          url.host = buildSchoolHost(host, slug);
-          url.pathname = restPath;
-          return NextResponse.redirect(url);
+          const targetOrigin = `${publicProto}//${buildSchoolHost(hostname, slug)}`;
+          return NextResponse.redirect(new URL(`${restPath}${request.nextUrl.search}`, targetOrigin));
         }
       }
     }
@@ -294,7 +287,7 @@ export function proxy(request: NextRequest) {
 
   // ─── 3. Page Route Protection ──────────────────────────────────────────────
   if (pathname === '/affiliate/daftar') {
-    return NextResponse.redirect(new URL('/affiliate/register', request.url));
+    return NextResponse.redirect(new URL('/affiliate/register', publicOrigin));
   }
 
   const isPublicPage =
@@ -324,7 +317,7 @@ export function proxy(request: NextRequest) {
 
   if (!isPublicPage) {
     if (!session) {
-      const loginUrl = new URL('/login', request.url);
+      const loginUrl = new URL('/login', publicOrigin);
       loginUrl.searchParams.set('callbackUrl', pathname);
       return NextResponse.redirect(loginUrl);
     }
@@ -332,7 +325,7 @@ export function proxy(request: NextRequest) {
     // Multi-tenant authorization boundary checks
     if (session.role === 'FINANCE' && session.schoolSlug && session.schoolSlug !== 'foundation') {
       if (pathname.startsWith('/admin/') && !pathname.startsWith(`/admin/${session.schoolSlug}`)) {
-        return NextResponse.redirect(new URL(`/admin/${session.schoolSlug}/finance`, request.url));
+        return NextResponse.redirect(new URL(`/admin/${session.schoolSlug}/finance`, publicOrigin));
       }
     }
 
@@ -342,7 +335,7 @@ export function proxy(request: NextRequest) {
       session.role !== 'ADMIN_TK' &&
       session.role !== 'FINANCE'
     ) {
-      return NextResponse.redirect(new URL('/login?unauthorized=1', request.url));
+      return NextResponse.redirect(new URL('/login?unauthorized=1', publicOrigin));
     }
     if (
       pathname.startsWith('/admin/sd') &&
@@ -351,7 +344,7 @@ export function proxy(request: NextRequest) {
       session.role !== 'PPDB_OFFICER' &&
       session.role !== 'FINANCE'
     ) {
-      return NextResponse.redirect(new URL('/login?unauthorized=1', request.url));
+      return NextResponse.redirect(new URL('/login?unauthorized=1', publicOrigin));
     }
     if (
       pathname.startsWith('/admin/smp') &&
@@ -359,14 +352,14 @@ export function proxy(request: NextRequest) {
       session.role !== 'ADMIN_SMP' &&
       session.role !== 'FINANCE'
     ) {
-      return NextResponse.redirect(new URL('/login?unauthorized=1', request.url));
+      return NextResponse.redirect(new URL('/login?unauthorized=1', publicOrigin));
     }
     if (
       pathname.startsWith('/admin/foundation') &&
       session.role !== 'SUPERADMIN' &&
       (session.role !== 'FINANCE' || !!session.schoolSlug)
     ) {
-      return NextResponse.redirect(new URL('/login?unauthorized=1', request.url));
+      return NextResponse.redirect(new URL('/login?unauthorized=1', publicOrigin));
     }
   }
 

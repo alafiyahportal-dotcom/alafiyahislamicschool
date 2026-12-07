@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { extractSubdomain, SchoolSlug } from '@/lib/domain';
+import { extractSubdomain, getPublicOrigin, SchoolSlug } from '@/lib/domain';
 import { recordAffiliateClick } from '@/services/affiliate-clicks.service';
 
 export async function GET(
@@ -107,7 +107,13 @@ export async function GET(
     console.error('Failed to record affiliate click in /ref route:', err);
   }
 
-  const redirectUrl = new URL(`${targetPath}?ref=${encodeURIComponent(referralCode)}&tracked=1`, request.url);
+  const publicOrigin = getPublicOrigin(request.headers);
+  const effectiveTargetPath =
+    detectedSubdomain && targetPath === `/${detectedSubdomain}` ? '/' : targetPath;
+  const redirectUrl = new URL(
+    `${effectiveTargetPath}?ref=${encodeURIComponent(referralCode)}&tracked=1`,
+    publicOrigin
+  );
   const response = NextResponse.redirect(redirectUrl);
 
   const hostname = host.split(':')[0].toLowerCase();

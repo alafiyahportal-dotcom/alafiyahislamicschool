@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { parseNewsMedia } from '@/lib/news-media';
+import { getPublicOrigin } from '@/lib/domain';
 
 export async function GET(
   request: NextRequest,
@@ -22,7 +23,7 @@ export async function GET(
       });
 
       if (!post || !post.coverImage) {
-        return NextResponse.redirect(new URL('/images/sd-activity-classroom-6b.jpg', request.url));
+        return NextResponse.redirect(new URL('/images/sd-activity-classroom-6b.jpg', getPublicOrigin(request.headers)));
       }
 
       return serveMediaUrlOrDataUri(post.coverImage.trim(), request);
@@ -78,6 +79,6 @@ function serveMediaUrlOrDataUri(rawUrl: string, request: NextRequest): NextRespo
     return NextResponse.redirect(rawUrl);
   }
 
-  return NextResponse.redirect(new URL(rawUrl.startsWith('/') ? rawUrl : `/${rawUrl}`, request.url));
+  return NextResponse.redirect(new URL(rawUrl.startsWith('/') ? rawUrl : `/${rawUrl}`, getPublicOrigin(request.headers)));
 }
 

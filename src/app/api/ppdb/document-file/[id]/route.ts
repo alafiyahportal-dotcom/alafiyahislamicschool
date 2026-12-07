@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { getPublicOrigin } from '@/lib/domain';
 import { readFile } from 'fs/promises';
 import path from 'path';
 
@@ -89,7 +90,7 @@ export async function GET(
       return NextResponse.redirect(rawUrl);
     }
 
-    return NextResponse.redirect(new URL(rawUrl.startsWith('/') ? rawUrl : `/${rawUrl}`, request.url));
+    return NextResponse.redirect(new URL(rawUrl.startsWith('/') ? rawUrl : `/${rawUrl}`, getPublicOrigin(request.headers)));
   } catch (error) {
     console.error('Error streaming PPDB document:', error);
     return new NextResponse('Gagal memuat dokumen', { status: 500 });

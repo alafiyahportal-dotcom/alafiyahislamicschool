@@ -138,3 +138,29 @@ export function getSchoolUrl(slug: SchoolSlug | 'foundation', path: string = '')
   const targetSub = SLUG_TO_SUBDOMAIN[slug] || slug;
   return `${protocol}//${targetSub}.${envRoot}${normalizedPath || '/'}`;
 }
+
+/**
+ * Resolves the true public origin (protocol + host) behind reverse proxies like Nginx.
+ * Prevents Next.js behind `proxy_pass http://127.0.0.1:3000` from leaking `localhost:3000`
+ * or `:3000` in 307/308 `Location` redirect headers.
+ */
+export function getPublicOrigin(headers: Headers): string {
+  const forwardedHost = headers.get('x-forwarded-host')?.split(',')[0].trim();
+  const rawHost = forwardedHost || headers.get('host') || 'alafiyah.id';
+  const [rawHostname, port] = rawHost.split(':');
+  const hostname = rawHostname.toLowerCase();
+  const isLocal =
+    hostname === 'localhost' ||
+    hostname === '127.0.0.1' ||
+    hostname.endsWith('.localhost');
+
+  const forwardedProto = headers.get('x-forwarded-proto')?.split(',')[0].trim().toLowerCase();
+  const proto = forwardedProto === 'http' || forwardedProto === 'https'
+    ? forwardedProto
+    : isLocal
+      ? 'http'
+      : 'https';
+
+  const cleanHost = isLocal && port ? `${hostname}:${port}` : hostname;
+  return `${proto}://${cleanHost}`;
+}
