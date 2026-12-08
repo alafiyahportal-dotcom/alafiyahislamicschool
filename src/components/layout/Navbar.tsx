@@ -151,8 +151,8 @@ export default function Navbar({
           title: 'TKIT AL-AFIYAH',
           subtitle: 'LOVE - FAITH - GROW',
           homeUrl: getUnitHomeUrl('tk'),
-          ppdbLink: '/tk/spmb',
-          ctaText: 'Info SPMB',
+          ppdbLink: '/tk/spmb/daftar',
+          ctaText: 'DAFTAR',
           secondaryLogoUrl: '/images/ypib-logo.png',
           logoUrl: '/images/tk-logo.png',
         };
@@ -298,7 +298,8 @@ export default function Navbar({
       items: activeSlug === 'tk'
         ? [
             { label: 'Informasi & Biaya Awal Masuk', href: '/tk/spmb' },
-            { label: 'Syarat Pendaftaran', href: '/tk/spmb#syarat' },
+            { label: 'Formulir Pendaftaran Online', href: '/tk/spmb/daftar' },
+            { label: 'Cek Status Pendaftaran', href: '/tk/spmb/cek-status' },
             { label: 'Brosur Resmi SPMB', href: '/tk/spmb#brosur' },
           ]
         : [
@@ -345,7 +346,7 @@ export default function Navbar({
   // Quick search items for modal
   const searchablePages = [
     { title: `Pendaftaran PPDB ${activeSlug ? activeSlug.toUpperCase() + ' IT' : '2027/2028'}`, url: brandConfig.ppdbLink, cat: 'PPDB' },
-    { title: 'Cek Status Berkas Pendaftar', url: activeSlug === 'sd' ? '/sd/spmb/cek-status' : activeSlug === 'smp' ? '/smp/spmb/cek-status' : (activeSlug ? `/ppdb/cek-status?school=${activeSlug}` : '/ppdb/cek-status'), cat: 'PPDB' },
+    { title: 'Cek Status Berkas Pendaftar', url: activeSlug === 'sd' ? '/sd/spmb/cek-status' : activeSlug === 'smp' ? '/smp/spmb/cek-status' : activeSlug === 'tk' ? '/tk/spmb/cek-status' : '/ppdb/cek-status', cat: 'PPDB' },
     { title: 'Pengumuman Kelulusan Murid', url: '/ppdb/pengumuman', cat: 'PPDB' },
     { title: 'Profil Yayasan Pendidikan Imam Bonjol', url: '/profil', cat: 'Profil' },
     ...(!activeSlug

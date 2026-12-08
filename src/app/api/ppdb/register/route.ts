@@ -57,45 +57,48 @@ export async function POST(request: NextRequest) {
     }
 
     // 2. Check referral code (from body or fallback to cookies/referer)
+    // TKIT Al-Afiyah does not have an affiliate program, so skip referral tracking for 'tk'.
     let affiliateId: string | null = null;
-    let effectiveRefCode = typeof referralCode === 'string' ? referralCode.trim() : '';
+    if (school.slug !== 'tk') {
+      let effectiveRefCode = typeof referralCode === 'string' ? referralCode.trim() : '';
 
-    if (!effectiveRefCode) {
-      effectiveRefCode = request.cookies.get('alafiyah_ref_code')?.value?.trim() || '';
-    }
-    if (!effectiveRefCode) {
-      effectiveRefCode = request.cookies.get('alafiyah_affiliate_ref')?.value?.trim() || '';
-    }
-    if (!effectiveRefCode) {
-      const rawJson = request.cookies.get('alafiyah_ref')?.value;
-      if (rawJson) {
-        try {
-          const parsed = JSON.parse(decodeURIComponent(rawJson));
-          effectiveRefCode = parsed.referralCode?.trim() || '';
-        } catch {}
+      if (!effectiveRefCode) {
+        effectiveRefCode = request.cookies.get('alafiyah_ref_code')?.value?.trim() || '';
       }
-    }
-    if (!effectiveRefCode) {
-      const referer = request.headers.get('referer');
-      if (referer) {
-        try {
-          const refUrl = new URL(referer);
-          effectiveRefCode = refUrl.searchParams.get('ref')?.trim() || refUrl.searchParams.get('referral')?.trim() || '';
-        } catch {}
+      if (!effectiveRefCode) {
+        effectiveRefCode = request.cookies.get('alafiyah_affiliate_ref')?.value?.trim() || '';
       }
-    }
+      if (!effectiveRefCode) {
+        const rawJson = request.cookies.get('alafiyah_ref')?.value;
+        if (rawJson) {
+          try {
+            const parsed = JSON.parse(decodeURIComponent(rawJson));
+            effectiveRefCode = parsed.referralCode?.trim() || '';
+          } catch {}
+        }
+      }
+      if (!effectiveRefCode) {
+        const referer = request.headers.get('referer');
+        if (referer) {
+          try {
+            const refUrl = new URL(referer);
+            effectiveRefCode = refUrl.searchParams.get('ref')?.trim() || refUrl.searchParams.get('referral')?.trim() || '';
+          } catch {}
+        }
+      }
 
-    if (effectiveRefCode) {
-      const affiliate = await prisma.affiliateProfile.findFirst({
-        where: {
-          OR: [
-            { referralCode: effectiveRefCode.toUpperCase() },
-            { customSlug: effectiveRefCode.toLowerCase() },
-          ],
-        },
-      });
-      if (affiliate) {
-        affiliateId = affiliate.id;
+      if (effectiveRefCode) {
+        const affiliate = await prisma.affiliateProfile.findFirst({
+          where: {
+            OR: [
+              { referralCode: effectiveRefCode.toUpperCase() },
+              { customSlug: effectiveRefCode.toLowerCase() },
+            ],
+          },
+        });
+        if (affiliate) {
+          affiliateId = affiliate.id;
+        }
       }
     }
 
@@ -132,16 +135,23 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    // 5. Create Documents if any (or ensure 4 default document slots exist so Portal/Admin can upload/verify)
-    const docsToCreate =
-      Array.isArray(uploadedDocs) && uploadedDocs.length > 0
-        ? uploadedDocs
+    // 5. Create Documents if any (or ensure default document slots exist so Portal/Admin can upload/verify)
+    const defaultDocs =
+      school.slug === 'tk'
+        ? [
+            { docType: 'AKTA', fileName: 'Belum Diunggah (FC Akta Kelahiran)', fileUrl: 'DEFERRED' },
+            { docType: 'KK', fileName: 'Belum Diunggah (FC Kartu Keluarga)', fileUrl: 'DEFERRED' },
+            { docType: 'FOTO', fileName: 'Belum Diunggah (Pas Foto 3x4)', fileUrl: 'DEFERRED' },
+          ]
         : [
             { docType: 'IJAZAH', fileName: 'Belum Diunggah (Ijazah / SKL)', fileUrl: 'DEFERRED' },
             { docType: 'FOTO', fileName: 'Belum Diunggah (Pas Foto 3x4)', fileUrl: 'DEFERRED' },
             { docType: 'AKTA', fileName: 'Belum Diunggah (Akta Kelahiran)', fileUrl: 'DEFERRED' },
             { docType: 'KK', fileName: 'Belum Diunggah (Kartu Keluarga)', fileUrl: 'DEFERRED' },
           ];
+
+    const docsToCreate =
+      Array.isArray(uploadedDocs) && uploadedDocs.length > 0 ? uploadedDocs : defaultDocs;
 
     for (const doc of docsToCreate) {
       await prisma.pPDBDocument.create({

@@ -27,17 +27,33 @@ export default function TkSpmbPage() {
       <Navbar schoolSlug="tk" schoolName="TKIT Al-Afiyah" transparentAtTop={false} />
       <main className="flex-1 pt-16 sm:pt-20">
         <section className="bg-[#0C4A6E] text-white py-8 sm:py-10 border-b-4 border-[#e5a93b]">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center gap-1.5 text-xs text-sky-100/80 mb-1.5">
-              <Link href="/tk" className="hover:text-[#e5a93b] transition-colors">
-                Beranda TK IT
-              </Link>
-              <ChevronRight className="w-3.5 h-3.5 text-[#e5a93b]" />
-              <span className="text-[#e5a93b] font-semibold">SPMB &amp; Biaya</span>
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-1.5 text-xs text-sky-100/80 mb-1.5">
+                <Link href="/tk" className="hover:text-[#e5a93b] transition-colors">
+                  Beranda TKIT
+                </Link>
+                <ChevronRight className="w-3.5 h-3.5 text-[#e5a93b]" />
+                <span className="text-[#e5a93b] font-semibold">SPMB &amp; Biaya</span>
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                SPMB TKIT Al-Afiyah Majalengka ({TK_CONTACT.academicYear})
+              </h1>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              SPMB TKIT Al-Afiyah Majalengka ({TK_CONTACT.academicYear})
-            </h1>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <Link
+                href="/tk/spmb/daftar"
+                className="px-4 py-2.5 rounded-xs bg-[#e5a93b] hover:bg-[#d4962a] text-slate-950 text-xs font-extrabold uppercase tracking-wider transition-colors"
+              >
+                Isi Formulir Online
+              </Link>
+              <Link
+                href="/tk/spmb/cek-status"
+                className="px-4 py-2.5 rounded-xs bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs font-bold transition-colors"
+              >
+                Cek Status
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -102,19 +118,25 @@ export default function TkSpmbPage() {
                 </ol>
 
                 <div className="pt-4 flex flex-wrap gap-3">
+                  <Link
+                    href="/tk/spmb/daftar"
+                    className="inline-flex items-center justify-center px-5 py-3 rounded-sm bg-[#0C4A6E] hover:bg-[#073B5C] text-white text-xs font-extrabold uppercase tracking-wider transition"
+                  >
+                    Isi Formulir Pendaftaran Online
+                  </Link>
                   <a
                     href={waPrimaryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center px-5 py-3 rounded-sm bg-[#073B5C] hover:bg-[#0C527D] text-white text-xs font-extrabold uppercase tracking-wider transition"
+                    className="inline-flex items-center justify-center px-5 py-3 rounded-sm bg-white hover:bg-slate-50 text-[#073B5C] border border-[#073B5C] text-xs font-extrabold uppercase tracking-wider transition"
                   >
-                    Daftar / Tanya via WA ({TK_CONTACT.waPrimaryLabel})
+                    Tanya via WA ({TK_CONTACT.waPrimaryLabel})
                   </a>
                   <a
                     href={waSecondaryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center px-5 py-3 rounded-sm bg-white hover:bg-slate-50 text-[#073B5C] border border-[#073B5C] text-xs font-extrabold uppercase tracking-wider transition"
+                    className="inline-flex items-center justify-center px-5 py-3 rounded-sm bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-bold uppercase tracking-wider transition"
                   >
                     WhatsApp 2 ({TK_CONTACT.waSecondaryLabel})
                   </a>

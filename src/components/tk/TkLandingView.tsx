@@ -185,10 +185,10 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
 
             <div className="pt-2 flex flex-wrap justify-center gap-3">
               <Link
-                href="/tk/spmb"
+                href="/tk/spmb/daftar"
                 className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-sm bg-[#e5a93b] hover:bg-[#f2b84b] text-slate-950 font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-all duration-200 shadow-lg"
               >
-                <span>INFO SPMB &amp; BIAYA</span>
+                <span>DAFTAR SPMB ONLINE</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <button
@@ -599,19 +599,25 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
             </p>
             <div className="pt-2 flex flex-wrap gap-3">
               <Link
+                href="/tk/spmb/daftar"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-sm bg-[#0C4A6E] hover:bg-[#073B5C] text-white font-extrabold text-xs uppercase tracking-wider transition-colors"
+              >
+                <span>Isi Formulir Online</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
                 href="/tk/spmb"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-sm bg-[#073B5C] hover:bg-[#0C527D] text-white font-extrabold text-xs uppercase tracking-wider transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-sm bg-white hover:bg-slate-50 text-[#073B5C] border border-[#073B5C] font-extrabold text-xs uppercase tracking-wider transition-colors"
               >
                 <span>Rincian Biaya &amp; Syarat</span>
-                <ArrowRight className="w-4 h-4" />
               </Link>
               <a
                 href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-sm bg-white hover:bg-slate-50 text-[#073B5C] border border-[#073B5C] font-extrabold text-xs uppercase tracking-wider transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-sm bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-bold text-xs uppercase tracking-wider transition-colors"
               >
-                <span>Hubungi WhatsApp ({TK_CONTACT.waPrimaryLabel})</span>
+                <span>WA ({TK_CONTACT.waPrimaryLabel})</span>
               </a>
             </div>
           </div>

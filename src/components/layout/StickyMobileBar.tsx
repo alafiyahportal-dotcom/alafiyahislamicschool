@@ -39,7 +39,7 @@ export default function StickyMobileBar({
     : schoolSlug === 'smp'
     ? '/smp/spmb/daftar'
     : schoolSlug === 'tk'
-    ? '/tk/spmb'
+    ? '/tk/spmb/daftar'
     : (schoolSlug ? `/ppdb/daftar?school=${schoolSlug}` : '/ppdb/daftar');
   if (refCode && schoolSlug !== 'tk') {
     targetHref += `${targetHref.includes('?') ? '&' : '?'}ref=${encodeURIComponent(refCode)}`;
@@ -54,7 +54,7 @@ export default function StickyMobileBar({
   const btnLabel = schoolSlug === 'sd'
     ? 'Daftar SPMB SDIT'
     : schoolSlug === 'tk'
-    ? 'Info Biaya & SPMB TK IT'
+    ? 'Daftar SPMB TKIT'
     : schoolSlug === 'smp'
     ? 'Daftar SPMB SMP IT'
     : 'Daftar SPMB Online';
@@ -63,6 +63,8 @@ export default function StickyMobileBar({
     ? '/sd/spmb/cek-status'
     : schoolSlug === 'smp'
     ? '/smp/spmb/cek-status'
+    : schoolSlug === 'tk'
+    ? '/tk/spmb/cek-status'
     : (schoolSlug ? `/ppdb/cek-status?school=${schoolSlug}` : '/ppdb/cek-status');
 
   return (
