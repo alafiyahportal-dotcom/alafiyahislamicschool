@@ -1,0 +1,17 @@
+{
+  "id": "/login-tk",
+  "name": "Portal Masuk TKIT Al-Afiyah",
+  "short_name": "Login TKIT",
+  "description": "Portal Masuk Resmi Admin dan Ustadzah TKIT Al-Afiyah Majalengka.",
+  "start_url": "/login?unit=tk",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0C4A6E",
+  "theme_color": "#0C4A6E",
+  "lang": "id",
+  "icons": [
+    { "src": "/icons/tk-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/tk-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/tk-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

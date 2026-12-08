@@ -196,7 +196,12 @@ export function proxy(request: NextRequest) {
     if (subdomain === 'tk') {
       if (pathname === '/favicon.ico' || pathname === '/icon.png' || pathname === '/apple-icon.png') {
         const url = request.nextUrl.clone();
-        url.pathname = '/images/tk-logo.png';
+        url.pathname = '/icons/tk-192.png';
+        return NextResponse.rewrite(url);
+      }
+      if (pathname === '/manifest.json') {
+        const url = request.nextUrl.clone();
+        url.pathname = '/tk-manifest.json';
         return NextResponse.rewrite(url);
       }
     }

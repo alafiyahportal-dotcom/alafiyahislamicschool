@@ -7,6 +7,15 @@ export const metadata: Metadata = {
   title: 'TKIT Al-Afiyah Majalengka | Taman Kanak-Kanak Islam Terpadu Terakreditasi BAN-PDM',
   description:
     'TKIT Al-Afiyah Majalengka (NPSN 69894516) di bawah naungan Yayasan Pendidikan Imam Bonjol. Hadir menemani setiap perkembangan yang unik melalui keteladanan dan pembiasaan yang shohih.',
+  manifest: '/tk-manifest.json',
+  icons: {
+    icon: [
+      { url: '/icons/tk-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/images/tk-logo.png', type: 'image/png' },
+    ],
+    shortcut: '/icons/tk-192.png',
+    apple: '/icons/tk-192.png',
+  },
   openGraph: {
     title: 'TKIT Al-Afiyah Majalengka | Taman Kanak-Kanak Islam Terpadu',
     description:

@@ -1,0 +1,17 @@
+{
+  "id": "/tk",
+  "name": "TKIT Al-Afiyah Majalengka",
+  "short_name": "TKIT Al-Afiyah",
+  "description": "Taman Kanak-Kanak Islam Terpadu Al-Afiyah Majalengka — Rahmah Yaqin Bertumbuh.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0C4A6E",
+  "theme_color": "#0C4A6E",
+  "lang": "id",
+  "icons": [
+    { "src": "/icons/tk-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/tk-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/tk-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

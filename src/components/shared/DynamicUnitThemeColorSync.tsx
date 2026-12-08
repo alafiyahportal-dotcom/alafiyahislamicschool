@@ -217,10 +217,15 @@ export function applyPwaIdentityToDocument(
       appTitle = 'SDIT Al-Afiyah';
     }
   } else if (unit === 'tk') {
-    iconUrl = '/images/tk-logo.png?v=1';
+    iconUrl = '/icons/tk-192.png';
     themeColor = UNIT_THEME_COLORS.tk;
-    manifestUrl = '/manifest.json';
-    appTitle = 'TKIT Al-Afiyah Majalengka';
+    if (isLogin) {
+      manifestUrl = '/login-tk-manifest.json';
+      appTitle = 'Login TKIT';
+    } else {
+      manifestUrl = '/tk-manifest.json';
+      appTitle = 'TKIT Al-Afiyah';
+    }
   } else {
     // Yayasan / Foundation / Root Web
     iconUrl = '/images/ypib-logo.png?v=3';
