@@ -195,9 +195,19 @@ export const TK_FASILITAS_PHOTOS = [
     desc: 'Area masuk kelas dengan rak sepatu tersendiri untuk melatih kemandirian dan kerapian ananda sejak tiba di sekolah.',
   },
   {
+    src: '/images/tk-fasilitas/kamar-mandi-ikhwan.jpg',
+    title: 'Kamar Mandi & Tempat Wudhu Ikhwan (2 Bilik)',
+    desc: '2 bilik kamar mandi khusus ikhwan (putra) dilengkapi deretan keran tempat wudhu yang bersih dan nyaman untuk pembiasaan ibadah harian.',
+  },
+  {
+    src: '/images/tk-fasilitas/kamar-mandi-akhwat.jpg',
+    title: 'Kamar Mandi Akhwat (2 Bilik Terpisah)',
+    desc: '2 bilik kamar mandi khusus akhwat (putri) yang terpisah, bersih, dan terjaga kenyamanannya bagi ananda.',
+  },
+  {
     src: '/images/tk-fasilitas/tempat-wudhu-km.jpg',
-    title: 'Tempat Wudhu & Kamar Mandi (2 Ikhwan, 2 Akhwat, 1 Luar)',
-    desc: 'Fasilitas kamar mandi terpisah serta tempat wudhu yang bersih untuk pembiasaan ibadah sholat berjamaah.',
+    title: 'Tempat Wudhu & Kamar Mandi Luar (1 Bilik)',
+    desc: 'Dilengkapi 1 kamar mandi luar beserta tempat wudhu tambahan yang mudah diakses saat ananda beraktivitas di area bermain.',
   },
   {
     src: '/images/tk-fasilitas/cuci-tangan.jpg',
@@ -381,10 +391,22 @@ export const TK_GALLERY_ITEMS: TkGalleryItem[] = [
     desc: 'Pembiasaan kerapian dan kemandirian ananda menata alas kaki sebelum memasuki area kelas.',
   },
   {
-    src: '/images/tk-fasilitas/tempat-wudhu-km.jpg',
-    title: 'Tempat Wudhu & Kamar Mandi (2 Ikhwan, 2 Akhwat, 1 Luar)',
+    src: '/images/tk-fasilitas/kamar-mandi-ikhwan.jpg',
+    title: 'Kamar Mandi & Tempat Wudhu Ikhwan (2 Bilik)',
     category: 'Fasilitas & Ruangan',
-    desc: 'Dilengkapi kamar mandi terpisah serta tempat wudhu bersih untuk pembiasaan ibadah harian.',
+    desc: '2 bilik kamar mandi khusus ikhwan dilengkapi deretan keran tempat wudhu untuk pembiasaan ibadah harian.',
+  },
+  {
+    src: '/images/tk-fasilitas/kamar-mandi-akhwat.jpg',
+    title: 'Kamar Mandi Akhwat (2 Bilik Terpisah)',
+    category: 'Fasilitas & Ruangan',
+    desc: '2 bilik kamar mandi khusus akhwat yang bersih dan terpisah untuk kenyamanan ananda.',
+  },
+  {
+    src: '/images/tk-fasilitas/tempat-wudhu-km.jpg',
+    title: 'Tempat Wudhu & Kamar Mandi Luar (1 Bilik)',
+    category: 'Fasilitas & Ruangan',
+    desc: 'Kamar mandi luar serta tempat wudhu tambahan yang mudah diakses dari area bermain anak.',
   },
   {
     src: '/images/tk-fasilitas/cuci-tangan.jpg',

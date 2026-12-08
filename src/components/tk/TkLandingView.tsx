@@ -197,8 +197,6 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
               Rahmah Yaqin Bertumbuh
             </p>
 
-            <div className="w-14 h-[3px] bg-[#e5a93b]" />
-
             <p className="text-[15px] sm:text-lg text-white font-medium leading-relaxed max-w-2xl drop-shadow-[0_1px_6px_rgba(0,0,0,0.7)]">
               TKIT Al-Afiyah hadir menemani setiap perkembangan yang unik melalui keteladanan dan
               pembiasaan yang shohih. Membentuk Generasi Islam Cerdas, Terampil, dan Berakhlak Mulia
