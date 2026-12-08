@@ -140,7 +140,7 @@ export default function TkKontakPage() {
                 />
               </div>
               <a
-                href="https://www.google.com/maps/search/?api=1&query=TK+IT+Afiyah+Jalan+Gerakan+Koperasi+Majalengka"
+                href="https://www.google.com/maps/dir/?api=1&destination=-6.8367783,108.237785"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block w-full text-center px-5 py-3 rounded-sm bg-[#e5a93b] hover:bg-[#d4962a] text-slate-950 text-xs font-extrabold uppercase tracking-wider transition"

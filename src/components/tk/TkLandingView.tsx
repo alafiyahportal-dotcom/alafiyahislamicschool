@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import StickyMobileBar from '@/components/layout/StickyMobileBar';
+import CampusLocationMapSection from '@/components/landing/CampusLocationMapSection';
 import {
   ArrowRight,
   ChevronLeft,
@@ -111,6 +112,27 @@ const FEATURE_STRIP = [
 ];
 
 const HIGHLIGHT_GALLERY = TK_GALLERY_ITEMS.slice(0, 6);
+
+const TK_TESTIMONIALS = [
+  {
+    name: 'Wali Murid Kelas A',
+    role: 'Orang Tua Ananda TKIT Al-Afiyah',
+    quote:
+      'Alhamdulillah ananda sangat senang berangkat sekolah setiap hari. Pembiasaan doa harian, adab makan, dan sholat berjamaah terbawa sampai di rumah tanpa merasa dipaksa.',
+  },
+  {
+    name: 'Wali Murid Kelas B1',
+    role: 'Orang Tua Ananda TKIT Al-Afiyah',
+    quote:
+      'Kami tenang menitipkan anak di program Full Day School karena rasio ustadzah sangat ideal, kelas ber-AC nyaman, dan komunikasi dengan orang tua selalu terjaga dengan baik.',
+  },
+  {
+    name: 'Wali Murid Kelas B2',
+    role: 'Orang Tua Ananda TKIT Al-Afiyah',
+    quote:
+      'Pendekatan belajar melalui praktik langsung, STEAM, dan kegiatan alam membuat anak lebih mandiri dan percaya diri. Hafalan Juz 30 dibimbing sesuai kemampuan masing-masing anak.',
+  },
+];
 
 export default function TkLandingView({ school }: { school: SchoolData }) {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -637,6 +659,81 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
                 Klik untuk Memperbesar Brosur Resmi
               </p>
             </button>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          8. TESTIMONI WALI MURID
+      ===================================================================== */}
+      <section className="py-14 sm:py-20 bg-white border-b border-slate-200">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <div className="max-w-2xl mb-10">
+            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#0C527D]">
+              Suara Orang Tua
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#073B5C] mt-1">
+              Testimoni Wali Murid TKIT Al-Afiyah
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {TK_TESTIMONIALS.map((item) => (
+              <figure
+                key={item.name}
+                className="p-6 bg-[#FAF6EC] border border-[#E5D5B2] rounded-sm flex flex-col justify-between gap-5"
+              >
+                <blockquote className="text-sm text-slate-700 leading-relaxed">
+                  &ldquo;{item.quote}&rdquo;
+                </blockquote>
+                <figcaption className="pt-4 border-t border-[#E5D5B2]">
+                  <p className="text-sm font-extrabold text-[#073B5C]">{item.name}</p>
+                  <p className="text-xs text-[#9A6B16] font-semibold mt-0.5">{item.role}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          9. LOKASI SEKOLAH (BERDAMPINGAN DENGAN SDIT AL-AFIYAH)
+      ===================================================================== */}
+      <CampusLocationMapSection unitSlug="tk" />
+
+      {/* =====================================================================
+          10. BANNER AJAKAN PENDAFTARAN SPMB (BAWAH)
+      ===================================================================== */}
+      <section className="py-12 bg-[#073B5C] text-white border-t-4 border-[#e5a93b]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="space-y-1.5 text-center md:text-left max-w-2xl">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#F9C100]">
+              SPMB TKIT Al-Afiyah Majalengka • {TK_CONTACT.spmbPeriod}
+            </p>
+            <h3 className="text-xl sm:text-2xl font-extrabold text-white leading-snug">
+              Mari Dampingi Tumbuh Kembang Ananda Bersama TKIT Al-Afiyah
+            </h3>
+            <p className="text-xs sm:text-sm text-sky-100/90">
+              Pendaftaran awal mudah dan ringkas secara online. Kelengkapan berkas &amp; data F-PD
+              Dapodik dapat menyusul saat daftar ulang.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+            <Link
+              href="/tk/spmb/daftar"
+              className="px-6 py-3 rounded-sm bg-[#e5a93b] hover:bg-[#f2b84b] text-slate-950 font-extrabold text-xs uppercase tracking-wider transition-colors inline-flex items-center gap-2"
+            >
+              <span>Daftar SPMB Online</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <a
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-3 rounded-sm bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-xs uppercase tracking-wider transition-colors"
+            >
+              Tanya via WhatsApp
+            </a>
           </div>
         </div>
       </section>

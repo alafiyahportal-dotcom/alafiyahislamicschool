@@ -19,13 +19,13 @@ export default function CampusLocationMapSection({ unitSlug = 'foundation' }: Ca
   const sectionTitle = isFoundation
     ? 'Lokasi Lingkungan Sekolah Islam Terpadu Al-Afiyah'
     : `Lokasi ${
-        isSd ? 'SDIT Al-Afiyah' : isTk ? 'TK IT Al-Afiyah' : isSmp ? 'SMP IT Al-Afiyah' : 'Sekolah Al-Afiyah'
+        isSd ? 'SDIT Al-Afiyah' : isTk ? 'TKIT Al-Afiyah' : isSmp ? 'SMP IT Al-Afiyah' : 'Sekolah Al-Afiyah'
       }`;
 
   const sectionSubtitle = isFoundation
     ? 'Seluruh unit pendidikan (PAUD/TK IT, SDIT, dan SMP IT Al-Afiyah) berada berdampingan dalam satu kawasan terpadu yang asri, tenang, dan strategis di Lingkungan Giri Asih / Al-Afiyah, Majalengka.'
     : `Lingkungan sekolah ${
-        isSd ? 'SDIT Al-Afiyah' : isTk ? 'TK IT Al-Afiyah' : 'SMP IT Al-Afiyah'
+        isSd ? 'SDIT Al-Afiyah' : isTk ? 'TKIT Al-Afiyah' : 'SMP IT Al-Afiyah'
       } terletak di kawasan yang asri, tenang, dan mudah diakses di Majalengka.`;
 
   const addressLabel = isFoundation ? 'Alamat Kawasan Lingkungan Terpadu' : 'Alamat Sekolah';
@@ -34,16 +34,14 @@ export default function CampusLocationMapSection({ unitSlug = 'foundation' }: Ca
     isFoundation || isSd
       ? 'Lingkungan Giri Asih - Jl. Gerakan Koperasi, Kel. Majalengka Wetan, Kec. Majalengka, Jawa Barat 45411'
       : isTk
-      ? 'Kompleks Pendidikan Islam Imam Bonjol, Kec. Majalengka, Kab. Majalengka, Jawa Barat 45419'
+      ? 'Lingkungan Giri Asih - Jl. Gerakan Koperasi (Berdampingan dengan SDIT Al-Afiyah), Kel. Majalengka Wetan, Kec. Majalengka, Jawa Barat 45411'
       : 'Lingkungan Giri Asih - Jl. Gerakan Koperasi No. 110, Kel. Majalengka Wetan, Kec. Majalengka, Kab. Majalengka, Jawa Barat 45411';
 
-  const mapQuery = isFoundation || isSd
+  const mapQuery = isFoundation || isSd || isTk
     ? '-6.8367783,108.237785'
-    : isTk
-    ? 'Majalengka Wetan Majalengka Jawa Barat'
     : 'Jl Gerakan Koperasi No 110 Majalengka Wetan Jawa Barat';
 
-  const mapZoom = isFoundation || isSd ? 18 : 16;
+  const mapZoom = isFoundation || isSd || isTk ? 18 : 16;
 
   const phone = isFoundation
     ? '+62 813-1013-9001 / +62 812-2334-4552'
@@ -51,15 +49,15 @@ export default function CampusLocationMapSection({ unitSlug = 'foundation' }: Ca
     ? '+62 813-1013-9001'
     : isSmp
     ? '+62 822-4935-7893'
-    : '+62 812-2334-4552';
-  const phoneRaw = isFoundation || isSd ? '6281310139001' : isSmp ? '6282249357893' : '6281223344552';
+    : '+62 821-1783-5974';
+  const phoneRaw = isFoundation || isSd ? '6281310139001' : isSmp ? '6282249357893' : '6282117835974';
 
   const hours = isFoundation
     ? 'Senin – Jum\'at: 07.00 – 15.00 WIB'
     : isSd
     ? 'Senin – Jum\'at: 07.00 – 14.30 WIB'
     : isTk
-    ? 'Senin – Jum\'at: 07.30 – 11.30 WIB'
+    ? 'Senin – Jum\'at: 07.30 – 15.00 WIB'
     : 'Senin – Sabtu: 07.00 – 16.00 WIB';
 
   const hoursSub = isFoundation
@@ -72,7 +70,7 @@ export default function CampusLocationMapSection({ unitSlug = 'foundation' }: Ca
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const googleMapsUrl = isFoundation || isSd
+  const googleMapsUrl = isFoundation || isSd || isTk
     ? 'https://www.google.com/maps/dir/?api=1&destination=-6.8367783,108.237785'
     : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
   const iframeSrc = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&t=&z=${mapZoom}&ie=UTF8&iwloc=&output=embed`;
@@ -170,7 +168,7 @@ export default function CampusLocationMapSection({ unitSlug = 'foundation' }: Ca
                 href={`https://wa.me/${phoneRaw}?text=${encodeURIComponent(
                   isFoundation
                     ? "Assalamu'alaikum Panitia Al-Afiyah, saya ingin bertanya perihal lokasi terpadu TK IT, SDIT & SMP IT Al-Afiyah"
-                    : `Assalamu'alaikum Panitia ${isSd ? 'SDIT' : isTk ? 'TK IT' : 'SMP IT'}, saya ingin konsultasi lokasi sekolah`
+                    : `Assalamu'alaikum Panitia ${isSd ? 'SDIT' : isTk ? 'TKIT' : 'SMP IT'} Al-Afiyah, saya ingin konsultasi lokasi sekolah`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
