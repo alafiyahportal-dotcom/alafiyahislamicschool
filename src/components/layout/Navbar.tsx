@@ -149,7 +149,7 @@ export default function Navbar({
           code: 'TK',
           arabic: '',
           title: 'TK IT AFIYAH',
-          subtitle: 'MAJALENGKA • TERAKREDITASI BAN-PDM',
+          subtitle: 'LOVE - FAITH - GROW',
           homeUrl: getUnitHomeUrl('tk'),
           ppdbLink: '/tk/spmb',
           ctaText: 'Info SPMB',
@@ -224,6 +224,7 @@ export default function Navbar({
         ? [
             { label: 'Profil & Akreditasi BAN-PDM', href: '/tk/profil' },
             { label: 'Dewan Ustadzah & Rasio Kelas', href: '/tk/guru' },
+            { label: 'Sarana & Fasilitas', href: '/tk/fasilitas' },
             { label: 'Dokumentasi Kegiatan', href: '/tk/dokumentasi' },
             { label: 'Kontak & Lokasi', href: '/tk/kontak' },
           ]

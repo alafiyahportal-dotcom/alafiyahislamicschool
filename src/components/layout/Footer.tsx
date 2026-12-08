@@ -101,7 +101,7 @@ export default function Footer({ schoolSlug }: FooterProps = {}) {
       secondaryLogoUrl: '/images/ypib-logo.png',
       logoUrl: '/images/tk-logo.png',
       accreditationLabel: 'Terakreditasi BAN-PDM • NPSN 69894516',
-      pillarTitle: 'Full Day & STEAM Islami',
+      pillarTitle: 'Love - Faith - Grow',
       pillarSubtitle: 'Juz 30, Doa Harian & Hadis Pendek',
       address:
         'Jl. Gerakan Koperasi, Majalengka Wetan, Kec. Majalengka, Kab. Majalengka, Jawa Barat 45411',
@@ -113,6 +113,7 @@ export default function Footer({ schoolSlug }: FooterProps = {}) {
         { label: 'Profil & Akreditasi BAN-PDM', href: '/tk/profil' },
         { label: '9 Program Khas TK IT Afiyah', href: '/tk/program' },
         { label: 'Dewan Ustadzah & Rasio Kelas', href: '/tk/guru' },
+        { label: 'Sarana & Fasilitas', href: '/tk/fasilitas' },
         { label: 'Dokumentasi Kegiatan', href: '/tk/dokumentasi' },
         { label: 'Informasi & Biaya SPMB', href: '/tk/spmb' },
         { label: 'Berita & Kegiatan TK IT', href: '/tk/berita' },

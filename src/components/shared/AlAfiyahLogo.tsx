@@ -134,7 +134,7 @@ export default function AlAfiyahLogo({
               TK IT AFIYAH
             </span>
             <span className="text-[10px] font-semibold text-sky-700 tracking-wider uppercase mt-0.5">
-              Taman Kanak-Kanak Islam Terpadu
+              Love - Faith - Grow
             </span>
           </div>
         )}

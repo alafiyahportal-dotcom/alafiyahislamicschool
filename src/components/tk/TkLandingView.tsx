@@ -15,6 +15,8 @@ import {
 import { useBackClose } from '@/components/shared/MobileBackNavigationGuard';
 import {
   TK_CONTACT,
+  TK_FASILITAS_PHOTOS,
+  TK_FASILITAS_SUMMARY,
   TK_PROGRAM_KHAS,
   TK_RASIO_KELAS,
   TK_RASIO_NOTE,
@@ -144,9 +146,9 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
       <Navbar schoolSlug="tk" schoolName="TK IT Afiyah" transparentAtTop={true} />
 
       {/* =====================================================================
-          1. FULL-BLEED HERO SLIDER (EDITORIAL STYLE MATCHING SDIT & SMP IT)
+          1. FULL-BLEED HERO SLIDER (FULL LAYAR HP SAAT AWAL BUKA)
       ===================================================================== */}
-      <section className="relative w-full min-h-[540px] sm:min-h-[640px] lg:min-h-[680px] flex items-center justify-center overflow-hidden bg-[#073B5C]">
+      <section className="relative w-full min-h-[100svh] flex items-center justify-center overflow-hidden bg-[#073B5C]">
         {HERO_SLIDES.map((slide, idx) => (
           <div
             key={slide.id}
@@ -163,11 +165,15 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
           </div>
         ))}
 
-        <div className="relative z-20 max-w-3xl mx-auto px-5 sm:px-8 pt-24 pb-20 sm:pb-32 text-center text-white">
-          <div className="flex flex-col items-center space-y-5">
+        <div className="relative z-20 max-w-3xl mx-auto px-5 sm:px-8 pt-20 pb-20 sm:pb-32 text-center text-white">
+          <div className="flex flex-col items-center space-y-4 sm:space-y-5">
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-[1.1] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
               TK IT AFIYAH MAJALENGKA
             </h1>
+
+            <p className="text-sm sm:text-lg font-extrabold uppercase tracking-[0.28em] text-[#F9C100] drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">
+              Love - Faith - Grow
+            </p>
 
             <div className="w-14 h-[3px] bg-[#e5a93b]" />
 
@@ -448,6 +454,75 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          5B. SARANA & FASILITAS RUANGAN (RINGKAS + LINK KE /tk/fasilitas)
+      ===================================================================== */}
+      <section className="py-14 sm:py-20 bg-white border-b border-slate-200">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div className="max-w-2xl">
+              <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#0C527D]">
+                Lingkungan Belajar Aman &amp; Nyaman
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#073B5C] mt-1">
+                Sarana &amp; Fasilitas TK IT Afiyah
+              </h2>
+              <p className="text-sm text-slate-600 mt-2">
+                Ruangan ber-AC yang sejuk serta area bermain yang luas dan aman agar anak bebas
+                bergerak.
+              </p>
+            </div>
+            <Link
+              href="/tk/fasilitas"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#0C527D] hover:text-[#073B5C] shrink-0"
+            >
+              <span>Lihat Semua Fasilitas</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-5 border-t border-b border-slate-200 divide-y divide-slate-200">
+              {TK_FASILITAS_SUMMARY.map((f) => (
+                <div key={f.label} className="py-4">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#9A6B16]">
+                    {f.label}
+                  </p>
+                  <p className="text-sm sm:text-base font-extrabold text-[#073B5C] mt-0.5">
+                    {f.value}
+                  </p>
+                  <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">{f.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="lg:col-span-7 grid grid-cols-2 gap-4">
+              {TK_FASILITAS_PHOTOS.slice(0, 4).map((photo) => (
+                <Link
+                  key={photo.src}
+                  href="/tk/fasilitas"
+                  className="group border border-slate-200 rounded-sm overflow-hidden bg-white flex flex-col"
+                >
+                  <div className="aspect-[4/3] bg-slate-100 overflow-hidden">
+                    <img
+                      src={photo.src}
+                      alt={photo.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="p-3">
+                    <p className="text-xs font-extrabold text-[#073B5C] leading-snug">
+                      {photo.title}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>

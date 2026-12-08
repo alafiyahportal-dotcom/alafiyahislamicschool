@@ -3,6 +3,7 @@
 export const TK_CONTACT = {
   schoolName: 'TK IT Afiyah Majalengka',
   fullName: 'Taman Kanak-Kanak Islam Terpadu Afiyah Majalengka',
+  slogan: 'Love - Faith - Grow',
   foundation: 'Yayasan Pendidikan Imam Bonjol (YPIB) Majalengka',
   npsn: '69894516',
   accreditation: 'Terakreditasi BAN-PDM',
@@ -144,12 +145,74 @@ export const TK_SYARAT_PENDAFTARAN = [
   'Membayar Uang Pendaftaran',
 ];
 
+export const TK_FASILITAS_SUMMARY = [
+  {
+    label: 'Ruang Kelas Ber-AC',
+    value: '3 Ruang Kelas (Kelas A, Kelas B1, dan Kelas B2)',
+    desc: 'Seluruh ruang kelas dilengkapi pendingin udara (AC) agar ananda belajar, beribadah, dan beristirahat dengan sejuk dan nyaman.',
+  },
+  {
+    label: 'Kamar Mandi Terpisah',
+    value: '2 Ikhwan, 2 Akhwat, dan 1 Kamar Mandi Luar',
+    desc: 'Kamar mandi bersih dan terpisah antara putra dan putri, ditambah 1 kamar mandi luar untuk kemudahan aktivitas.',
+  },
+  {
+    label: 'Tempat Wudhu & Cuci Tangan',
+    value: 'Area Wudhu Khusus & Wastafel Anak',
+    desc: 'Dilengkapi tempat wudhu dan tempat cuci tangan dengan sabun untuk membiasakan adab bersuci dan kebersihan harian.',
+  },
+  {
+    label: 'Area Bermain & Gerak',
+    value: 'Luas, Aman, dan Nyaman untuk Anak Bebas Bergerak',
+    desc: 'Halaman dalam beratap dan berpagar aman dengan permainan perosotan, panjatan, serta layar interaktif untuk eksplorasi anak.',
+  },
+];
+
+export const TK_FASILITAS_PHOTOS = [
+  {
+    src: '/images/tk-fasilitas/ruang-kelas-ac.jpg',
+    title: 'Akses 3 Ruang Kelas Ber-AC (Kelas A, B1, B2) & Layar Interaktif',
+    desc: 'Ruang utama yang luas, sejuk ber-AC, dilengkapi smart TV interaktif serta akses langsung menuju Kelas A, B1, dan B2.',
+  },
+  {
+    src: '/images/tk-fasilitas/area-bermain-luas.jpg',
+    title: 'Area Bermain Luas, Aman & Nyaman',
+    desc: 'Area dalam beratap dan berpagar yang lapang sehingga anak-anak bebas bergerak, bermain, dan beraktivitas dengan aman.',
+  },
+  {
+    src: '/images/tk-fasilitas/playground.jpg',
+    title: 'Wahana Panjatan & Perosotan Ramah Anak',
+    desc: 'Sarana bermain motorik kasar yang aman dan terpantau langsung oleh para ustadzah.',
+  },
+  {
+    src: '/images/tk-fasilitas/selasar-kelas.jpg',
+    title: 'Selasar Dalam & Sudut Bermain Perosotan',
+    desc: 'Selasar kelas yang bersih, rapi, dan sejuk untuk aktivitas bermain sekaligus perpindahan antar ruang belajar.',
+  },
+  {
+    src: '/images/tk-fasilitas/teras-rak-sepatu.jpg',
+    title: 'Teras Sekolah, Rak Sepatu & Pembiasaan Rapi',
+    desc: 'Area masuk kelas dengan rak sepatu tersendiri untuk melatih kemandirian dan kerapian ananda sejak tiba di sekolah.',
+  },
+  {
+    src: '/images/tk-fasilitas/tempat-wudhu-km.jpg',
+    title: 'Tempat Wudhu & Kamar Mandi (2 Ikhwan, 2 Akhwat, 1 Luar)',
+    desc: 'Fasilitas kamar mandi terpisah serta tempat wudhu yang bersih untuk pembiasaan ibadah sholat berjamaah.',
+  },
+  {
+    src: '/images/tk-fasilitas/cuci-tangan.jpg',
+    title: 'Tempat Cuci Tangan Anak',
+    desc: 'Deretan wastafel cuci tangan setinggi anak yang dilengkapi sabun untuk menjaga kebersihan sebelum makan dan selepas bermain.',
+  },
+];
+
 export const TK_GALLERY_CATEGORIES = [
   'Semua',
   'Ibadah & Full Day',
   'STEAM & Alam',
   'Outing & Field Trip',
   'Parenting & Orang Tua',
+  'Fasilitas & Ruangan',
   'Kelas & Sekolah',
 ] as const;
 
@@ -286,6 +349,48 @@ export const TK_GALLERY_ITEMS: TkGalleryItem[] = [
     title: 'Pertemuan & Kemitraan Orang Tua Murid',
     category: 'Parenting & Orang Tua',
     desc: 'Rapat awal tahun dan koordinasi antara sekolah dengan ayah bunda dalam mendampingi ananda.',
+  },
+  {
+    src: '/images/tk-fasilitas/ruang-kelas-ac.jpg',
+    title: 'Ruang Utama & 3 Kelas Ber-AC (Kelas A, B1, B2)',
+    category: 'Fasilitas & Ruangan',
+    desc: 'Seluruh ruang kelas ber-AC dilengkapi layar pintar interaktif serta akses luas dan nyaman.',
+  },
+  {
+    src: '/images/tk-fasilitas/area-bermain-luas.jpg',
+    title: 'Area Bermain Luas & Aman (Anak Bebas Bergerak)',
+    category: 'Fasilitas & Ruangan',
+    desc: 'Ruang bermain dalam yang lapang, beratap, dan berpagar aman sehingga ananda bebas bergerak.',
+  },
+  {
+    src: '/images/tk-fasilitas/playground.jpg',
+    title: 'Wahana Panjatan & Perosotan Anak',
+    category: 'Fasilitas & Ruangan',
+    desc: 'Permainan motorik kasar ramah anak di area dalam sekolah yang teduh dan terpantau.',
+  },
+  {
+    src: '/images/tk-fasilitas/selasar-kelas.jpg',
+    title: 'Selasar Kelas & Perosotan Dalam',
+    category: 'Fasilitas & Ruangan',
+    desc: 'Selasar bersih dan nyaman yang menghubungkan ruang Kelas A, B1, dan B2.',
+  },
+  {
+    src: '/images/tk-fasilitas/teras-rak-sepatu.jpg',
+    title: 'Teras Depan & Rak Sepatu Anak',
+    category: 'Fasilitas & Ruangan',
+    desc: 'Pembiasaan kerapian dan kemandirian ananda menata alas kaki sebelum memasuki area kelas.',
+  },
+  {
+    src: '/images/tk-fasilitas/tempat-wudhu-km.jpg',
+    title: 'Tempat Wudhu & Kamar Mandi (2 Ikhwan, 2 Akhwat, 1 Luar)',
+    category: 'Fasilitas & Ruangan',
+    desc: 'Dilengkapi kamar mandi terpisah serta tempat wudhu bersih untuk pembiasaan ibadah harian.',
+  },
+  {
+    src: '/images/tk-fasilitas/cuci-tangan.jpg',
+    title: 'Tempat Cuci Tangan (Wastafel Anak)',
+    category: 'Fasilitas & Ruangan',
+    desc: 'Wastafel cuci tangan dengan sabun agar ananda terbiasa hidup bersih dan sehat setiap hari.',
   },
   {
     src: '/images/tk-kegiatan/dewan-ustadzah.jpg',
