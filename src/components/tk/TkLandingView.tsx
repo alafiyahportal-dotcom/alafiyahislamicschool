@@ -198,47 +198,158 @@ const SYARAT_PENDAFTARAN = [
   'Membayar Uang Pendaftaran',
 ];
 
+const GALLERY_CATEGORIES = [
+  'Semua',
+  'Ibadah & Adab',
+  'STEAM & Alam',
+  'Outing & Field Trip',
+  'Parenting & Orang Tua',
+  'Kelas & Sekolah',
+] as const;
+
 const GALLERY_ITEMS = [
+  {
+    src: '/images/tk-kegiatan/berdoa-orangtua.jpg',
+    title: 'Berdoa untuk Kedua Orang Tua',
+    category: 'Ibadah & Adab',
+    desc: 'Pembiasaan adab dan doa harian ananda memohonkan kebaikan untuk kedua orang tua selepas salat berjamaah.',
+  },
+  {
+    src: '/images/tk-kegiatan/menonton-tanaman-bunga.jpg',
+    title: 'Menonton & Mengenal Manfaat Tanaman Bunga',
+    category: 'STEAM & Alam',
+    desc: 'Pembelajaran interaktif menggunakan layar pintar untuk mengenal berbagai jenis dan manfaat tanaman bunga.',
+  },
+  {
+    src: '/images/tk-kegiatan/melihat-macam-bunga.jpg',
+    title: 'Melihat Macam-Macam Bunga',
+    category: 'STEAM & Alam',
+    desc: 'Eksplorasi langsung bersama ustadzah mengamati warna, bentuk, dan aroma aneka bunga asli di dalam kelas.',
+  },
+  {
+    src: '/images/tk-kegiatan/proses-membuat-bunga.jpg',
+    title: 'Proses Cara Membuat Bunga',
+    category: 'STEAM & Alam',
+    desc: 'Ustadzah membimbing ananda langkah demi langkah berkreasi membuat kerajinan bunga untuk melatih motorik halus.',
+  },
+  {
+    src: '/images/tk-kegiatan/hasil-bunga-barang-bekas.jpg',
+    title: 'Hasil Membuat Bunga dari Barang Bekas',
+    category: 'STEAM & Alam',
+    desc: 'Kebanggaan ananda memamerkan karya bunga dari bahan daur ulang sebagai wujud pembelajaran STEAM & cinta lingkungan.',
+  },
+  {
+    src: '/images/tk-kegiatan/fun-cooking-yogya-1.jpg',
+    title: 'Outing Class: Fun Cooking di Yogya Grand Majalengka',
+    category: 'Outing & Field Trip',
+    desc: 'Pengalaman langsung menghias donat dan mengenal dunia kuliner dalam kegiatan Fun Cooking bersama para ustadzah.',
+  },
+  {
+    src: '/images/tk-kegiatan/fun-cooking-yogya-2.jpg',
+    title: 'Keceriaan Menghias Donat — Fun Cooking',
+    category: 'Outing & Field Trip',
+    desc: 'Ananda antusias menunjukkan donat hasil kreasi sendiri bersama kakak pendamping dari Yogya Grand Majalengka.',
+  },
+  {
+    src: '/images/tk-kegiatan/fun-cooking-yogya-3.jpg',
+    title: 'Kebersamaan Keluarga Besar Fun Cooking',
+    category: 'Outing & Field Trip',
+    desc: 'Foto bersama seluruh ananda, dewan ustadzah, dan tim penyelenggara Fun Cooking Yogya Grand Majalengka.',
+  },
+  {
+    src: '/images/tk-kegiatan/outing-yogya-depan.jpg',
+    title: 'Foto Bersama Outing Class',
+    category: 'Outing & Field Trip',
+    desc: 'Keceriaan seluruh ananda TK IT Afiyah dan dewan ustadzah saat kegiatan pembelajaran luar sekolah.',
+  },
+  {
+    src: '/images/tk-kegiatan/outing-bpbd.jpg',
+    title: 'Field Trip Edukatif ke BPBD Majalengka',
+    category: 'Outing & Field Trip',
+    desc: 'Kunjungan edukatif ke Kantor BPBD Kabupaten Majalengka untuk mengenal kesiapsiagaan dan profesi penanggulangan bencana.',
+  },
+  {
+    src: '/images/tk-kegiatan/outing-damkar.jpg',
+    title: 'Edukasi Pemadam Kebakaran (Damkar)',
+    category: 'Outing & Field Trip',
+    desc: 'Petugas Damkar mengenalkan perlengkapan keselamatan, helm, APAR, dan cara tanggap darurat secara ramah anak.',
+  },
+  {
+    src: '/images/tk-kegiatan/outing-bbppi-perikanan.jpg',
+    title: 'Field Trip ke UPTD BBPPI Babakan Jawa',
+    category: 'Outing & Field Trip',
+    desc: 'Mengenal budidaya ikan dan ekosistem perairan secara langsung di Balai Benih Pengembangan Perikanan Ikan (BBPPI).',
+  },
+  {
+    src: '/images/tk-kegiatan/fieldtrip-satwa.jpg',
+    title: 'Field Trip & Pengenalan Satwa Alam',
+    category: 'Outing & Field Trip',
+    desc: 'Pembelajaran cinta lingkungan (Nature Learning) dengan mengenal aneka satwa dan habitatnya di ruang terbuka.',
+  },
+  {
+    src: '/images/tk-kegiatan/kunjungan-perpustakaan.jpg',
+    title: 'Kunjungan Edukatif & Literasi Perpustakaan',
+    category: 'Outing & Field Trip',
+    desc: 'Menumbuhkan minat baca dan kecintaan pada buku sejak usia dini melalui kunjungan ke ruang literasi & perpustakaan.',
+  },
+  {
+    src: '/images/tk-kegiatan/kegiatan-parenting-masjid.jpg',
+    title: 'Kegiatan Parenting & Sharing Session di Masjid',
+    category: 'Parenting & Orang Tua',
+    desc: 'Program Parenting dan Sharing Session bersama narasumber, dewan ustadzah, dan wali murid untuk menyelaraskan pengasuhan Islami.',
+  },
+  {
+    src: '/images/tk-kegiatan/parenting-orangtua.jpg',
+    title: 'Pertemuan & Kemitraan Orang Tua Murid',
+    category: 'Parenting & Orang Tua',
+    desc: 'Silaturahmi dan rapat awal tahun bersama ayah bunda guna membangun komunikasi erat dalam mendampingi tumbuh kembang ananda.',
+  },
+  {
+    src: '/images/tk-kegiatan/dewan-ustadzah.jpg',
+    title: 'Dewan Ustadzah TK IT Afiyah Majalengka',
+    category: 'Kelas & Sekolah',
+    desc: 'Jajaran pendidik dan pembimbing TK IT Afiyah Majalengka yang mendampingi ananda dengan penuh keteladanan dan kasih sayang.',
+  },
   {
     src: '/images/tk-gedung.jpg',
     title: 'Gedung & Area Bermain TK IT Afiyah',
-    category: 'Lingkungan Sekolah',
+    category: 'Kelas & Sekolah',
     desc: 'Area sekolah yang nyaman, aman, bebas asap rokok, dan ramah anak di Jl. Gerakan Koperasi, Majalengka Wetan.',
   },
   {
     src: '/images/tk-kelas-a-formal.jpg',
     title: 'Keluarga Besar Kelas A (Formal)',
-    category: 'Rombongan Belajar',
+    category: 'Kelas & Sekolah',
     desc: 'Ananda Kelas A bersama 3 ustadzah pendamping Tahun Periode 2026/2027.',
   },
   {
     src: '/images/tk-kelas-a-ceria.jpg',
     title: 'Keceriaan Ananda Kelas A',
-    category: 'Rombongan Belajar',
+    category: 'Kelas & Sekolah',
     desc: 'Momen ceria penuh kehangatan ananda Kelas A bersama para ustadzah.',
   },
   {
     src: '/images/tk-kelas-b1-formal.jpg',
     title: 'Keluarga Besar Kelas B1 (Formal)',
-    category: 'Rombongan Belajar',
+    category: 'Kelas & Sekolah',
     desc: 'Ananda Kelas B1 bersama 2 ustadzah pendamping Tahun Periode 2026/2027.',
   },
   {
     src: '/images/tk-kelas-b1-ceria.jpg',
     title: 'Keceriaan Ananda Kelas B1',
-    category: 'Rombongan Belajar',
+    category: 'Kelas & Sekolah',
     desc: 'Semangat dan ekspresi ceria ananda Kelas B1 TK IT Afiyah Majalengka.',
   },
   {
     src: '/images/tk-kelas-b2-formal.jpg',
     title: 'Keluarga Besar Kelas B2 (Formal)',
-    category: 'Rombongan Belajar',
+    category: 'Kelas & Sekolah',
     desc: 'Ananda Kelas B2 bersama 2 ustadzah pendamping Tahun Periode 2026/2027.',
   },
   {
     src: '/images/tk-kelas-b2-ceria.jpg',
     title: 'Keceriaan Ananda Kelas B2',
-    category: 'Rombongan Belajar',
+    category: 'Kelas & Sekolah',
     desc: 'Kebersamaan hangat ananda Kelas B2 TK IT Afiyah Majalengka.',
   },
 ];
@@ -246,23 +357,23 @@ const GALLERY_ITEMS = [
 const HERO_SLIDES = [
   {
     src: '/images/tk-gedung.jpg',
-    label: 'Gedung Sekolah',
+    label: 'Gedung',
     caption: 'TK IT Afiyah Majalengka • NPSN 69894516',
   },
   {
-    src: '/images/tk-kelas-a-ceria.jpg',
-    label: 'Kelas A',
-    caption: 'Kelas A • Maks. 15 Ananda & 3 Ustadzah',
+    src: '/images/tk-kegiatan/fun-cooking-yogya-1.jpg',
+    label: 'Outing Class',
+    caption: 'Outing Class: Fun Cooking di Yogya Grand Majalengka',
   },
   {
-    src: '/images/tk-kelas-b1-ceria.jpg',
-    label: 'Kelas B1',
-    caption: 'Kelas B1 • Maks. 15 Ananda & 2 Ustadzah',
+    src: '/images/tk-kegiatan/berdoa-orangtua.jpg',
+    label: 'Ibadah',
+    caption: 'Pembiasaan Adab & Berdoa untuk Kedua Orang Tua',
   },
   {
-    src: '/images/tk-kelas-b2-ceria.jpg',
-    label: 'Kelas B2',
-    caption: 'Kelas B2 • Maks. 15 Ananda & 2 Ustadzah',
+    src: '/images/tk-kegiatan/dewan-ustadzah.jpg',
+    label: 'Ustadzah',
+    caption: 'Dewan Ustadzah TK IT Afiyah Majalengka',
   },
 ];
 
@@ -276,9 +387,16 @@ const InstagramIcon = ({ className = 'w-4 h-4' }: { className?: string }) => (
 
 export default function TkLandingView({ school }: { school: SchoolData }) {
   const [activeHeroIdx, setActiveHeroIdx] = useState(0);
+  const [galleryCategory, setGalleryCategory] = useState<string>('Semua');
   const [lightboxImage, setLightboxImage] = useState<{ src: string; title: string; desc?: string } | null>(null);
 
+  useBackClose(galleryCategory !== 'Semua', () => setGalleryCategory('Semua'), 'tk-gallery-cat');
   useBackClose(Boolean(lightboxImage), () => setLightboxImage(null), 'tk-lightbox');
+
+  const filteredGallery =
+    galleryCategory === 'Semua'
+      ? GALLERY_ITEMS
+      : GALLERY_ITEMS.filter((item) => item.category === galleryCategory);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -626,6 +744,56 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
               belajar ananda.
             </p>
           </div>
+
+          {/* Dewan Ustadzah Spotlight */}
+          <div className="mt-10 rounded-3xl bg-white border border-slate-200 shadow-sm p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-5">
+              <div
+                className="relative overflow-hidden rounded-2xl bg-slate-100 cursor-pointer group border border-slate-200"
+                onClick={() =>
+                  setLightboxImage({
+                    src: '/images/tk-kegiatan/dewan-ustadzah.jpg',
+                    title: 'Dewan Ustadzah TK IT Afiyah Majalengka',
+                    desc: 'Jajaran pendidik dan pembimbing TK IT Afiyah Majalengka yang mendampingi ananda dengan keteladanan dan kasih sayang.',
+                  })
+                }
+              >
+                <img
+                  src="/images/tk-kegiatan/dewan-ustadzah.jpg"
+                  alt="Dewan Ustadzah TK IT Afiyah Majalengka"
+                  className="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                />
+                <div className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/75 text-white text-xs font-semibold backdrop-blur-sm">
+                  <ZoomIn className="w-3.5 h-3.5" />
+                  Perbesar
+                </div>
+              </div>
+            </div>
+            <div className="lg:col-span-7 space-y-4">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider">
+                <Award className="w-3.5 h-3.5" />
+                Dewan Pendidik
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+                Didampingi Langsung oleh Para Ustadzah yang Sabar & Berdedikasi
+              </h3>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Setiap kelas dibimbing oleh tim ustadzah yang hangat, sabar, dan berkomitmen menanamkan
+                keteladanan adab, pembiasaan ibadah harian, serta mendampingi potensi unik masing-masing
+                ananda sepanjang hari di sekolah.
+              </p>
+              <div className="flex flex-wrap gap-2.5 pt-1">
+                {['Keteladanan Adab', 'Ramah & Sabar', 'Kemitraan Orang Tua', 'Pendampingan Full Day'].map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-3 py-1.5 rounded-xl bg-sky-50 text-sky-800 border border-sky-100 text-xs font-semibold"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -825,23 +993,52 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
         </div>
       </section>
 
-      {/* ─── 6. GALERI KELAS & LINGKUNGAN SEKOLAH ───────────────────────────── */}
+      {/* ─── 6. GALERI KEGIATAN, KELAS & LINGKUNGAN SEKOLAH ─────────────────── */}
       <section id="galeri" className="py-16 sm:py-20 bg-white border-t border-slate-200/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center mb-12">
+          <div className="max-w-3xl mx-auto text-center mb-8">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold uppercase tracking-wider">
               Dokumentasi Resmi
             </span>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3">
-              Galeri Kelas & Lingkungan Sekolah
+              Dokumentasi Kegiatan & Galeri Sekolah
             </h2>
             <p className="text-slate-600 text-sm sm:text-base mt-3">
-              Potret kehangatan keluarga besar TK IT Afiyah Majalengka Tahun Periode 2026/2027.
+              Potret keseharian ibadah, pembelajaran STEAM, outing class, kegiatan parenting, hingga
+              keluarga besar TK IT Afiyah Majalengka.
             </p>
           </div>
 
+          {/* Filter Kategori */}
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-9">
+            {GALLERY_CATEGORIES.map((cat) => {
+              const count =
+                cat === 'Semua'
+                  ? GALLERY_ITEMS.length
+                  : GALLERY_ITEMS.filter((i) => i.category === cat).length;
+              const isActive = galleryCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setGalleryCategory(cat)}
+                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all border ${
+                    isActive
+                      ? 'bg-sky-700 text-white border-sky-700 shadow-sm'
+                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-sky-300 hover:bg-sky-50'
+                  }`}
+                >
+                  {cat}{' '}
+                  <span className={`ml-1 text-[11px] ${isActive ? 'text-sky-200' : 'text-slate-400'}`}>
+                    ({count})
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {GALLERY_ITEMS.map((item) => (
+            {filteredGallery.map((item) => (
               <div
                 key={item.src}
                 onClick={() => setLightboxImage(item)}
@@ -851,15 +1048,16 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
                   <img
                     src={item.src}
                     alt={item.title}
+                    loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-900/70 text-white text-[11px] font-semibold backdrop-blur-sm">
+                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-[11px] font-semibold backdrop-blur-sm">
                     {item.category}
                   </div>
                 </div>
                 <div className="p-4">
-                  <h3 className="text-sm font-bold text-slate-900">{item.title}</h3>
-                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">{item.desc}</p>
+                  <h3 className="text-sm font-bold text-slate-900 leading-snug">{item.title}</h3>
+                  <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">{item.desc}</p>
                 </div>
               </div>
             ))}
