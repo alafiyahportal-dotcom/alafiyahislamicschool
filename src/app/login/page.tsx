@@ -33,7 +33,7 @@ const UNIT_THEMES: Record<UnitKey, UnitTheme> = {
   sd: {
     key: 'sd',
     name: 'SDIT Al-Afiyah',
-    copyrightName: 'SD IT Al-Afiyah',
+    copyrightName: 'SDIT Al-Afiyah',
     logo: '/images/sd-logo.png',
     primaryColor: '#00594f',
     accentColor: '#e5a93b',
@@ -52,18 +52,18 @@ const UNIT_THEMES: Record<UnitKey, UnitTheme> = {
   },
   tk: {
     key: 'tk',
-    name: 'TK IT Al-Afiyah',
-    copyrightName: 'TK IT Al-Afiyah',
-    logo: '/images/sd-logo.png',
-    primaryColor: '#0284c7',
+    name: 'TKIT Al-Afiyah',
+    copyrightName: 'TKIT Al-Afiyah',
+    logo: '/images/tk-logo.png',
+    primaryColor: '#0C4A6E',
     accentColor: '#e5a93b',
     homeUrl: '/tk',
-    registerUrl: '/ppdb/daftar?unit=tk',
+    registerUrl: '/tk/spmb/daftar',
   },
   yayasan: {
     key: 'yayasan',
     name: 'Yayasan Imam Bonjol',
-    copyrightName: 'SD IT Al-Afiyah',
+    copyrightName: 'Yayasan Pendidikan Imam Bonjol (YPIB) Majalengka',
     logo: '/images/ypib-logo.png',
     primaryColor: '#00594f',
     accentColor: '#e5a93b',
@@ -340,18 +340,22 @@ export default function LoginPage() {
       </main>
 
       {/* Clean Copyright Footer */}
-      <footer className="max-w-sm mx-auto w-full text-center text-[11px] text-slate-500">
+      <footer className="max-w-sm mx-auto w-full text-center space-y-1 text-[11px] text-slate-500">
         <p className="font-semibold text-slate-700">
-          © Copyright {currentTheme.copyrightName} x{' '}
+          © 2026 {currentTheme.copyrightName}
+        </p>
+        <p className="text-slate-500">
+          Designed &amp; Developed by{' '}
           <a
-            href="https://modula.studio"
+            href={`https://wa.me/62895352886394?text=${encodeURIComponent(
+              `Halo modulasystems.com, saya tertarik menanyakan informasi seputar jasa pembuatan website seperti yang digunakan di website ${currentTheme.name}. Boleh minta info detail dan paketnya?`
+            )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-bold hover:underline"
+            className="font-bold text-slate-800 hover:underline"
           >
-            modula.studio
-          </a>{' '}
-          2026.
+            modulasystems.com
+          </a>
         </p>
       </footer>
 
