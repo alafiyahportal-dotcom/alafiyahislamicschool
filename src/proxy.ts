@@ -211,7 +211,7 @@ export function proxy(request: NextRequest) {
     // Prevents falling back to root /ppdb/daftar which is SDIT-specific
     if (pathname === '/ppdb' || pathname.startsWith('/ppdb/')) {
       const subpath = pathname.replace(/^\/ppdb/, '');
-      const targetPath = subdomain === 'tk' ? '/' : `/spmb${subpath}`;
+      const targetPath = subdomain === 'tk' ? '/spmb' : `/spmb${subpath}`;
       const redirectUrl = new URL(`${targetPath}${request.nextUrl.search}`, publicOrigin);
       return NextResponse.redirect(redirectUrl);
     }

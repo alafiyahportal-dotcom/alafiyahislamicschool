@@ -151,7 +151,7 @@ export default function Navbar({
           title: 'TK IT AFIYAH',
           subtitle: 'MAJALENGKA • TERAKREDITASI BAN-PDM',
           homeUrl: getUnitHomeUrl('tk'),
-          ppdbLink: `${getUnitHomeUrl('tk')}#spmb`,
+          ppdbLink: '/tk/spmb',
           ctaText: 'Info SPMB',
           secondaryLogoUrl: '/images/ypib-logo.png',
           logoUrl: '/images/tk-logo.png',
@@ -203,7 +203,7 @@ export default function Navbar({
     },
     {
       name: 'Profil',
-      href: activeSlug === 'sd' ? '/sd/profil' : activeSlug === 'smp' ? '/smp/profil' : '/profil',
+      href: activeSlug === 'sd' ? '/sd/profil' : activeSlug === 'smp' ? '/smp/profil' : activeSlug === 'tk' ? '/tk/profil' : '/profil',
       hasDropdown: true,
       items: activeSlug === 'sd'
         ? [
@@ -220,13 +220,12 @@ export default function Navbar({
             { label: 'Galeri & Dokumentasi', href: '/smp/dokumentasi' },
             { label: 'Kontak & Lokasi', href: '/smp/kontak' },
           ]
-        : activeSlug
+        : activeSlug === 'tk'
         ? [
-            { label: 'Profil & Visi TK IT Afiyah', href: `${brandConfig.homeUrl}#tentang` },
-            { label: 'Target Hafalan Ananda', href: `${brandConfig.homeUrl}#hafalan` },
-            { label: 'Rasio Anak & Ustadzah', href: `${brandConfig.homeUrl}#rasio` },
-            { label: 'Galeri Kelas & Gedung', href: `${brandConfig.homeUrl}#galeri` },
-            { label: 'Kontak & Lokasi', href: `${brandConfig.homeUrl}#kontak` },
+            { label: 'Profil & Akreditasi BAN-PDM', href: '/tk/profil' },
+            { label: 'Dewan Ustadzah & Rasio Kelas', href: '/tk/guru' },
+            { label: 'Dokumentasi Kegiatan', href: '/tk/dokumentasi' },
+            { label: 'Kontak & Lokasi', href: '/tk/kontak' },
           ]
         : [
             { label: 'Tentang Yayasan', href: '/profil#tentang' },
@@ -254,7 +253,7 @@ export default function Navbar({
       : [
           {
             name: 'Program',
-            href: activeSlug === 'sd' ? '/sd/program' : activeSlug === 'smp' ? '/smp/program' : `${brandConfig.homeUrl}#programs`,
+            href: activeSlug === 'sd' ? '/sd/program' : activeSlug === 'smp' ? '/smp/program' : '/tk/program',
             hasDropdown: true,
             items: activeSlug === 'sd'
               ? [
@@ -270,51 +269,75 @@ export default function Navbar({
                   { label: 'Testimoni & Suara Sekolah', href: '/smp/testimoni' },
                 ]
               : [
-                  { label: '9 Program Khas TK IT', href: `${brandConfig.homeUrl}#programs` },
-                  { label: 'Target Hafalan Juz 30 & Adab', href: `${brandConfig.homeUrl}#hafalan` },
-                  { label: 'Rasio Kelas & Ustadzah', href: `${brandConfig.homeUrl}#rasio` },
-                  { label: 'Biaya & Syarat SPMB', href: `${brandConfig.homeUrl}#spmb` },
+                  { label: '9 Program Khas TK IT Afiyah', href: '/tk/program' },
+                  { label: 'Target Hafalan Ananda', href: '/tk/profil#hafalan' },
+                  { label: 'Rasio Anak & Ustadzah', href: '/tk/guru' },
                 ],
           },
         ]),
     {
       name: 'Berita & Agenda',
-      href: activeSlug === 'sd' ? '/sd/berita' : activeSlug === 'smp' ? '/smp/berita' : (activeSlug ? `/berita?school=${activeSlug}` : '/berita'),
+      href: activeSlug === 'sd' ? '/sd/berita' : activeSlug === 'smp' ? '/smp/berita' : activeSlug === 'tk' ? '/tk/berita' : '/berita',
       hasDropdown: true,
-      items: [
-        { label: 'Berita & Kegiatan Terbaru', href: activeSlug === 'sd' ? '/sd/berita' : activeSlug === 'smp' ? '/smp/berita' : (activeSlug ? `/berita?school=${activeSlug}` : '/berita') },
-        { label: 'Prestasi Murid', href: activeSlug === 'sd' ? '/sd/berita?cat=prestasi' : activeSlug === 'smp' ? '/smp/berita?cat=prestasi' : (activeSlug ? `/berita?cat=prestasi&school=${activeSlug}` : '/berita?cat=prestasi') },
-        { label: 'Agenda & Kalender Akademik', href: activeSlug === 'sd' ? '/sd/agenda' : activeSlug === 'smp' ? '/smp/agenda' : (activeSlug ? `/agenda?school=${activeSlug}` : '/agenda') },
-      ],
+      items: activeSlug === 'tk'
+        ? [
+            { label: 'Berita & Kegiatan TK IT', href: '/tk/berita' },
+            { label: 'Dokumentasi Foto Kegiatan', href: '/tk/dokumentasi' },
+          ]
+        : [
+            { label: 'Berita & Kegiatan Terbaru', href: activeSlug === 'sd' ? '/sd/berita' : activeSlug === 'smp' ? '/smp/berita' : '/berita' },
+            { label: 'Prestasi Murid', href: activeSlug === 'sd' ? '/sd/berita?cat=prestasi' : activeSlug === 'smp' ? '/smp/berita?cat=prestasi' : '/berita?cat=prestasi' },
+            { label: 'Agenda & Kalender Akademik', href: activeSlug === 'sd' ? '/sd/agenda' : activeSlug === 'smp' ? '/smp/agenda' : '/agenda' },
+          ],
     },
     {
       name: 'SPMB',
-      href: activeSlug === 'sd' ? '/sd/spmb' : activeSlug === 'smp' ? '/smp/spmb' : (activeSlug ? `/ppdb/daftar?school=${activeSlug}` : '/ppdb/daftar'),
+      href: activeSlug === 'sd' ? '/sd/spmb' : activeSlug === 'smp' ? '/smp/spmb' : activeSlug === 'tk' ? '/tk/spmb' : '/ppdb/daftar',
       hasDropdown: true,
-      items: [
-        { label: 'Informasi & Alur SPMB', href: activeSlug === 'sd' ? '/sd/spmb' : activeSlug === 'smp' ? '/smp/spmb' : (activeSlug ? `/ppdb/daftar?school=${activeSlug}` : '/ppdb/daftar') },
-        { label: 'Formulir Pendaftaran Online', href: activeSlug === 'sd' ? '/sd/spmb/daftar' : activeSlug === 'smp' ? '/smp/spmb/daftar' : (activeSlug ? `/ppdb/daftar?school=${activeSlug}` : '/ppdb/daftar') },
-        { label: 'Cek Status Seleksi', href: activeSlug === 'sd' ? '/sd/spmb/cek-status' : activeSlug === 'smp' ? '/smp/spmb/cek-status' : (activeSlug ? `/ppdb/cek-status?school=${activeSlug}` : '/ppdb/cek-status') },
-        { label: 'Pengumuman Kelulusan', href: activeSlug === 'sd' ? '/sd/spmb/pengumuman' : activeSlug === 'smp' ? '/smp/spmb/pengumuman' : (activeSlug ? `/ppdb/pengumuman?school=${activeSlug}` : '/ppdb/pengumuman') },
-      ],
+      items: activeSlug === 'tk'
+        ? [
+            { label: 'Informasi & Biaya Awal Masuk', href: '/tk/spmb' },
+            { label: 'Syarat Pendaftaran', href: '/tk/spmb#syarat' },
+            { label: 'Brosur Resmi SPMB', href: '/tk/spmb#brosur' },
+          ]
+        : [
+            { label: 'Informasi & Alur SPMB', href: activeSlug === 'sd' ? '/sd/spmb' : activeSlug === 'smp' ? '/smp/spmb' : '/ppdb/daftar' },
+            { label: 'Formulir Pendaftaran Online', href: activeSlug === 'sd' ? '/sd/spmb/daftar' : activeSlug === 'smp' ? '/smp/spmb/daftar' : '/ppdb/daftar' },
+            { label: 'Cek Status Seleksi', href: activeSlug === 'sd' ? '/sd/spmb/cek-status' : activeSlug === 'smp' ? '/smp/spmb/cek-status' : '/ppdb/cek-status' },
+            { label: 'Pengumuman Kelulusan', href: activeSlug === 'sd' ? '/sd/spmb/pengumuman' : activeSlug === 'smp' ? '/smp/spmb/pengumuman' : '/ppdb/pengumuman' },
+          ],
     },
     {
       name: 'Lainnya',
       href: '#',
       hasDropdown: true,
-      items: [
-        { label: 'Program Affiliate Wali Murid', href: activeSlug ? `/affiliate?school=${activeSlug}` : '/affiliate' },
-        { label: 'Doa & Dzikir Harian', href: activeSlug === 'sd' ? '/sd/doa-dzikir' : activeSlug === 'smp' ? '/smp/doa-dzikir' : (activeSlug ? `/doa-dzikir?school=${activeSlug}` : '/doa-dzikir') },
-        {
-          label: 'Hubungi via WhatsApp',
-          href: activeSlug === 'sd'
-            ? 'https://wa.me/6281310139001?text=Assalamu%27alaikum%20Panitia%20SDIT%20Al-Afiyah'
-            : activeSlug === 'smp'
-            ? 'https://wa.me/6282249357893?text=Assalamu%27alaikum%20Panitia%20SMP%20IT%20Al-Afiyah'
-            : 'https://wa.me/6281223344552?text=Assalamu%27alaikum%20Al-Afiyah',
-          openInNewTab: true,
-        },
-      ],
+      items: activeSlug === 'tk'
+        ? [
+            { label: 'Doa & Dzikir Harian', href: '/doa-dzikir?school=tk' },
+            {
+              label: 'Hubungi via WhatsApp',
+              href: 'https://wa.me/6282117835974?text=Assalamu%27alaikum%20Ustadzah%20Panitia%20SPMB%20TK%20IT%20Afiyah%20Majalengka',
+              openInNewTab: true,
+            },
+            {
+              label: 'Instagram @tkit.afiyah',
+              href: 'https://instagram.com/tkit.afiyah',
+              openInNewTab: true,
+            },
+          ]
+        : [
+            { label: 'Program Affiliate Wali Murid', href: activeSlug ? `/affiliate?school=${activeSlug}` : '/affiliate' },
+            { label: 'Doa & Dzikir Harian', href: activeSlug === 'sd' ? '/sd/doa-dzikir' : activeSlug === 'smp' ? '/smp/doa-dzikir' : '/doa-dzikir' },
+            {
+              label: 'Hubungi via WhatsApp',
+              href: activeSlug === 'sd'
+                ? 'https://wa.me/6281310139001?text=Assalamu%27alaikum%20Panitia%20SDIT%20Al-Afiyah'
+                : activeSlug === 'smp'
+                ? 'https://wa.me/6282249357893?text=Assalamu%27alaikum%20Panitia%20SMP%20IT%20Al-Afiyah'
+                : 'https://wa.me/6281223344552?text=Assalamu%27alaikum%20Al-Afiyah',
+              openInNewTab: true,
+            },
+          ],
     },
   ];
 
@@ -334,9 +357,9 @@ export default function Navbar({
     { title: 'Agenda & Kalender Kegiatan', url: '/agenda', cat: 'Informasi' },
     { title: 'Berita & Kajian Artikel Islam', url: '/berita', cat: 'Artikel' },
     { title: 'Doa & Dzikir Harian Murid', url: '/doa-dzikir', cat: 'Ibadah' },
-    { title: 'Tanya Ustadz & Konsultasi Syar’i', url: 'https://wa.me/6281223344552', cat: 'Konsultasi' },
-    { title: 'Affiliate Al-Afiyah', url: '/affiliate', cat: 'Affiliate' },
-    { title: 'Kontak & Lokasi Sekolah Terpadu', url: '/kontak', cat: 'Kontak' },
+    { title: 'Tanya Ustadz & Konsultasi Syar’i', url: activeSlug === 'tk' ? 'https://wa.me/6282117835974' : 'https://wa.me/6281223344552', cat: 'Konsultasi' },
+    ...(activeSlug !== 'tk' ? [{ title: 'Affiliate Al-Afiyah', url: '/affiliate', cat: 'Affiliate' }] : []),
+    { title: 'Kontak & Lokasi Sekolah', url: activeSlug === 'tk' ? '/tk/kontak' : activeSlug === 'sd' ? '/sd/kontak' : activeSlug === 'smp' ? '/smp/kontak' : '/kontak', cat: 'Kontak' },
     { title: 'Login Portal Admin & Panitia', url: '/login', cat: 'Portal' },
   ];
 
@@ -364,17 +387,23 @@ export default function Navbar({
                 ? 'bg-[#020148] border-white/10 shadow-lg'
                 : activeSlug === 'sd'
                 ? 'bg-[#034433] border-white/10 shadow-lg'
+                : activeSlug === 'tk'
+                ? 'bg-[#0C4A6E] border-white/10 shadow-lg'
                 : 'bg-[#08352c] border-white/10 shadow-lg'
               : shouldBeTransparent
               ? activeSlug === 'sd'
                 ? 'bg-[#034433]/95 backdrop-blur-md border-white/10 shadow-none'
                 : activeSlug === 'smp'
                 ? 'bg-[#020148]/90 backdrop-blur-md border-white/10 shadow-none'
+                : activeSlug === 'tk'
+                ? 'bg-[#0C4A6E]/90 backdrop-blur-md border-white/10 shadow-none'
                 : 'bg-[#08352c]/90 backdrop-blur-md border-white/10 shadow-none'
               : activeSlug === 'smp'
               ? 'max-lg:bg-[#020148] max-lg:border-white/10 bg-white/95 backdrop-blur-md shadow-md border-slate-200/90'
               : activeSlug === 'sd'
               ? 'max-lg:bg-[#034433] max-lg:border-white/10 bg-white/95 backdrop-blur-md shadow-md border-slate-200/90'
+              : activeSlug === 'tk'
+              ? 'max-lg:bg-[#0C4A6E] max-lg:border-white/10 bg-white/95 backdrop-blur-md shadow-md border-slate-200/90'
               : 'max-lg:bg-[#08352c] max-lg:border-white/10 bg-white/95 backdrop-blur-md shadow-md border-slate-200/90'
           }`}
         >
