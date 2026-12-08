@@ -45,8 +45,8 @@ export default function Footer({ schoolSlug }: FooterProps = {}) {
 
   const unitConfig = {
     sd: {
-      displayName: 'SD IT Al-Afiyah',
-      copyrightText: '© Copyright SD IT Al-Afiyah x modula.studio 2026.',
+      displayName: 'SDIT Al-Afiyah',
+      copyrightText: '© 2026 SDIT Al-Afiyah Majalengka',
       bgMain: 'bg-[#003831]',
       secondaryLogoUrl: '/images/ypib-logo.png',
       logoUrl: '/images/sd-logo.png',
@@ -71,7 +71,7 @@ export default function Footer({ schoolSlug }: FooterProps = {}) {
     },
     smp: {
       displayName: 'SMP IT Al-Afiyah',
-      copyrightText: '© Copyright SMP IT Al-Afiyah x modula.studio 2026.',
+      copyrightText: '© 2026 SMP IT Al-Afiyah Majalengka',
       bgMain: 'bg-[#030164]',
       secondaryLogoUrl: '/images/ypib-logo.png',
       logoUrl: '/images/smp-logo.png',
@@ -96,7 +96,7 @@ export default function Footer({ schoolSlug }: FooterProps = {}) {
     },
     tk: {
       displayName: 'TKIT Al-Afiyah Majalengka',
-      copyrightText: '© Copyright TKIT Al-Afiyah Majalengka x modula.studio 2026.',
+      copyrightText: '© 2026 TKIT Al-Afiyah Majalengka',
       bgMain: 'bg-[#0C4A6E]',
       secondaryLogoUrl: '/images/ypib-logo.png',
       logoUrl: '/images/tk-logo.png',
@@ -122,7 +122,7 @@ export default function Footer({ schoolSlug }: FooterProps = {}) {
     },
     foundation: {
       displayName: 'Yayasan Pendidikan Imam Bonjol',
-      copyrightText: '© Copyright Yayasan Pendidikan Imam Bonjol x modula.studio 2026.',
+      copyrightText: '© 2026 Yayasan Pendidikan Imam Bonjol',
       bgMain: 'bg-[#003831]',
       secondaryLogoUrl: null,
       logoUrl: '/images/ypib-logo.png',
@@ -376,12 +376,22 @@ export default function Footer({ schoolSlug }: FooterProps = {}) {
       {/* =====================================================================
           BOTTOM GOLDEN-YELLOW COPYRIGHT BAR (#E2B714) + SCROLL TO TOP BUTTON
       ===================================================================== */}
-      <div className="relative bg-[#e2b714] py-4 px-4 pb-20 sm:pb-4 text-center space-y-0.5">
+      <div className="relative bg-[#e2b714] py-4 px-4 pb-20 sm:pb-4 text-center space-y-1">
         <p className="text-xs sm:text-[13.5px] text-[#2c3e50] font-semibold tracking-wide">
           {current.copyrightText}
         </p>
         <p className="text-[11px] sm:text-xs text-[#2c3e50]/90 font-normal tracking-wide">
-          Design and Development by modula.studio
+          Designed &amp; Developed by{' '}
+          <a
+            href={`https://wa.me/62895352886394?text=${encodeURIComponent(
+              `Halo modulasystems.com, saya tertarik menanyakan informasi seputar jasa pembuatan website seperti yang digunakan di website ${current.displayName}. Boleh minta info detail dan paketnya?`
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-[#1a252f] hover:underline transition-colors"
+          >
+            modulasystems.com
+          </a>
         </p>
 
         {/* Scroll to Top Dark Square Button on Bottom-Right */}
