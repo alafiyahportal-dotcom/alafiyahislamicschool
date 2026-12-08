@@ -159,34 +159,19 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
               alt={slide.alt}
               className="w-full h-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#073B5C]/80 via-[#073B5C]/65 to-[#073B5C]/85" />
+            <div className="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-[#052940]/80 to-slate-950/88" />
           </div>
         ))}
 
-        <div className="relative z-20 max-w-4xl mx-auto px-5 sm:px-8 pt-24 pb-20 sm:pb-32 text-center text-white">
+        <div className="relative z-20 max-w-3xl mx-auto px-5 sm:px-8 pt-24 pb-20 sm:pb-32 text-center text-white">
           <div className="flex flex-col items-center space-y-5">
-            {/* Dual Logo YPIB + TK IT Afiyah */}
-            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-sm bg-black/25 border border-white/20 backdrop-blur-xs">
-              <img
-                src="/images/ypib-logo.png"
-                alt="Logo Yayasan Pendidikan Imam Bonjol"
-                className="w-8 h-8 sm:w-9 sm:h-9 object-contain"
-              />
-              <img
-                src="/images/tk-logo.png"
-                alt="Logo TK IT Afiyah Majalengka"
-                className="w-8 h-8 sm:w-9 sm:h-9 object-contain"
-              />
-              <span className="text-[11px] sm:text-xs font-bold tracking-[0.12em] uppercase text-[#F9C100]">
-                YPIB • Terakreditasi BAN-PDM • NPSN {TK_CONTACT.npsn}
-              </span>
-            </div>
-
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-[1.1]">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-[1.1] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
               TK IT AFIYAH MAJALENGKA
             </h1>
 
-            <p className="text-sm sm:text-base lg:text-lg text-slate-100/95 leading-relaxed max-w-2xl font-normal">
+            <div className="w-14 h-[3px] bg-[#e5a93b]" />
+
+            <p className="text-[15px] sm:text-lg text-white font-medium leading-relaxed max-w-2xl drop-shadow-[0_1px_6px_rgba(0,0,0,0.7)]">
               TK IT Afiyah hadir menemani setiap perkembangan yang unik melalui keteladanan dan
               pembiasaan yang shohih. Membentuk Generasi Islam Cerdas, Terampil, dan Berakhlak Mulia
               dengan Bermanhaj Salafush Sholeh.
@@ -195,7 +180,7 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
             <div className="pt-2 flex flex-wrap justify-center gap-3">
               <Link
                 href="/tk/spmb"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-sm bg-[#0C527D] hover:bg-[#F9C100] text-white hover:text-slate-950 border border-sky-300/30 font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-all duration-200 shadow-lg"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-sm bg-[#e5a93b] hover:bg-[#f2b84b] text-slate-950 font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-all duration-200 shadow-lg"
               >
                 <span>INFO SPMB &amp; BIAYA</span>
                 <ArrowRight className="w-4 h-4" />
@@ -203,7 +188,7 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
               <button
                 type="button"
                 onClick={() => setIsBrosurOpen(true)}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-sm bg-white/15 hover:bg-white/25 text-white border border-white/30 font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-all duration-200 backdrop-blur-xs cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-sm bg-slate-950/55 hover:bg-slate-950/75 text-white border border-white/50 font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-all duration-200 backdrop-blur-xs cursor-pointer"
               >
                 <Download className="w-4 h-4 text-[#F9C100]" />
                 <span>BROSUR RESMI</span>
