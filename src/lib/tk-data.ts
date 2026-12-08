@@ -3,7 +3,7 @@
 export const TK_CONTACT = {
   schoolName: 'TKIT Al-Afiyah Majalengka',
   fullName: 'Taman Kanak-Kanak Islam Terpadu Al-Afiyah Majalengka',
-  slogan: 'Love - Faith - Grow',
+  slogan: 'Rahmah Yaqin Bertumbuh',
   foundation: 'Yayasan Pendidikan Imam Bonjol (YPIB) Majalengka',
   npsn: '69894516',
   accreditation: 'Terakreditasi BAN-PDM',

@@ -134,7 +134,7 @@ export default function AlAfiyahLogo({
               TKIT AL-AFIYAH
             </span>
             <span className="text-[10px] font-semibold text-sky-700 tracking-wider uppercase mt-0.5">
-              Love - Faith - Grow
+              Rahmah Yaqin Bertumbuh
             </span>
           </div>
         )}

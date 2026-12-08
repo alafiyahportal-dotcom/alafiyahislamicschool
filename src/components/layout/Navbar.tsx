@@ -149,7 +149,7 @@ export default function Navbar({
           code: 'TK',
           arabic: '',
           title: 'TKIT AL-AFIYAH',
-          subtitle: 'LOVE - FAITH - GROW',
+          subtitle: 'RAHMAH YAQIN BERTUMBUH',
           homeUrl: getUnitHomeUrl('tk'),
           ppdbLink: '/tk/spmb/daftar',
           ctaText: 'DAFTAR',

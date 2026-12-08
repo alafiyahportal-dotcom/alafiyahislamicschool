@@ -101,7 +101,7 @@ export default function Footer({ schoolSlug }: FooterProps = {}) {
       secondaryLogoUrl: '/images/ypib-logo.png',
       logoUrl: '/images/tk-logo.png',
       accreditationLabel: 'Terakreditasi BAN-PDM • NPSN 69894516',
-      pillarTitle: 'Love - Faith - Grow',
+      pillarTitle: 'Rahmah Yaqin Bertumbuh',
       pillarSubtitle: 'Juz 30, Doa Harian & Hadis Pendek',
       address:
         'Jl. Gerakan Koperasi, Majalengka Wetan, Kec. Majalengka, Kab. Majalengka, Jawa Barat 45411',

@@ -172,7 +172,7 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
             </h1>
 
             <p className="text-sm sm:text-lg font-extrabold uppercase tracking-[0.28em] text-[#F9C100] drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">
-              Love - Faith - Grow
+              Rahmah Yaqin Bertumbuh
             </p>
 
             <div className="w-14 h-[3px] bg-[#e5a93b]" />
