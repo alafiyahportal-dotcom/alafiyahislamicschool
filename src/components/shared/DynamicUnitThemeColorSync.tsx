@@ -220,7 +220,7 @@ export function applyPwaIdentityToDocument(
     iconUrl = '/images/tk-logo.png?v=1';
     themeColor = UNIT_THEME_COLORS.tk;
     manifestUrl = '/manifest.json';
-    appTitle = 'TK IT Afiyah Majalengka';
+    appTitle = 'TKIT Al-Afiyah Majalengka';
   } else {
     // Yayasan / Foundation / Root Web
     iconUrl = '/images/ypib-logo.png?v=3';

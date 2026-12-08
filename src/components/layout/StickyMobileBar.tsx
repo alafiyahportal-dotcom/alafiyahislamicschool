@@ -47,7 +47,7 @@ export default function StickyMobileBar({
 
   const waHref = `https://wa.me/${waPhone}?text=${encodeURIComponent(
     schoolSlug === 'tk'
-      ? "Assalamu'alaikum Ustadzah Panitia SPMB TK IT Afiyah Majalengka, saya ingin bertanya mengenai pendaftaran murid baru 2026/2027."
+      ? "Assalamu'alaikum Ustadzah Panitia SPMB TKIT Al-Afiyah Majalengka, saya ingin bertanya mengenai pendaftaran murid baru 2026/2027."
       : `Assalamu'alaikum Admin ${schoolName}, saya ingin konsultasi mengenai pendaftaran murid baru SPMB 2027/2028.`
   )}`;
 

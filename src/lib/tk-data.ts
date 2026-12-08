@@ -1,8 +1,8 @@
-// Single source of truth for official TK IT Afiyah Majalengka data & media assets
+// Single source of truth for official TKIT Al-Afiyah Majalengka data & media assets
 
 export const TK_CONTACT = {
-  schoolName: 'TK IT Afiyah Majalengka',
-  fullName: 'Taman Kanak-Kanak Islam Terpadu Afiyah Majalengka',
+  schoolName: 'TKIT Al-Afiyah Majalengka',
+  fullName: 'Taman Kanak-Kanak Islam Terpadu Al-Afiyah Majalengka',
   slogan: 'Love - Faith - Grow',
   foundation: 'Yayasan Pendidikan Imam Bonjol (YPIB) Majalengka',
   npsn: '69894516',
@@ -22,12 +22,12 @@ export const TK_CONTACT = {
 export function getTkWaUrl(phone: string = TK_CONTACT.waPrimary, customText?: string): string {
   const text =
     customText ||
-    "Assalamu'alaikum Ustadzah Panitia SPMB TK IT Afiyah Majalengka, saya ingin bertanya mengenai informasi pendaftaran murid baru Tahun Ajaran 2026/2027.";
+    "Assalamu'alaikum Ustadzah Panitia SPMB TKIT Al-Afiyah Majalengka, saya ingin bertanya mengenai informasi pendaftaran murid baru Tahun Ajaran 2026/2027.";
   return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 }
 
 export const TK_IDENTITAS = [
-  { label: 'Nama Sekolah', value: 'TK IT Afiyah Majalengka' },
+  { label: 'Nama Sekolah', value: 'TKIT Al-Afiyah Majalengka' },
   { label: 'NPSN', value: '69894516' },
   { label: 'Status Akreditasi', value: 'Terakreditasi BAN-PDM' },
   { label: 'Yayasan Penyelenggara', value: 'Yayasan Pendidikan Imam Bonjol (YPIB) Majalengka' },
@@ -44,7 +44,7 @@ export const TK_RASIO_KELAS = [
     kapasitas: 'Maksimal 15 ananda',
     pendamping: '3 ustadzah',
     image: '/images/tk-kelas-a-formal.jpg',
-    imageAlt: 'Foto Kelas A TK IT Afiyah Majalengka bersama 3 ustadzah',
+    imageAlt: 'Foto Kelas A TKIT Al-Afiyah Majalengka bersama 3 ustadzah',
     desc: 'Pendampingan intensif oleh 3 ustadzah untuk menumbuhkan rasa aman, kemandirian awal, dan pembiasaan ibadah harian.',
   },
   {
@@ -52,7 +52,7 @@ export const TK_RASIO_KELAS = [
     kapasitas: 'Maksimal 15 ananda',
     pendamping: '2 ustadzah',
     image: '/images/tk-kelas-b1-formal.jpg',
-    imageAlt: 'Foto Kelas B1 TK IT Afiyah Majalengka bersama 2 ustadzah',
+    imageAlt: 'Foto Kelas B1 TKIT Al-Afiyah Majalengka bersama 2 ustadzah',
     desc: 'Penguatan adab, hafalan Juz 30 sesuai tahap perkembangan, doa harian, hadis pendek, serta kesiapan literasi dan numerasi.',
   },
   {
@@ -60,7 +60,7 @@ export const TK_RASIO_KELAS = [
     kapasitas: 'Maksimal 15 ananda',
     pendamping: '2 ustadzah',
     image: '/images/tk-kelas-b2-formal.jpg',
-    imageAlt: 'Foto Kelas B2 TK IT Afiyah Majalengka bersama 2 ustadzah',
+    imageAlt: 'Foto Kelas B2 TKIT Al-Afiyah Majalengka bersama 2 ustadzah',
     desc: 'Eksplorasi STEAM, proyek kreatif, pembiasaan kemandirian, dan kesiapan melanjutkan ke jenjang Sekolah Dasar.',
   },
 ];
@@ -306,7 +306,7 @@ export const TK_GALLERY_ITEMS: TkGalleryItem[] = [
     src: '/images/tk-kegiatan/outing-yogya-depan.jpg',
     title: 'Foto Bersama Outing Class',
     category: 'Outing & Field Trip',
-    desc: 'Kebersamaan seluruh ananda TK IT Afiyah dan para ustadzah pada agenda kunjungan edukatif.',
+    desc: 'Kebersamaan seluruh ananda TKIT Al-Afiyah dan para ustadzah pada agenda kunjungan edukatif.',
   },
   {
     src: '/images/tk-kegiatan/outing-bpbd.jpg',
@@ -394,15 +394,15 @@ export const TK_GALLERY_ITEMS: TkGalleryItem[] = [
   },
   {
     src: '/images/tk-kegiatan/dewan-ustadzah.jpg',
-    title: 'Dewan Ustadzah TK IT Afiyah Majalengka',
+    title: 'Dewan Ustadzah TKIT Al-Afiyah Majalengka',
     category: 'Kelas & Sekolah',
-    desc: 'Jajaran ustadzah dan pendidik TK IT Afiyah Majalengka Tahun Periode 2026/2027.',
+    desc: 'Jajaran ustadzah dan pendidik TKIT Al-Afiyah Majalengka Tahun Periode 2026/2027.',
   },
   {
     src: '/images/tk-gedung.jpg',
-    title: 'Gedung TK IT Afiyah Majalengka',
+    title: 'Gedung TKIT Al-Afiyah Majalengka',
     category: 'Kelas & Sekolah',
-    desc: 'Lingkungan sekolah TK IT Afiyah Majalengka di Jl. Gerakan Koperasi, Majalengka Wetan.',
+    desc: 'Lingkungan sekolah TKIT Al-Afiyah Majalengka di Jl. Gerakan Koperasi, Majalengka Wetan.',
   },
   {
     src: '/images/tk-kelas-a-formal.jpg',
@@ -414,7 +414,7 @@ export const TK_GALLERY_ITEMS: TkGalleryItem[] = [
     src: '/images/tk-kelas-a-ceria.jpg',
     title: 'Kelas A (Ceria)',
     category: 'Kelas & Sekolah',
-    desc: 'Keceriaan ananda Kelas A TK IT Afiyah Majalengka.',
+    desc: 'Keceriaan ananda Kelas A TKIT Al-Afiyah Majalengka.',
   },
   {
     src: '/images/tk-kelas-b1-formal.jpg',
@@ -426,7 +426,7 @@ export const TK_GALLERY_ITEMS: TkGalleryItem[] = [
     src: '/images/tk-kelas-b1-ceria.jpg',
     title: 'Kelas B1 (Ceria)',
     category: 'Kelas & Sekolah',
-    desc: 'Keceriaan ananda Kelas B1 TK IT Afiyah Majalengka.',
+    desc: 'Keceriaan ananda Kelas B1 TKIT Al-Afiyah Majalengka.',
   },
   {
     src: '/images/tk-kelas-b2-formal.jpg',
@@ -438,6 +438,6 @@ export const TK_GALLERY_ITEMS: TkGalleryItem[] = [
     src: '/images/tk-kelas-b2-ceria.jpg',
     title: 'Kelas B2 (Ceria)',
     category: 'Kelas & Sekolah',
-    desc: 'Keceriaan ananda Kelas B2 TK IT Afiyah Majalengka.',
+    desc: 'Keceriaan ananda Kelas B2 TKIT Al-Afiyah Majalengka.',
   },
 ];

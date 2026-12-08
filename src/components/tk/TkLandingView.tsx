@@ -68,22 +68,22 @@ const HERO_SLIDES = [
   {
     id: 'tk-hero-1',
     src: '/images/tk-gedung.jpg',
-    alt: 'Gedung TK IT Afiyah Majalengka',
+    alt: 'Gedung TKIT Al-Afiyah Majalengka',
   },
   {
     id: 'tk-hero-2',
     src: '/images/tk-kegiatan/pembiasaan-sholat-dzuhur.jpg',
-    alt: 'Pengenalan Pembiasaan Sholat Dzuhur TK IT Afiyah',
+    alt: 'Pengenalan Pembiasaan Sholat Dzuhur TKIT Al-Afiyah',
   },
   {
     id: 'tk-hero-3',
     src: '/images/tk-kegiatan/fun-cooking-yogya-1.jpg',
-    alt: 'Outing Class Fun Cooking TK IT Afiyah Majalengka',
+    alt: 'Outing Class Fun Cooking TKIT Al-Afiyah Majalengka',
   },
   {
     id: 'tk-hero-4',
     src: '/images/tk-kegiatan/full-day-school.jpg',
-    alt: 'Program Full Day School TK IT Afiyah Majalengka',
+    alt: 'Program Full Day School TKIT Al-Afiyah Majalengka',
   },
 ];
 
@@ -95,7 +95,7 @@ const FEATURE_STRIP = [
   },
   {
     label: 'KURIKULUM & PEMBIASAAN',
-    title: '9 PROGRAM KHAS\nTK IT AFIYAH',
+    title: '9 PROGRAM KHAS\nTKIT AL-AFIYAH',
     href: '/tk/program',
   },
   {
@@ -143,7 +143,7 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-800 font-sans">
-      <Navbar schoolSlug="tk" schoolName="TK IT Afiyah" transparentAtTop={true} />
+      <Navbar schoolSlug="tk" schoolName="TKIT Al-Afiyah" transparentAtTop={true} />
 
       {/* =====================================================================
           1. FULL-BLEED HERO SLIDER (FULL LAYAR HP SAAT AWAL BUKA)
@@ -168,7 +168,7 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
         <div className="relative z-20 max-w-3xl mx-auto px-5 sm:px-8 pt-20 pb-20 sm:pb-32 text-center text-white">
           <div className="flex flex-col items-center space-y-4 sm:space-y-5">
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase leading-[1.1] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
-              TK IT AFIYAH MAJALENGKA
+              TKIT AL-AFIYAH MAJALENGKA
             </h1>
 
             <p className="text-sm sm:text-lg font-extrabold uppercase tracking-[0.28em] text-[#F9C100] drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">
@@ -178,7 +178,7 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
             <div className="w-14 h-[3px] bg-[#e5a93b]" />
 
             <p className="text-[15px] sm:text-lg text-white font-medium leading-relaxed max-w-2xl drop-shadow-[0_1px_6px_rgba(0,0,0,0.7)]">
-              TK IT Afiyah hadir menemani setiap perkembangan yang unik melalui keteladanan dan
+              TKIT Al-Afiyah hadir menemani setiap perkembangan yang unik melalui keteladanan dan
               pembiasaan yang shohih. Membentuk Generasi Islam Cerdas, Terampil, dan Berakhlak Mulia
               dengan Bermanhaj Salafush Sholeh.
             </p>
@@ -283,7 +283,7 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
                 Mengutamakan Kecintaan Al-Qur’an Sesuai Tahap Perkembangan
               </h2>
               <p className="text-sm sm:text-base leading-relaxed text-white/90">
-                Di TK IT Afiyah tidak ditetapkan target jumlah hafalan tertentu. Ananda dibimbing
+                Di TKIT Al-Afiyah tidak ditetapkan target jumlah hafalan tertentu. Ananda dibimbing
                 untuk menghafal Al-Qur’an Juz 30 sesuai dengan kemampuan dan tahap perkembangan
                 masing-masing. Selain itu, pembelajaran juga mencakup hafalan doa-doa harian dan
                 hadis pendek.
@@ -313,14 +313,14 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
                 />
                 <img
                   src="/images/tk-logo.png"
-                  alt="Logo TK IT Afiyah"
+                  alt="Logo TKIT Al-Afiyah"
                   className="w-10 h-10 object-contain bg-white rounded-sm p-1"
                 />
                 <div>
                   <p className="text-xs font-extrabold uppercase tracking-wider text-[#F9C100]">
                     Identitas Resmi
                   </p>
-                  <p className="text-sm font-bold text-white">TK IT Afiyah Majalengka</p>
+                  <p className="text-sm font-bold text-white">TKIT Al-Afiyah Majalengka</p>
                 </div>
               </div>
               <dl className="divide-y divide-white/15 text-xs sm:text-sm">
@@ -403,7 +403,7 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
       </section>
 
       {/* =====================================================================
-          5. 9 PROGRAM KHAS TK IT AFIYAH (EDITORIAL PHOTO GRID)
+          5. 9 PROGRAM KHAS TKIT AL-AFIYAH (EDITORIAL PHOTO GRID)
       ===================================================================== */}
       <section className="py-14 sm:py-20 bg-slate-50 border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
@@ -413,7 +413,7 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
                 Kurikulum &amp; Pembiasaan
               </p>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#073B5C] mt-1">
-                Program Khas TK IT Afiyah
+                Program Khas TKIT Al-Afiyah
               </h2>
               <p className="text-sm text-slate-600 mt-2">
                 Mengintegrasikan nilai-nilai Islam dengan pembelajaran yang menyenangkan, bermakna,
@@ -469,7 +469,7 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
                 Lingkungan Belajar Aman &amp; Nyaman
               </p>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#073B5C] mt-1">
-                Sarana &amp; Fasilitas TK IT Afiyah
+                Sarana &amp; Fasilitas TKIT Al-Afiyah
               </h2>
               <p className="text-sm text-slate-600 mt-2">
                 Ruangan ber-AC yang sejuk serta area bermain yang luas dan aman agar anak bebas
@@ -589,7 +589,7 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
               Sistem Penerimaan Murid Baru • {TK_CONTACT.spmbPeriod}
             </p>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#073B5C] leading-tight">
-              Informasi Biaya Awal Masuk &amp; Pendaftaran TK IT Afiyah
+              Informasi Biaya Awal Masuk &amp; Pendaftaran TKIT Al-Afiyah
             </h2>
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
               Pendaftaran dibuka untuk ananda usia 4–6 tahun. Total biaya awal masuk{' '}
@@ -624,7 +624,7 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
             >
               <img
                 src="/images/tk-brosur-spmb.jpg"
-                alt="Brosur Resmi SPMB TK IT Afiyah Majalengka"
+                alt="Brosur Resmi SPMB TKIT Al-Afiyah Majalengka"
                 className="w-full h-auto object-contain"
               />
               <p className="text-[11px] font-bold uppercase tracking-wider text-center text-[#0C527D] py-2">
@@ -636,7 +636,7 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
       </section>
 
       <Footer schoolSlug="tk" />
-      <StickyMobileBar schoolSlug="tk" waPhone={TK_CONTACT.waPrimary} schoolName="TK IT Afiyah" />
+      <StickyMobileBar schoolSlug="tk" waPhone={TK_CONTACT.waPrimary} schoolName="TKIT Al-Afiyah" />
 
       {/* Modal Brosur Resmi */}
       {isBrosurOpen && (
@@ -659,15 +659,15 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
             <div className="max-h-[82vh] overflow-auto bg-black flex justify-center">
               <img
                 src="/images/tk-brosur-spmb.jpg"
-                alt="Brosur Resmi SPMB TK IT Afiyah Majalengka"
+                alt="Brosur Resmi SPMB TKIT Al-Afiyah Majalengka"
                 className="max-h-[82vh] w-auto object-contain"
               />
             </div>
             <div className="p-3 bg-slate-900 flex items-center justify-between text-white text-xs">
-              <span className="font-bold">Brosur Resmi SPMB TK IT Afiyah Majalengka</span>
+              <span className="font-bold">Brosur Resmi SPMB TKIT Al-Afiyah Majalengka</span>
               <a
                 href="/images/tk-brosur-spmb.jpg"
-                download="Brosur-SPMB-TK-IT-Afiyah-Majalengka.jpg"
+                download="Brosur-SPMB-TKIT-Al-Afiyah-Majalengka.jpg"
                 className="px-3 py-1.5 bg-[#e5a93b] text-slate-950 font-bold rounded-sm"
               >
                 Unduh Brosur

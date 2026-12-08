@@ -4,14 +4,14 @@ import { prisma } from '@/lib/prisma';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'TK IT Afiyah Majalengka | Taman Kanak-Kanak Islam Terpadu Terakreditasi BAN-PDM',
+  title: 'TKIT Al-Afiyah Majalengka | Taman Kanak-Kanak Islam Terpadu Terakreditasi BAN-PDM',
   description:
-    'TK IT Afiyah Majalengka (NPSN 69894516) di bawah naungan Yayasan Pendidikan Imam Bonjol. Hadir menemani setiap perkembangan yang unik melalui keteladanan dan pembiasaan yang shohih.',
+    'TKIT Al-Afiyah Majalengka (NPSN 69894516) di bawah naungan Yayasan Pendidikan Imam Bonjol. Hadir menemani setiap perkembangan yang unik melalui keteladanan dan pembiasaan yang shohih.',
   openGraph: {
-    title: 'TK IT Afiyah Majalengka | Taman Kanak-Kanak Islam Terpadu',
+    title: 'TKIT Al-Afiyah Majalengka | Taman Kanak-Kanak Islam Terpadu',
     description:
       'Membentuk Generasi Islam Cerdas, Terampil, dan Berakhlak Mulia dengan Bermanhaj Salafush Sholeh. Terakreditasi BAN-PDM.',
-    siteName: 'TK IT Afiyah Majalengka',
+    siteName: 'TKIT Al-Afiyah Majalengka',
     locale: 'id_ID',
     type: 'website',
   },
@@ -51,10 +51,10 @@ export default async function TkLandingPage() {
 
   const schoolData: SchoolData = {
     slug: 'tk',
-    name: 'TK IT Afiyah Majalengka',
-    badgeText: 'TK IT AFIYAH MAJALENGKA • TERAKREDITASI BAN-PDM',
+    name: 'TKIT Al-Afiyah Majalengka',
+    badgeText: 'TKIT AL-AFIYAH MAJALENGKA • TERAKREDITASI BAN-PDM',
     tagline:
-      'TK IT Afiyah hadir menemani setiap perkembangan yang unik melalui keteladanan dan pembiasaan yang shohih.',
+      'TKIT Al-Afiyah hadir menemani setiap perkembangan yang unik melalui keteladanan dan pembiasaan yang shohih.',
     primaryColor: '#0C527D',
     accentColor: '#FBBF24',
     registrationFee: 200000,

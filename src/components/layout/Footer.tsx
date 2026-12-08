@@ -95,8 +95,8 @@ export default function Footer({ schoolSlug }: FooterProps = {}) {
       ],
     },
     tk: {
-      displayName: 'TK IT Afiyah Majalengka',
-      copyrightText: '© Copyright TK IT Afiyah Majalengka x modula.studio 2026.',
+      displayName: 'TKIT Al-Afiyah Majalengka',
+      copyrightText: '© Copyright TKIT Al-Afiyah Majalengka x modula.studio 2026.',
       bgMain: 'bg-[#0C4A6E]',
       secondaryLogoUrl: '/images/ypib-logo.png',
       logoUrl: '/images/tk-logo.png',
@@ -111,7 +111,7 @@ export default function Footer({ schoolSlug }: FooterProps = {}) {
       loginHref: '/login?unit=tk',
       sitemapLinks: [
         { label: 'Profil & Akreditasi BAN-PDM', href: '/tk/profil' },
-        { label: '9 Program Khas TK IT Afiyah', href: '/tk/program' },
+        { label: '9 Program Khas TKIT Al-Afiyah', href: '/tk/program' },
         { label: 'Dewan Ustadzah & Rasio Kelas', href: '/tk/guru' },
         { label: 'Sarana & Fasilitas', href: '/tk/fasilitas' },
         { label: 'Dokumentasi Kegiatan', href: '/tk/dokumentasi' },

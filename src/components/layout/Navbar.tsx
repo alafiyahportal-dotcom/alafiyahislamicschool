@@ -148,7 +148,7 @@ export default function Navbar({
         return {
           code: 'TK',
           arabic: '',
-          title: 'TK IT AFIYAH',
+          title: 'TKIT AL-AFIYAH',
           subtitle: 'LOVE - FAITH - GROW',
           homeUrl: getUnitHomeUrl('tk'),
           ppdbLink: '/tk/spmb',
@@ -270,7 +270,7 @@ export default function Navbar({
                   { label: 'Testimoni & Suara Sekolah', href: '/smp/testimoni' },
                 ]
               : [
-                  { label: '9 Program Khas TK IT Afiyah', href: '/tk/program' },
+                  { label: '9 Program Khas TKIT Al-Afiyah', href: '/tk/program' },
                   { label: 'Target Hafalan Ananda', href: '/tk/profil#hafalan' },
                   { label: 'Rasio Anak & Ustadzah', href: '/tk/guru' },
                 ],

@@ -13,9 +13,9 @@ import {
 } from '@/lib/tk-data';
 
 export const metadata: Metadata = {
-  title: 'Informasi & Biaya SPMB | TK IT Afiyah Majalengka',
+  title: 'Informasi & Biaya SPMB | TKIT Al-Afiyah Majalengka',
   description:
-    'Sistem Penerimaan Murid Baru (SPMB) TK IT Afiyah Majalengka Januari s.d. Juni 2026: syarat pendaftaran, rincian biaya awal masuk Putra & Putri, dan brosur resmi.',
+    'Sistem Penerimaan Murid Baru (SPMB) TKIT Al-Afiyah Majalengka Januari s.d. Juni 2026: syarat pendaftaran, rincian biaya awal masuk Putra & Putri, dan brosur resmi.',
 };
 
 export default function TkSpmbPage() {
@@ -24,7 +24,7 @@ export default function TkSpmbPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-800 font-sans">
-      <Navbar schoolSlug="tk" schoolName="TK IT Afiyah" transparentAtTop={false} />
+      <Navbar schoolSlug="tk" schoolName="TKIT Al-Afiyah" transparentAtTop={false} />
       <main className="flex-1 pt-16 sm:pt-20">
         <section className="bg-[#0C4A6E] text-white py-8 sm:py-10 border-b-4 border-[#e5a93b]">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -36,7 +36,7 @@ export default function TkSpmbPage() {
               <span className="text-[#e5a93b] font-semibold">SPMB &amp; Biaya</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              SPMB TK IT Afiyah Majalengka ({TK_CONTACT.academicYear})
+              SPMB TKIT Al-Afiyah Majalengka ({TK_CONTACT.academicYear})
             </h1>
           </div>
         </section>
@@ -127,13 +127,13 @@ export default function TkSpmbPage() {
               <div className="border border-slate-200 rounded-sm p-2 bg-white">
                 <img
                   src="/images/tk-brosur-spmb.jpg"
-                  alt="Brosur Resmi SPMB TK IT Afiyah Majalengka"
+                  alt="Brosur Resmi SPMB TKIT Al-Afiyah Majalengka"
                   className="w-full h-auto object-contain"
                 />
               </div>
               <a
                 href="/images/tk-brosur-spmb.jpg"
-                download="Brosur-SPMB-TK-IT-Afiyah-Majalengka.jpg"
+                download="Brosur-SPMB-TKIT-Al-Afiyah-Majalengka.jpg"
                 className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm bg-[#e5a93b] hover:bg-[#d4962a] text-slate-950 text-xs font-extrabold uppercase tracking-wider transition"
               >
                 <Download className="w-4 h-4" />
@@ -144,7 +144,7 @@ export default function TkSpmbPage() {
         </section>
       </main>
       <Footer schoolSlug="tk" />
-      <StickyMobileBar schoolSlug="tk" waPhone={TK_CONTACT.waPrimary} schoolName="TK IT Afiyah" />
+      <StickyMobileBar schoolSlug="tk" waPhone={TK_CONTACT.waPrimary} schoolName="TKIT Al-Afiyah" />
     </div>
   );
 }

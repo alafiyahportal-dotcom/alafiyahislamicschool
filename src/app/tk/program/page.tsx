@@ -8,15 +8,15 @@ import { ChevronRight, ArrowRight } from 'lucide-react';
 import { TK_CONTACT, TK_PROGRAM_KHAS } from '@/lib/tk-data';
 
 export const metadata: Metadata = {
-  title: 'Program Khas | TK IT Afiyah Majalengka',
+  title: 'Program Khas | TKIT Al-Afiyah Majalengka',
   description:
-    '9 Program Khas TK IT Afiyah Majalengka: Pendidikan Qurani & Diniyah, Full Day School, STEAM, Outing Class, Nature Learning, Experiential Learning, Karakter, Potensi Anak, dan Kemitraan Orang Tua.',
+    '9 Program Khas TKIT Al-Afiyah Majalengka: Pendidikan Qurani & Diniyah, Full Day School, STEAM, Outing Class, Nature Learning, Experiential Learning, Karakter, Potensi Anak, dan Kemitraan Orang Tua.',
 };
 
 export default function TkProgramPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-800 font-sans">
-      <Navbar schoolSlug="tk" schoolName="TK IT Afiyah" transparentAtTop={false} />
+      <Navbar schoolSlug="tk" schoolName="TKIT Al-Afiyah" transparentAtTop={false} />
       <main className="flex-1 pt-16 sm:pt-20">
         <section className="bg-[#0C4A6E] text-white py-8 sm:py-10 border-b-4 border-[#e5a93b]">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -28,7 +28,7 @@ export default function TkProgramPage() {
               <span className="text-[#e5a93b] font-semibold">Program Khas</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Program Khas TK IT Afiyah Majalengka
+              Program Khas TKIT Al-Afiyah Majalengka
             </h1>
           </div>
         </section>
@@ -36,9 +36,9 @@ export default function TkProgramPage() {
         <section className="py-10 sm:py-14">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
-              TK IT Afiyah memiliki program pendidikan yang mengintegrasikan nilai-nilai Islam
+              TKIT Al-Afiyah memiliki program pendidikan yang mengintegrasikan nilai-nilai Islam
               dengan pembelajaran yang menyenangkan, bermakna, dan berorientasi pada perkembangan
-              anak. Berikut 9 program khas TK IT Afiyah Majalengka:
+              anak. Berikut 9 program khas TKIT Al-Afiyah Majalengka:
             </p>
 
             <div className="divide-y divide-slate-200 border-t border-b border-slate-200">
@@ -89,7 +89,7 @@ export default function TkProgramPage() {
         </section>
       </main>
       <Footer schoolSlug="tk" />
-      <StickyMobileBar schoolSlug="tk" waPhone={TK_CONTACT.waPrimary} schoolName="TK IT Afiyah" />
+      <StickyMobileBar schoolSlug="tk" waPhone={TK_CONTACT.waPrimary} schoolName="TKIT Al-Afiyah" />
     </div>
   );
 }
