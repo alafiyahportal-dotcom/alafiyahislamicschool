@@ -82,6 +82,7 @@ const PROGRAM_KHAS = [
     icon: BookOpen,
     accent: 'from-sky-500 to-blue-600',
     bg: 'bg-sky-50 text-sky-700 border-sky-100',
+    image: '/images/tk-kegiatan/berdoa-orangtua.jpg',
   },
   {
     no: '02',
@@ -90,6 +91,7 @@ const PROGRAM_KHAS = [
     icon: Clock,
     accent: 'from-emerald-500 to-teal-600',
     bg: 'bg-emerald-50 text-emerald-700 border-emerald-100',
+    image: '/images/tk-gedung.jpg',
   },
   {
     no: '03',
@@ -98,6 +100,7 @@ const PROGRAM_KHAS = [
     icon: FlaskConical,
     accent: 'from-indigo-500 to-sky-600',
     bg: 'bg-indigo-50 text-indigo-700 border-indigo-100',
+    image: '/images/tk-kegiatan/pembelajaran-steam.jpg',
   },
   {
     no: '04',
@@ -106,22 +109,25 @@ const PROGRAM_KHAS = [
     icon: Compass,
     accent: 'from-amber-500 to-orange-500',
     bg: 'bg-amber-50 text-amber-700 border-amber-100',
+    image: '/images/tk-kegiatan/fun-cooking-yogya-1.jpg',
   },
   {
     no: '05',
-    title: 'Nature Learning (Cinta Lingkungan)',
+    title: 'Nature Learning (Pembelajaran Cinta Lingkungan)',
     desc: 'Mengenal alam, tanaman, hewan, manfaat lingkungan, serta membiasakan anak merawat dan menjaga lingkungan.',
     icon: Leaf,
     accent: 'from-green-500 to-emerald-600',
     bg: 'bg-green-50 text-green-700 border-green-100',
+    image: '/images/tk-kegiatan/nature-learning.jpg',
   },
   {
     no: '06',
-    title: 'Experiential Learning',
+    title: 'Experiential Learning (Belajar melalui Pengamatan Langsung)',
     desc: 'Memberikan kesempatan kepada anak untuk belajar melalui praktik, eksplorasi, pengamatan, dan pengalaman nyata.',
     icon: Sun,
     accent: 'from-cyan-500 to-sky-600',
     bg: 'bg-cyan-50 text-cyan-700 border-cyan-100',
+    image: '/images/tk-kegiatan/experiential-learning.jpg',
   },
   {
     no: '07',
@@ -130,6 +136,7 @@ const PROGRAM_KHAS = [
     icon: Heart,
     accent: 'from-rose-500 to-pink-600',
     bg: 'bg-rose-50 text-rose-700 border-rose-100',
+    image: '/images/tk-kegiatan/outing-damkar.jpg',
   },
   {
     no: '08',
@@ -138,6 +145,7 @@ const PROGRAM_KHAS = [
     icon: Sparkles,
     accent: 'from-violet-500 to-purple-600',
     bg: 'bg-violet-50 text-violet-700 border-violet-100',
+    image: '/images/tk-kegiatan/hasil-bunga-barang-bekas.jpg',
   },
   {
     no: '09',
@@ -146,6 +154,7 @@ const PROGRAM_KHAS = [
     icon: HeartHandshake,
     accent: 'from-teal-500 to-emerald-600',
     bg: 'bg-teal-50 text-teal-700 border-teal-100',
+    image: '/images/tk-kegiatan/kegiatan-parenting-masjid.jpg',
   },
 ];
 
@@ -213,6 +222,24 @@ const GALLERY_ITEMS = [
     title: 'Berdoa untuk Kedua Orang Tua',
     category: 'Ibadah & Adab',
     desc: 'Pembiasaan adab dan doa harian ananda memohonkan kebaikan untuk kedua orang tua selepas salat berjamaah.',
+  },
+  {
+    src: '/images/tk-kegiatan/pembelajaran-steam.jpg',
+    title: 'Pembelajaran STEAM',
+    category: 'STEAM & Alam',
+    desc: 'Eksplorasi Science, Technology, Engineering, Art, and Mathematics melalui proyek merancang dan merakit keranjang bertingkat bersama ustadzah.',
+  },
+  {
+    src: '/images/tk-kegiatan/nature-learning.jpg',
+    title: 'Nature Learning (Pembelajaran Cinta Lingkungan)',
+    category: 'STEAM & Alam',
+    desc: 'Mengenal bagian akar dan tanaman melalui layar pintar, pengamatan tanaman langsung, melukis pohon, dan praktik merawat tanaman.',
+  },
+  {
+    src: '/images/tk-kegiatan/experiential-learning.jpg',
+    title: 'Experiential Learning (Belajar melalui Pengamatan Langsung)',
+    category: 'STEAM & Alam',
+    desc: 'Belajar melalui praktik nyata: mengenal kuman/bakteri, membiasakan cuci tangan pakai sabun, menjaga kebersihan kelas, menyapu, dan mengepel.',
   },
   {
     src: '/images/tk-kegiatan/menonton-tanaman-bunga.jpg',
@@ -820,24 +847,45 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
               return (
                 <div
                   key={prog.no}
-                  className="rounded-2xl bg-white border border-slate-200/80 p-6 hover:border-sky-300 hover:shadow-md transition-all flex flex-col"
+                  className="rounded-2xl bg-white border border-slate-200/80 overflow-hidden hover:border-sky-300 hover:shadow-md transition-all flex flex-col"
                 >
-                  <div className="flex items-center justify-between mb-4">
+                  {prog.image && (
                     <div
-                      className={`w-11 h-11 rounded-xl bg-gradient-to-br ${prog.accent} text-white flex items-center justify-center shadow-sm`}
+                      className="relative aspect-[16/10] bg-slate-100 overflow-hidden cursor-pointer group"
+                      onClick={() =>
+                        setLightboxImage({
+                          src: prog.image,
+                          title: `Program ${prog.no} — ${prog.title}`,
+                          desc: prog.desc,
+                        })
+                      }
                     >
-                      <Icon className="w-5 h-5" />
+                      <img
+                        src={prog.image}
+                        alt={prog.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <span
+                        className={`absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-bold border shadow-sm backdrop-blur-sm ${prog.bg}`}
+                      >
+                        Program {prog.no}
+                      </span>
                     </div>
-                    <span
-                      className={`px-2.5 py-1 rounded-full text-xs font-bold border ${prog.bg}`}
-                    >
-                      Program {prog.no}
-                    </span>
+                  )}
+                  <div className="p-5 flex-1 flex flex-col">
+                    <div className="flex items-center gap-3 mb-2.5">
+                      <div
+                        className={`w-9 h-9 rounded-xl bg-gradient-to-br ${prog.accent} text-white flex items-center justify-center shadow-sm shrink-0`}
+                      >
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <h3 className="text-base font-bold text-slate-900 leading-snug">
+                        {prog.title}
+                      </h3>
+                    </div>
+                    <p className="text-sm text-slate-600 leading-relaxed flex-1">{prog.desc}</p>
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900 mb-2 leading-snug">
-                    {prog.title}
-                  </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed flex-1">{prog.desc}</p>
                 </div>
               );
             })}
