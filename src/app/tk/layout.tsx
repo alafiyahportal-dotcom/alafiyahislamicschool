@@ -2,22 +2,24 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: {
-    template: '%s | TK IT Al-Afiyah Majalengka',
-    default: 'TK IT Al-Afiyah Majalengka | PAUD & TK Islam Terpadu Ceria & Shalih',
+    template: '%s | TK IT Afiyah Majalengka',
+    default: 'TK IT Afiyah Majalengka | Taman Kanak-Kanak Islam Terpadu Terakreditasi BAN-PDM',
   },
-  description: 'Penerimaan Peserta Didik Baru (PPDB) TK IT Al-Afiyah Majalengka. Membentuk generasi cerdas, mandiri, dan berakhlakul karimah sejak usia dini.',
+  description:
+    'TK IT Afiyah Majalengka (NPSN 69894516) di bawah naungan Yayasan Pendidikan Imam Bonjol. Hadir menemani setiap perkembangan yang unik melalui keteladanan dan pembiasaan yang shohih.',
   icons: {
     icon: [
-      { url: '/images/sd-logo.png', type: 'image/png' },
+      { url: '/images/tk-logo.png', type: 'image/png' },
       { url: '/favicon.ico', sizes: 'any' },
     ],
-    shortcut: '/images/sd-logo.png',
-    apple: '/images/sd-logo.png',
+    shortcut: '/images/tk-logo.png',
+    apple: '/images/tk-logo.png',
   },
   openGraph: {
-    title: 'TK IT Al-Afiyah Majalengka | PAUD & TK Islam Terpadu',
-    description: 'Pendidikan Anak Usia Dini dan TK Islam Terpadu Al-Afiyah Majalengka di bawah naungan Yayasan Pendidikan Imam Bonjol.',
-    siteName: 'TK IT Al-Afiyah',
+    title: 'TK IT Afiyah Majalengka | Taman Kanak-Kanak Islam Terpadu',
+    description:
+      'Membentuk Generasi Islam Cerdas, Terampil, dan Berakhlak Mulia dengan Bermanhaj Salafush Sholeh. Terakreditasi BAN-PDM.',
+    siteName: 'TK IT Afiyah Majalengka',
     locale: 'id_ID',
     type: 'website',
   },
@@ -28,14 +30,15 @@ const tkWebSiteSchema = {
   '@type': 'WebSite',
   '@id': 'https://tkit.alafiyah.id/#website',
   url: 'https://tkit.alafiyah.id/',
-  name: 'TK IT Al-Afiyah',
+  name: 'TK IT Afiyah Majalengka',
   alternateName: [
     'TK IT Al-Afiyah Majalengka',
-    'TKIT Al-Afiyah',
-    'TKIT Al-Afiyah Majalengka',
-    'PAUD IT Al-Afiyah'
+    'TKIT Afiyah',
+    'TKIT Afiyah Majalengka',
+    'Taman Kanak-Kanak Islam Terpadu Afiyah',
   ],
-  description: 'Pendidikan Anak Usia Dini & TK Islam Terpadu Al-Afiyah Majalengka.',
+  description:
+    'Taman Kanak-Kanak Islam Terpadu Afiyah Majalengka (Terakreditasi BAN-PDM) di bawah Yayasan Pendidikan Imam Bonjol.',
   inLanguage: 'id-ID',
 };
 

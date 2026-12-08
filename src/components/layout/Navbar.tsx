@@ -147,14 +147,14 @@ export default function Navbar({
       case 'tk':
         return {
           code: 'TK',
-          arabic: 'روضة الأطفال الإسلامية العافية',
-          title: schoolName || 'TK IT Al-Afiyah',
-          subtitle: 'Pendidikan Anak Usia Dini • Majalengka',
+          arabic: '',
+          title: 'TK IT AFIYAH',
+          subtitle: 'MAJALENGKA • TERAKREDITASI BAN-PDM',
           homeUrl: getUnitHomeUrl('tk'),
-          ppdbLink: '/ppdb/daftar?school=tk',
-          ctaText: 'Info SPMB TK IT',
-          secondaryLogoUrl: undefined,
-          logoUrl: undefined,
+          ppdbLink: `${getUnitHomeUrl('tk')}#spmb`,
+          ctaText: 'Info SPMB',
+          secondaryLogoUrl: '/images/ypib-logo.png',
+          logoUrl: '/images/tk-logo.png',
         };
       case 'sd':
         return {
@@ -222,10 +222,11 @@ export default function Navbar({
           ]
         : activeSlug
         ? [
-            { label: `Profil ${brandConfig.title}`, href: `${brandConfig.homeUrl}#values` },
-            { label: 'Dewan Guru & Asatidzah', href: `${brandConfig.homeUrl}#teachers` },
-            { label: 'Sarana & Fasilitas', href: `${brandConfig.homeUrl}#facilities` },
-            { label: 'Kontak & Lokasi', href: '/kontak' },
+            { label: 'Profil & Visi TK IT Afiyah', href: `${brandConfig.homeUrl}#tentang` },
+            { label: 'Target Hafalan Ananda', href: `${brandConfig.homeUrl}#hafalan` },
+            { label: 'Rasio Anak & Ustadzah', href: `${brandConfig.homeUrl}#rasio` },
+            { label: 'Galeri Kelas & Gedung', href: `${brandConfig.homeUrl}#galeri` },
+            { label: 'Kontak & Lokasi', href: `${brandConfig.homeUrl}#kontak` },
           ]
         : [
             { label: 'Tentang Yayasan', href: '/profil#tentang' },
@@ -269,9 +270,10 @@ export default function Navbar({
                   { label: 'Testimoni & Suara Sekolah', href: '/smp/testimoni' },
                 ]
               : [
-                  { label: 'Program Unggulan', href: `${brandConfig.homeUrl}#programs` },
-                  { label: 'Pilar Karakter', href: `${brandConfig.homeUrl}#values` },
-                  { label: 'Testimoni Wali Murid', href: `${brandConfig.homeUrl}#testimonials` },
+                  { label: '9 Program Khas TK IT', href: `${brandConfig.homeUrl}#programs` },
+                  { label: 'Target Hafalan Juz 30 & Adab', href: `${brandConfig.homeUrl}#hafalan` },
+                  { label: 'Rasio Kelas & Ustadzah', href: `${brandConfig.homeUrl}#rasio` },
+                  { label: 'Biaya & Syarat SPMB', href: `${brandConfig.homeUrl}#spmb` },
                 ],
           },
         ]),

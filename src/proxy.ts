@@ -193,6 +193,14 @@ export function proxy(request: NextRequest) {
       }
     }
 
+    if (subdomain === 'tk') {
+      if (pathname === '/favicon.ico' || pathname === '/icon.png' || pathname === '/apple-icon.png') {
+        const url = request.nextUrl.clone();
+        url.pathname = '/images/tk-logo.png';
+        return NextResponse.rewrite(url);
+      }
+    }
+
     // If visitor lands on /tk while already on tk subdomain, clean up URL to /
     if (pathname === `/${subdomain}`) {
       const redirectUrl = new URL(`/${request.nextUrl.search}`, publicOrigin);
