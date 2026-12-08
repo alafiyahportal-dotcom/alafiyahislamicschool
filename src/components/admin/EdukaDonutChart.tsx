@@ -30,16 +30,24 @@ export default function EdukaDonutChart({
 }: EdukaDonutChartProps) {
   const [activeSegment, setActiveSegment] = useState<SegmentItem | null>(null);
 
+  const isTk = schoolSlug === 'tk';
   const unitName =
-    schoolSlug === 'foundation' ? 'Yayasan Al-Afiyah' : `${schoolSlug.toUpperCase()} IT Al-Afiyah`;
+    schoolSlug === 'foundation'
+      ? 'Yayasan Al-Afiyah'
+      : schoolSlug === 'sd'
+      ? 'SDIT Al-Afiyah'
+      : schoolSlug === 'tk'
+      ? 'TKIT Al-Afiyah'
+      : 'SMP IT Al-Afiyah';
 
-  const totalSum = totalStudents + totalTeachers + totalParents + totalAffiliates;
+  const effectiveAffiliates = isTk ? 0 : totalAffiliates;
+  const totalSum = totalStudents + totalTeachers + totalParents + effectiveAffiliates;
 
-  // The 4 official categories specified by user
+  // Categories (omit Affiliate for TKIT Al-Afiyah)
   const segments: SegmentItem[] = useMemo(() => {
     const calcPercent = (n: number) => (totalSum > 0 ? Math.round((n / totalSum) * 100) : 0);
 
-    return [
+    const list: SegmentItem[] = [
       {
         name: 'Peserta Didik (Jalur Reguler)',
         count: totalStudents,
@@ -55,21 +63,26 @@ export default function EdukaDonutChart({
         dotColor: 'bg-[#0EA5E9]',
       },
       {
-        name: 'Akun Dewan Guru',
+        name: isTk ? 'Dewan Ustadzah' : 'Akun Dewan Guru',
         count: totalTeachers,
         percentage: calcPercent(totalTeachers),
         color: '#F59E0B',
         dotColor: 'bg-[#F59E0B]',
       },
-      {
+    ];
+
+    if (!isTk) {
+      list.push({
         name: 'Akun Affiliate Al-Afiyah',
         count: totalAffiliates,
         percentage: calcPercent(totalAffiliates),
         color: '#8B5CF6',
         dotColor: 'bg-[#8B5CF6]',
-      },
-    ];
-  }, [totalStudents, totalTeachers, totalParents, totalAffiliates, totalSum]);
+      });
+    }
+
+    return list;
+  }, [totalStudents, totalTeachers, totalParents, totalAffiliates, totalSum, isTk]);
 
   const quotaPercent = targetQuota > 0 ? Math.round((totalStudents / targetQuota) * 100) : 0;
   const circumference = 251.2;
@@ -84,7 +97,9 @@ export default function EdukaDonutChart({
             Statistik Komunitas &amp; Pendaftar {unitName}
           </h3>
           <p className="text-xs text-slate-500 font-medium">
-            Komposisi peserta didik, wali murid, dewan guru, &amp; affiliate
+            {isTk
+              ? 'Komposisi peserta didik, wali murid, & dewan ustadzah'
+              : 'Komposisi peserta didik, wali murid, dewan guru, & affiliate'}
           </p>
         </div>
 

@@ -46,8 +46,16 @@ export default function EdukaStatCards({
   };
 
   const isFoundation = schoolSlug === 'foundation';
-  const unitLabel = schoolSlug === 'sd' ? 'SDIT' : schoolSlug === 'smp' ? 'SMP IT' : schoolSlug.toUpperCase();
-  const primaryColor = schoolSlug === 'smp' ? '#030164' : '#00594f';
+  const unitLabel =
+    schoolSlug === 'sd'
+      ? 'SDIT'
+      : schoolSlug === 'smp'
+      ? 'SMP IT'
+      : schoolSlug === 'tk'
+      ? 'TKIT'
+      : schoolSlug.toUpperCase();
+  const primaryColor =
+    schoolSlug === 'smp' ? '#030164' : schoolSlug === 'tk' ? '#0C4A6E' : '#00594f';
   const accentColor = schoolSlug === 'smp' ? '#ffd51e' : '#e5a93b';
 
   return (

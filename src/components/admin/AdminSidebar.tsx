@@ -84,7 +84,7 @@ export default function AdminSidebar({
         schoolSlug === 'sd'
           ? 'Admin SDIT Al-Afiyah'
           : schoolSlug === 'tk'
-          ? 'Admin TK IT Al-Afiyah'
+          ? 'Admin TKIT Al-Afiyah'
           : schoolSlug === 'smp'
           ? 'Admin SMP IT Al-Afiyah'
           : 'Super Admin | Yayasan Pendidikan Imam Bonjol';
@@ -113,6 +113,8 @@ export default function AdminSidebar({
           ? '/images/smp-logo.png?v=2'
           : schoolSlug === 'sd'
           ? '/images/sd-logo.png?v=2'
+          : schoolSlug === 'tk'
+          ? '/images/tk-logo.png?v=2'
           : '/images/ypib-logo.png?v=2';
       const iconLinks = document.querySelectorAll<HTMLLinkElement>("link[rel*='icon']");
       if (iconLinks.length === 0) {
@@ -174,12 +176,16 @@ export default function AdminSidebar({
       icon: Wallet,
       active: pathname.endsWith('/finance')
     },
-    {
-      name: 'Affiliate Al-Afiyah',
-      href: schoolSlug === 'foundation' ? '/admin/foundation/affiliates' : `/admin/${schoolSlug}/affiliates`,
-      icon: Share2,
-      active: pathname.includes('/affiliate')
-    },
+    ...(schoolSlug !== 'tk'
+      ? [
+          {
+            name: 'Affiliate Al-Afiyah',
+            href: schoolSlug === 'foundation' ? '/admin/foundation/affiliates' : `/admin/${schoolSlug}/affiliates`,
+            icon: Share2,
+            active: pathname.includes('/affiliate')
+          }
+        ]
+      : []),
     {
       name: 'Editor Konten CMS',
       href: schoolSlug === 'foundation' ? '/admin/foundation/cms' : `/admin/${schoolSlug}/cms`,
@@ -281,14 +287,14 @@ export default function AdminSidebar({
       }
     : isTk
     ? {
-        headerBg: 'bg-[#0284c7] border-b-2 border-[#e5a93b] text-white',
-        activeText: 'text-[#0284c7] font-extrabold',
-        activeBg: 'bg-sky-50/90',
-        activeBar: 'bg-[#0284c7]',
-        activeIcon: 'text-[#0284c7]',
-        hoverClass: 'hover:text-[#0284c7] hover:bg-sky-50/50',
-        badgeClass: 'bg-[#0284c7] text-white',
-        selectFocus: 'focus:border-[#0284c7]',
+        headerBg: 'bg-[#0C4A6E] border-b-2 border-[#e5a93b] text-white',
+        activeText: 'text-[#0C4A6E] font-extrabold',
+        activeBg: 'bg-[#FAF6EC]',
+        activeBar: 'bg-[#0C4A6E]',
+        activeIcon: 'text-[#0C4A6E]',
+        hoverClass: 'hover:text-[#0C4A6E] hover:bg-sky-50/50',
+        badgeClass: 'bg-[#0C4A6E] text-white',
+        selectFocus: 'focus:border-[#0C4A6E]',
       }
     : {
         headerBg: 'bg-[#00594f] border-b-2 border-[#e5a93b] text-white',
@@ -320,6 +326,12 @@ export default function AdminSidebar({
                   alt="Logo SDIT Al-Afiyah"
                   className="w-7 h-7 object-contain"
                 />
+              ) : schoolSlug === 'tk' ? (
+                <img
+                  src="/images/tk-logo.png"
+                  alt="Logo TKIT Al-Afiyah"
+                  className="w-7 h-7 object-contain"
+                />
               ) : (
                 <img
                   src="/images/ypib-logo.png"
@@ -332,7 +344,7 @@ export default function AdminSidebar({
             <div className="min-w-0">
               <h2 className="text-xs sm:text-sm font-extrabold text-white uppercase tracking-wide truncate leading-tight">
                 {schoolSlug === 'tk'
-                  ? 'TK IT Al-Afiyah'
+                  ? 'TKIT Al-Afiyah'
                   : schoolSlug === 'sd'
                   ? 'SDIT Al-Afiyah'
                   : schoolSlug === 'smp'

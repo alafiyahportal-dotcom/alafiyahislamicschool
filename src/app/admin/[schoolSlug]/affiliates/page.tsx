@@ -4,7 +4,7 @@ import { prisma } from '@/lib/prisma';
 import AdminSidebar from '@/components/admin/AdminSidebar';
 import AdminHeader from '@/components/admin/AdminHeader';
 import UnitAffiliatesClient, { UnitAffiliateConversion, UnitAffiliateItem } from '@/components/admin/UnitAffiliatesClient';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { reRegCommissionForSchool } from '@/services/affiliate-commission';
 
 export const dynamic = 'force-dynamic';
@@ -30,7 +30,11 @@ export default async function SchoolAffiliatesPage({
   const resolvedParams = await params;
   const { schoolSlug } = resolvedParams;
 
-  if (schoolSlug !== 'tk' && schoolSlug !== 'sd' && schoolSlug !== 'smp') {
+  if (schoolSlug === 'tk') {
+    redirect('/admin/tk/dashboard');
+  }
+
+  if (schoolSlug !== 'sd' && schoolSlug !== 'smp') {
     notFound();
   }
 
