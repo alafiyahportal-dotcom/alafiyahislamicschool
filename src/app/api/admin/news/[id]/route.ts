@@ -72,6 +72,7 @@ export async function PUT(
       revalidatePath('/smp');
       revalidatePath('/smp/berita');
       revalidatePath('/tk');
+      revalidatePath('/tk/berita');
     } catch (e) {
       // ignore
     }
@@ -127,6 +128,7 @@ export async function DELETE(
       revalidatePath('/smp');
       revalidatePath('/smp/berita');
       revalidatePath('/tk');
+      revalidatePath('/tk/berita');
     } catch (e) {
       // ignore
     }

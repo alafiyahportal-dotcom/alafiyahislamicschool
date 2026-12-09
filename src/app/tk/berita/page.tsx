@@ -7,6 +7,7 @@ import StickyMobileBar from '@/components/layout/StickyMobileBar';
 import { prisma } from '@/lib/prisma';
 import { ChevronRight, ArrowRight } from 'lucide-react';
 import { TK_CONTACT, TK_GALLERY_ITEMS } from '@/lib/tk-data';
+import TkNewsListClient, { TkNewsItem } from '@/components/tk/TkNewsListClient';
 
 export const metadata: Metadata = {
   title: 'Berita & Kegiatan | TKIT Al-Afiyah Majalengka',
@@ -17,18 +18,10 @@ export const metadata: Metadata = {
 export const revalidate = 60;
 
 export default async function TkBeritaPage() {
-  let posts: Array<{
-    id: string;
-    title: string;
-    slug: string;
-    category: string;
-    excerpt: string;
-    coverImage: string | null;
-    publishedAt: Date;
-  }> = [];
+  let posts: TkNewsItem[] = [];
 
   try {
-    posts = await prisma.newsPost.findMany({
+    const dbPosts = await prisma.newsPost.findMany({
       where: {
         isPublished: true,
         school: { slug: 'tk' },
@@ -39,12 +32,18 @@ export default async function TkBeritaPage() {
         slug: true,
         category: true,
         excerpt: true,
+        content: true,
         coverImage: true,
+        author: true,
         publishedAt: true,
       },
       orderBy: [{ publishedAt: 'desc' }, { createdAt: 'desc' }],
-      take: 12,
+      take: 24,
     });
+    posts = dbPosts.map((p) => ({
+      ...p,
+      publishedAt: p.publishedAt.toISOString(),
+    }));
   } catch (err) {
     console.error('Error loading TK news posts:', err);
   }
@@ -71,38 +70,7 @@ export default async function TkBeritaPage() {
         <section className="py-10 sm:py-14">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             {posts.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {posts.map((post) => (
-                  <article
-                    key={post.id}
-                    className="border border-slate-200 rounded-sm overflow-hidden bg-white flex flex-col"
-                  >
-                    <div className="aspect-[16/10] bg-slate-100 overflow-hidden">
-                      <img
-                        src={post.coverImage || '/images/tk-gedung.jpg'}
-                        alt={post.title}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="p-5 flex-1 flex flex-col">
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-[#9A6B16]">
-                        {post.category} •{' '}
-                        {new Date(post.publishedAt).toLocaleDateString('id-ID', {
-                          day: 'numeric',
-                          month: 'long',
-                          year: 'numeric',
-                        })}
-                      </p>
-                      <h2 className="text-base font-extrabold text-[#073B5C] mt-1 mb-2 leading-snug">
-                        {post.title}
-                      </h2>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed flex-1">
-                        {post.excerpt}
-                      </p>
-                    </div>
-                  </article>
-                ))}
-              </div>
+              <TkNewsListClient posts={posts} />
             ) : (
               <div className="space-y-8">
                 <div className="p-5 bg-[#FAF6EC] border border-[#E5D5B2] rounded-sm">

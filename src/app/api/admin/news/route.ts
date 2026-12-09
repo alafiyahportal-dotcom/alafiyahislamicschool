@@ -118,6 +118,7 @@ export async function POST(request: Request) {
       revalidatePath('/smp');
       revalidatePath('/smp/berita');
       revalidatePath('/tk');
+      revalidatePath('/tk/berita');
     } catch (e) {
       // ignore
     }

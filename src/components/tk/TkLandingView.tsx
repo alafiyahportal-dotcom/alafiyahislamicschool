@@ -6,6 +6,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import StickyMobileBar from '@/components/layout/StickyMobileBar';
 import CampusLocationMapSection from '@/components/landing/CampusLocationMapSection';
+import TkNewsListClient from '@/components/tk/TkNewsListClient';
 import {
   ArrowRight,
   ChevronLeft,
@@ -598,6 +599,50 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
           </div>
         </div>
       </section>
+
+      {/* =====================================================================
+          6B. BERITA & KEGIATAN TERBARU (SINKRON LANGSUNG DARI ADMIN CMS)
+      ===================================================================== */}
+      {school.newsPosts && school.newsPosts.length > 0 && (
+        <section className="py-14 sm:py-20 bg-slate-50 border-b border-slate-200">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#0C527D]">
+                  Kabar Sekolah
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#073B5C] mt-1">
+                  Berita &amp; Pengumuman Terbaru
+                </h2>
+              </div>
+              <Link
+                href="/tk/berita"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#0C527D] hover:text-[#073B5C]"
+              >
+                <span>Lihat Semua Berita</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <TkNewsListClient
+              posts={school.newsPosts.slice(0, 6).map((p) => ({
+                id: p.id,
+                title: p.title,
+                slug: p.slug,
+                category: p.category || 'Kegiatan',
+                excerpt: p.excerpt || '',
+                content: p.content || '',
+                coverImage: p.coverImage || null,
+                author: p.author || null,
+                publishedAt:
+                  typeof p.publishedAt === 'string'
+                    ? p.publishedAt
+                    : new Date(p.publishedAt).toISOString(),
+              }))}
+            />
+          </div>
+        </section>
+      )}
 
       {/* =====================================================================
           7. RINGKASAN SPMB & KONTAK (LINK KE /tk/spmb & /tk/kontak)
