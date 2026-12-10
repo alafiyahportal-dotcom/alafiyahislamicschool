@@ -286,10 +286,72 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
       </section>
 
       {/* =====================================================================
+          2B. FLYER RESMI & RINGKASAN SPMB (LANGSUNG DI BAGIAN AWAL)
+      ===================================================================== */}
+      <section className="pt-12 pb-14 sm:pt-20 sm:pb-20 bg-white border-b border-slate-200">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-5">
+            <button
+              type="button"
+              onClick={() => setIsBrosurOpen(true)}
+              className="block w-full border border-slate-200 bg-white p-2 rounded-sm shadow-sm hover:shadow-md transition cursor-pointer text-left"
+            >
+              <img
+                src="/images/tk-brosur-spmb.jpg?v=2"
+                alt="Flyer Resmi SPMB TKIT Al-Afiyah Majalengka 2026/2027"
+                className="w-full h-auto object-contain"
+              />
+              <p className="text-[11px] font-bold uppercase tracking-wider text-center text-[#0C527D] py-2">
+                Klik untuk Memperbesar Flyer Resmi
+              </p>
+            </button>
+          </div>
+
+          <div className="lg:col-span-7 space-y-4">
+            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#9A6B16]">
+              Sistem Penerimaan Murid Baru • {TK_CONTACT.spmbPeriod}
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#073B5C] leading-tight">
+              Informasi Biaya Awal Masuk &amp; Pendaftaran TKIT Al-Afiyah
+            </h2>
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+              Pendaftaran dibuka untuk ananda usia 4–6 tahun (Kelas A, B1, dan B2). Total biaya
+              awal masuk <strong>Putra Rp 2.433.500</strong> dan <strong>Putri Rp 2.563.500</strong>{' '}
+              (sudah termasuk pendaftaran, SPP Juli, infak gedung &amp; sapras, perlengkapan, buku
+              paket, kasur, dan seragam).
+            </p>
+            <div className="pt-2 flex flex-wrap gap-3">
+              <Link
+                href="/tk/spmb/daftar"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-sm bg-[#0C4A6E] hover:bg-[#073B5C] text-white font-extrabold text-xs uppercase tracking-wider transition-colors"
+              >
+                <span>Isi Formulir Online</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/tk/spmb"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-sm bg-white hover:bg-slate-50 text-[#073B5C] border border-[#073B5C] font-extrabold text-xs uppercase tracking-wider transition-colors"
+              >
+                <span>Rincian Biaya &amp; Syarat</span>
+              </Link>
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-sm bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-bold text-xs uppercase tracking-wider transition-colors"
+              >
+                <span>WA ({TK_CONTACT.waPrimaryLabel})</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
           3. PARALLAX FILOSOFI & TARGET HAFALAN ANANDA
       ===================================================================== */}
       <section
-        className="relative w-full mt-0 sm:-mt-12 pt-16 pb-16 sm:pt-32 sm:pb-24 bg-cover bg-center overflow-hidden"
+        className="relative w-full py-16 sm:py-24 bg-cover bg-center overflow-hidden"
         style={{ backgroundImage: "url('/images/tk-gedung.jpg')" }}
       >
         <div className="absolute inset-0 bg-[#073B5C]/90" />
@@ -645,68 +707,6 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
       )}
 
       {/* =====================================================================
-          7. RINGKASAN SPMB & KONTAK (LINK KE /tk/spmb & /tk/kontak)
-      ===================================================================== */}
-      <section className="py-14 sm:py-20 bg-[#FAF6EC] border-b border-[#E5D5B2]">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-4">
-            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#9A6B16]">
-              Sistem Penerimaan Murid Baru • {TK_CONTACT.spmbPeriod}
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#073B5C] leading-tight">
-              Informasi Biaya Awal Masuk &amp; Pendaftaran TKIT Al-Afiyah
-            </h2>
-            <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-              Pendaftaran dibuka untuk ananda usia 4–6 tahun. Total biaya awal masuk{' '}
-              <strong>Putri Rp 2.563.500</strong> dan <strong>Putra Rp 2.433.500</strong> (sudah
-              termasuk pendaftaran, SPP Juli, infak gedung &amp; sapras, perlengkapan, buku paket,
-              kasur, dan seragam).
-            </p>
-            <div className="pt-2 flex flex-wrap gap-3">
-              <Link
-                href="/tk/spmb/daftar"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-sm bg-[#0C4A6E] hover:bg-[#073B5C] text-white font-extrabold text-xs uppercase tracking-wider transition-colors"
-              >
-                <span>Isi Formulir Online</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/tk/spmb"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-sm bg-white hover:bg-slate-50 text-[#073B5C] border border-[#073B5C] font-extrabold text-xs uppercase tracking-wider transition-colors"
-              >
-                <span>Rincian Biaya &amp; Syarat</span>
-              </Link>
-              <a
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-sm bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-bold text-xs uppercase tracking-wider transition-colors"
-              >
-                <span>WA ({TK_CONTACT.waPrimaryLabel})</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5">
-            <button
-              type="button"
-              onClick={() => setIsBrosurOpen(true)}
-              className="block w-full border border-[#E5D5B2] bg-white p-2 rounded-sm shadow-sm hover:shadow-md transition cursor-pointer text-left"
-            >
-              <img
-                src="/images/tk-brosur-spmb.jpg"
-                alt="Brosur Resmi SPMB TKIT Al-Afiyah Majalengka"
-                className="w-full h-auto object-contain"
-              />
-              <p className="text-[11px] font-bold uppercase tracking-wider text-center text-[#0C527D] py-2">
-                Klik untuk Memperbesar Brosur Resmi
-              </p>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
           8. TESTIMONI WALI MURID
       ===================================================================== */}
       <section className="py-14 sm:py-20 bg-white border-b border-slate-200">
@@ -804,7 +804,7 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
             </button>
             <div className="max-h-[82vh] overflow-auto bg-black flex justify-center">
               <img
-                src="/images/tk-brosur-spmb.jpg"
+                src="/images/tk-brosur-spmb.jpg?v=2"
                 alt="Brosur Resmi SPMB TKIT Al-Afiyah Majalengka"
                 className="max-h-[82vh] w-auto object-contain"
               />
@@ -812,7 +812,7 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
             <div className="p-3 bg-slate-900 flex items-center justify-between text-white text-xs">
               <span className="font-bold">Brosur Resmi SPMB TKIT Al-Afiyah Majalengka</span>
               <a
-                href="/images/tk-brosur-spmb.jpg"
+                href="/images/tk-brosur-spmb.jpg?v=2"
                 download="Brosur-SPMB-TKIT-Al-Afiyah-Majalengka.jpg"
                 className="px-3 py-1.5 bg-[#e5a93b] text-slate-950 font-bold rounded-sm"
               >
