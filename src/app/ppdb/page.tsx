@@ -93,7 +93,7 @@ export default function PPDBHubPage() {
   const units = [
     {
       slug: 'tk',
-      name: 'TK IT Al-Afiyah',
+      name: 'TK IT Afiyah',
       level: 'PAUD / TK Islam Terpadu',
       badge: 'Usia 4 - 6 Tahun',
       target: 'Juz 30 & Pembiasaan Adab',
@@ -238,7 +238,7 @@ export default function PPDBHubPage() {
       rating: 5,
     },
     {
-      quote: 'Anak saya sebelumnya sangat pemalu, tapi setelah 6 bulan di TK IT Al-Afiyah menjadi sangat ceria, mandiri memakai sepatu dan makan sendiri, serta hafal surat An-Naba dan doa-doa harian.',
+      quote: 'Anak saya sebelumnya sangat pemalu, tapi setelah 6 bulan di TK IT Afiyah menjadi sangat ceria, mandiri memakai sepatu dan makan sendiri, serta hafal surat An-Naba dan doa-doa harian.',
       parent: 'Ayah Hendra Gunawan',
       child: 'Ayahanda dari Aisyah (Kelompok B TK IT)',
       badge: 'Wali Murid TK IT',
@@ -463,7 +463,7 @@ export default function PPDBHubPage() {
             {/* Unit Selector Pills */}
             <div className="flex items-center justify-center gap-2 p-1.5 bg-slate-100 rounded-2xl max-w-md mx-auto mb-8">
               {[
-                { id: 'tk', label: 'TK IT Al-Afiyah' },
+                { id: 'tk', label: 'TK IT Afiyah' },
                 { id: 'sd', label: 'SDIT Al-Afiyah' },
                 { id: 'smp', label: 'SMP IT Al-Afiyah' },
               ].map((tab) => (
@@ -704,7 +704,7 @@ export default function PPDBHubPage() {
                     href={`/ppdb/daftar?school=${calcUnit}`}
                     className="w-full py-3.5 px-4 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs sm:text-sm font-bold transition-all shadow-md flex items-center justify-center space-x-2 cursor-pointer tactile-press"
                   >
-                    <span>Daftar {({ tk: 'TK IT Al-Afiyah', sd: 'SDIT Al-Afiyah', smp: 'SMP IT Al-Afiyah' } as const)[calcUnit]} Sekarang</span>
+                    <span>Daftar {({ tk: 'TK IT Afiyah', sd: 'SDIT Al-Afiyah', smp: 'SMP IT Al-Afiyah' } as const)[calcUnit]} Sekarang</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>

@@ -715,7 +715,7 @@ export default function CMSEditorClient({
         cta2Text: 'text-[#0284c7]',
         manageBtn: 'bg-sky-50 text-sky-800 hover:bg-sky-100 border border-sky-200',
         manageIcon: 'text-[#0284c7]',
-        unitTitle: 'TK IT Al-Afiyah',
+        unitTitle: 'TK IT Afiyah',
       }
       : isSd
         ? {
@@ -1136,7 +1136,7 @@ export default function CMSEditorClient({
                 className="text-xs sm:text-sm font-bold text-slate-900 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1 focus:outline-none focus:ring-2 focus:ring-[#2D7A70]/30 cursor-pointer"
               >
                 <option value="foundation">Yayasan Pendidikan Imam Bonjol (Beranda Pusat)</option>
-                <option value="tk">TK IT Al-Afiyah Majalengka</option>
+                <option value="tk">TK IT Afiyah Majalengka</option>
                 <option value="sd">SDIT Al-Afiyah Majalengka</option>
                 <option value="smp">SMP IT Al-Afiyah Majalengka</option>
               </select>
@@ -1144,7 +1144,7 @@ export default function CMSEditorClient({
               <div className="flex items-center gap-2 mt-0.5">
                 <span className="text-xs sm:text-sm font-bold text-slate-800">
                   {schoolSlug === 'tk'
-                    ? 'TK IT Al-Afiyah'
+                    ? 'TK IT Afiyah'
                     : schoolSlug === 'sd'
                       ? 'SDIT Al-Afiyah'
                       : schoolSlug === 'smp'
@@ -1427,7 +1427,7 @@ export default function CMSEditorClient({
                 ) : schoolSlug === 'tk' ? (
                   <div className="space-y-2">
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-600/80 border border-sky-300 text-white text-[11px] font-bold uppercase tracking-wider">
-                      PAUD &amp; TK IT AL-AFIYAH MAJALENGKA
+                      PAUD &amp; TK IT AFIYAH MAJALENGKA
                     </div>
                     <h1 className="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
                       {currentSlide.titlePart1}
@@ -1618,7 +1618,7 @@ export default function CMSEditorClient({
                 <div className="max-w-4xl mx-auto">
                   <div className="text-center mb-6">
                     <span className="text-xs font-bold text-sky-800 uppercase tracking-widest bg-sky-100 px-3.5 py-1.5 rounded-full border border-sky-200 inline-block shadow-2xs">
-                      Statistik &amp; Capaian TK IT Al-Afiyah (/tk)
+                      Statistik &amp; Capaian TK IT Afiyah (/tk)
                     </span>
                   </div>
                   <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -1852,7 +1852,7 @@ export default function CMSEditorClient({
                       Program Sentra Edukatif (/tk#programs)
                     </span>
                     <h3 className="text-xl sm:text-2xl font-black text-slate-900">
-                      Program Pembelajaran TK IT Al-Afiyah
+                      Program Pembelajaran TK IT Afiyah
                     </h3>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -2842,7 +2842,7 @@ export default function CMSEditorClient({
                       type="text"
                       value={currentSlide.badge}
                       onChange={(e) => updateCurrentSlide('badge', e.target.value)}
-                      placeholder={schoolSlug === 'smp' ? 'SMP IT AL-AFIYAH MAJALENGKA' : schoolSlug === 'sd' ? 'SDIT AL-AFIYAH MAJALENGKA' : 'TK IT AL-AFIYAH MAJALENGKA'}
+                      placeholder={schoolSlug === 'smp' ? 'SMP IT AL-AFIYAH MAJALENGKA' : schoolSlug === 'sd' ? 'SDIT AL-AFIYAH MAJALENGKA' : 'TK IT AFIYAH MAJALENGKA'}
                       className={`w-full text-xs font-bold text-slate-900 border border-slate-300 rounded-xl p-3 bg-white focus:outline-none focus:ring-2 ${unitTheme.ringFocus}`}
                     />
                     <span className="text-[11px] text-slate-400 mt-1 block">
@@ -4531,11 +4531,11 @@ export default function CMSEditorClient({
                     </div>
                   </div>
 
-                  {/* Unit 2: TK IT Al-Afiyah */}
+                  {/* Unit 2: TK IT Afiyah */}
                   <div className="p-4 rounded-2xl bg-teal-50/60 border border-teal-200 space-y-3.5">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-extrabold text-teal-950 uppercase tracking-wide">
-                        2. Unit TK IT Al-Afiyah
+                        2. Unit TK IT Afiyah
                       </span>
                       {((formData.affiliate?.commissionFormTk ?? 0) + (formData.affiliate?.commissionReRegTk ?? 0)) > 0 ? (
                         <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-200 text-teal-900 font-bold">

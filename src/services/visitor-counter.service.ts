@@ -184,7 +184,7 @@ export async function getWebsiteVisitorStats(): Promise<WebsiteVisitorStats> {
       },
       tk: {
         key: 'tk',
-        name: 'TK IT Al-Afiyah Majalengka',
+        name: 'TK IT Afiyah Majalengka',
         shortName: 'TK IT',
         total: recordedCounts.tk.total,
         today: recordedCounts.tk.today,
@@ -245,7 +245,7 @@ export async function getWebsiteVisitorStats(): Promise<WebsiteVisitorStats> {
         },
         tk: {
           key: 'tk',
-          name: 'TK IT Al-Afiyah Majalengka',
+          name: 'TK IT Afiyah Majalengka',
           shortName: 'TK IT',
           ...emptyCounts,
           color: '#0284c7',

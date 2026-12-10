@@ -63,7 +63,7 @@ const archItems: ArchItem[] = [
     id: 6,
     title: 'Taman Tumbuh Kembang TK',
     role: 'Sentra Bermain & Belajar',
-    unit: 'TK IT Al-Afiyah',
+    unit: 'TK IT Afiyah',
     image: '/images/tk-hero-garden.jpg',
     quote: 'Bermain sambil belajar doa harian dan huruf hijaiyah dalam suasana taman yang ceria dan aman.'
   }

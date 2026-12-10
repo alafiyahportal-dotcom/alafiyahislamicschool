@@ -32,7 +32,7 @@ export default function EdukaBarChart({
 
   const unitLabel =
     schoolSlug === 'tk'
-      ? 'TK IT Al-Afiyah'
+      ? 'TK IT Afiyah'
       : schoolSlug === 'sd'
       ? 'SDIT Al-Afiyah'
       : schoolSlug === 'smp'

@@ -42,7 +42,7 @@ export default async function ProfilPage({
     },
     {
       year: '2015',
-      title: 'Lahirnya Unit PAUD / TK IT Al-Afiyah',
+      title: 'Lahirnya Unit PAUD / TK IT Afiyah',
       desc: 'Pembukaan satuan pendidikan usia dini dengan metode pembelajaran sentra dan tahfidz juz 30 anak, menanamkan kecintaan ibadah sejak usia balita.',
     },
     {

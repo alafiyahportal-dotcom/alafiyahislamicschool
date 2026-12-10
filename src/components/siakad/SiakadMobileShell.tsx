@@ -44,7 +44,7 @@ const DEMO_STUDENTS: SiakadStudentData[] = [
     nis: '2025-TK-0012',
     fullName: 'Muhammad Bilal Al-Banjari',
     unitLevel: 'TK',
-    schoolName: 'PAUD / TK IT Al-Afiyah Majalengka',
+    schoolName: 'PAUD / TK IT Afiyah Majalengka',
     classGrade: 'TK B (Sentra Adab & Ibadah)',
     academicYear: '2026/2027',
     primaryColor: '#10B981', // Fresh Mint

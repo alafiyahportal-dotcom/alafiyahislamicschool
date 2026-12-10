@@ -142,7 +142,7 @@ export const SIAKAD_NEWS_ARTICLES: SiakadNewsItem[] = [
   },
   {
     id: 'berita-4',
-    title: 'Tasyakuran Khataman Juz 30 Bersama Orang Tua Murid TK IT Al-Afiyah',
+    title: 'Tasyakuran Khataman Juz 30 Bersama Orang Tua Murid TK IT Afiyah',
     category: 'Tahfidz',
     categoryColor: '#059669',
     unitTag: 'TK IT',
@@ -153,7 +153,7 @@ export const SIAKAD_NEWS_ARTICLES: SiakadNewsItem[] = [
     excerpt: 'Suasana haru menyelimuti wisuda mini juz 30 ananda TK IT, di mana para ananda menyematkan mahkota simbolis dan membacakan surat-surat pendek secara serentak.',
     readTime: '3 mnt baca',
     paragraphs: [
-      'Suasana penuh haru dan kebahagiaan menyelimuti Aula Utama Lingkungan Sekolah Al-Afiyah saat gelaran Tasyakuran Khataman Juz 30 ananda TK IT Al-Afiyah Kelompok B.',
+      'Suasana penuh haru dan kebahagiaan menyelimuti Aula Utama Lingkungan Sekolah Al-Afiyah saat gelaran Tasyakuran Khataman Juz 30 ananda TK IT Afiyah Kelompok B.',
       'Sebanyak 35 murid cilik dengan suara merdu melantunkan surat-surat dalam Juz ‘Amma secara hafalan murni (bil ghaib) dengan irama murottal yang rapi dan serentak di hadapan para orang tua yang hadir.',
       'Puncak acara ditandai dengan prosesi penyematan mahkota simbolik dari para ananda kepada ayah dan bunda tercinta sebagai lambang penghormatan dan doa kelak di yaumil akhir.',
       'Metode talqin interaktif dengan sentuhan kasih sayang para ustadzah terbukti efektif membantu anak usia dini menghafal Al-Qur’an tanpa beban, penuh keceriaan, dan berakar kuat dalam memori mereka.'
@@ -286,7 +286,7 @@ export const SIAKAD_NEWS_ARTICLES: SiakadNewsItem[] = [
   },
   {
     id: 'berita-10',
-    title: 'Simulasi Manasik Haji Cilik Murid TK IT Al-Afiyah di Lapangan Utama Lingkungan Sekolah',
+    title: 'Simulasi Manasik Haji Cilik Murid TK IT Afiyah di Lapangan Utama Lingkungan Sekolah',
     category: 'Kabar Sekolah',
     categoryColor: '#059669',
     unitTag: 'TK IT',
@@ -297,7 +297,7 @@ export const SIAKAD_NEWS_ARTICLES: SiakadNewsItem[] = [
     excerpt: 'Mengenakan pakaian ihram serba putih, puluhan murid cilik belajar prosesi tawaf, sa\'i, dan wukuf dengan antusias didampingi para ustadzah dan orang tua.',
     readTime: '3 mnt baca',
     paragraphs: [
-      'Ratusan murid cilik TK IT Al-Afiyah tampak anggun dan bersemangat mengenakan busana ihram putih saat mengikuti Simulasi Manasik Haji di Lapangan Utama Lingkungan Sekolah Terpadu.',
+      'Ratusan murid cilik TK IT Afiyah tampak anggun dan bersemangat mengenakan busana ihram putih saat mengikuti Simulasi Manasik Haji di Lapangan Utama Lingkungan Sekolah Terpadu.',
       'Dengan replika Ka’bah berukuran proporsional, miniatur bukit Shafa-Marwah, serta tenda Mina mini, ananda dipandu melafalkan kalimat talbiyah "Labbaikallahumma labbaik" secara serentak yang menggetarkan hati.',
       'Para ustadzah dengan sabar mengenalkan setiap rukun dan wajib haji: mulai dari niat ihram, tawaf mengelilingi Ka’bah, sa’i dengan berlari-lari kecil di antara bukit, hingga melempar jumrah dengan kerikil busa lembut.',
       'Kegiatan manasik haji cilik ini bertujuan menanamkan kerinduan terhadap Baitullah dan pemahaman rukun Islam kelima ke dalam sanubari anak sejak masa keemasan (golden age).'

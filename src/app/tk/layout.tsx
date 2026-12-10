@@ -2,11 +2,11 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: {
-    template: '%s | TKIT Al-Afiyah Majalengka',
-    default: 'TKIT Al-Afiyah Majalengka | Taman Kanak-Kanak Islam Terpadu Terakreditasi BAN-PDM',
+    template: '%s | TK IT Afiyah Majalengka',
+    default: 'TK IT Afiyah Majalengka | Taman Kanak-Kanak Islam Terpadu Terakreditasi BAN-PDM',
   },
   description:
-    'TKIT Al-Afiyah Majalengka (NPSN 69894516) di bawah naungan Yayasan Pendidikan Imam Bonjol. Hadir menemani setiap perkembangan yang unik melalui keteladanan dan pembiasaan yang shohih.',
+    'TK IT Afiyah Majalengka (NPSN 69894316) di bawah naungan Yayasan Pendidikan Imam Bonjol. Hadir menemani setiap perkembangan yang unik melalui keteladanan dan pembiasaan yang shohih.',
   icons: {
     icon: [
       { url: '/images/tk-logo.png', type: 'image/png' },
@@ -16,10 +16,10 @@ export const metadata: Metadata = {
     apple: '/images/tk-logo.png',
   },
   openGraph: {
-    title: 'TKIT Al-Afiyah Majalengka | Taman Kanak-Kanak Islam Terpadu',
+    title: 'TK IT Afiyah Majalengka | Taman Kanak-Kanak Islam Terpadu',
     description:
       'Membentuk Generasi Islam Cerdas, Terampil, dan Berakhlak Mulia dengan Bermanhaj Salafush Sholeh. Terakreditasi BAN-PDM.',
-    siteName: 'TKIT Al-Afiyah Majalengka',
+    siteName: 'TK IT Afiyah Majalengka',
     locale: 'id_ID',
     type: 'website',
   },
@@ -30,11 +30,11 @@ const tkWebSiteSchema = {
   '@type': 'WebSite',
   '@id': 'https://tkit.alafiyah.id/#website',
   url: 'https://tkit.alafiyah.id/',
-  name: 'TKIT Al-Afiyah Majalengka',
+  name: 'TK IT Afiyah Majalengka',
   alternateName: [
-    'TK IT Al-Afiyah Majalengka',
-    'TKIT Al-Afiyah',
-    'TKIT Al-Afiyah Majalengka',
+    'TK IT Afiyah Majalengka',
+    'TK IT Afiyah',
+    'TK IT Afiyah Majalengka',
     'Taman Kanak-Kanak Islam Terpadu Al-Afiyah',
   ],
   description:

@@ -231,7 +231,7 @@ export default function UnitHeroSlider({
     if (slug === 'tk') {
       return {
         id: 1,
-        badge: 'PAUD & TK IT AL-AFIYAH MAJALENGKA',
+        badge: 'PAUD & TK IT AFIYAH MAJALENGKA',
         titlePart1: 'Tumbuh Ceria, Mandiri & ',
         titleHighlight: 'Berakhlak Shalih',
         titlePart2: 'Sejak Usia Emas',

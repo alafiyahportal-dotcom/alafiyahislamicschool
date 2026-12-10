@@ -95,12 +95,12 @@ export default function Footer({ schoolSlug }: FooterProps = {}) {
       ],
     },
     tk: {
-      displayName: 'TKIT Al-Afiyah Majalengka',
-      copyrightText: '© 2026 TKIT Al-Afiyah Majalengka',
+      displayName: 'TK IT Afiyah Majalengka',
+      copyrightText: '© 2026 TK IT Afiyah Majalengka',
       bgMain: 'bg-[#0C4A6E]',
       secondaryLogoUrl: '/images/ypib-logo.png',
       logoUrl: '/images/tk-logo.png',
-      accreditationLabel: 'Terakreditasi BAN-PDM • NPSN 69894516',
+      accreditationLabel: 'Terakreditasi BAN-PDM • NPSN 69894316',
       pillarTitle: 'Rahmah Yaqin Bertumbuh',
       pillarSubtitle: 'Juz 30, Doa Harian & Hadis Pendek',
       address:
@@ -111,7 +111,7 @@ export default function Footer({ schoolSlug }: FooterProps = {}) {
       loginHref: '/login?unit=tk',
       sitemapLinks: [
         { label: 'Profil & Akreditasi BAN-PDM', href: '/tk/profil' },
-        { label: '9 Program Khas TKIT Al-Afiyah', href: '/tk/program' },
+        { label: '9 Program Khas TK IT Afiyah', href: '/tk/program' },
         { label: 'Dewan Ustadzah & Rasio Kelas', href: '/tk/guru' },
         { label: 'Sarana & Fasilitas', href: '/tk/fasilitas' },
         { label: 'Dokumentasi Kegiatan', href: '/tk/dokumentasi' },
@@ -137,7 +137,7 @@ export default function Footer({ schoolSlug }: FooterProps = {}) {
       loginHref: '/login',
       sitemapLinks: [
         { label: 'Profil & Visi Misi Yayasan', href: '/profil' },
-        { label: 'TK IT Al-Afiyah', href: getSchoolUrl('tk') },
+        { label: 'TK IT Afiyah', href: getSchoolUrl('tk') },
         { label: 'SD IT Al-Afiyah', href: getSchoolUrl('sd') },
         { label: 'SMP IT Al-Afiyah', href: getSchoolUrl('smp') },
         { label: 'Berita & Khazanah', href: '/berita' },

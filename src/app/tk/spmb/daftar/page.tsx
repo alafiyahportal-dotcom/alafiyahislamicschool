@@ -8,9 +8,9 @@ import { Loader2 } from 'lucide-react';
 import { TK_CONTACT } from '@/lib/tk-data';
 
 export const metadata: Metadata = {
-  title: 'Formulir Pendaftaran SPMB Online | TKIT Al-Afiyah Majalengka',
+  title: 'Formulir Pendaftaran SPMB Online | TK IT Afiyah Majalengka',
   description:
-    'Formulir resmi pendaftaran awal calon murid baru TKIT Al-Afiyah Majalengka Tahun Ajaran 2026/2027. Pengisian ringkas, kelengkapan data F-PD Dapodik & berkas dapat menyusul.',
+    'Formulir resmi pendaftaran awal calon murid baru TK IT Afiyah Majalengka Tahun Ajaran 2026/2027. Pengisian ringkas, kelengkapan data F-PD Dapodik & berkas dapat menyusul.',
   icons: {
     icon: [{ url: '/images/tk-logo.png', type: 'image/png' }],
     shortcut: '/images/tk-logo.png',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default function TkRegistrationPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-800 font-sans">
-      <Navbar schoolSlug="tk" schoolName="TKIT Al-Afiyah" transparentAtTop={false} />
+      <Navbar schoolSlug="tk" schoolName="TK IT Afiyah" transparentAtTop={false} />
       <main className="flex-1 pt-16 sm:pt-20">
         <Suspense
           fallback={
@@ -37,7 +37,7 @@ export default function TkRegistrationPage() {
       <StickyMobileBar
         schoolSlug="tk"
         waPhone={TK_CONTACT.waPrimary}
-        schoolName="TKIT Al-Afiyah"
+        schoolName="TK IT Afiyah"
       />
     </div>
   );

@@ -9,15 +9,15 @@ import { ChevronRight } from 'lucide-react';
 import { TK_CONTACT } from '@/lib/tk-data';
 
 export const metadata: Metadata = {
-  title: 'Dokumentasi Kegiatan | TKIT Al-Afiyah Majalengka',
+  title: 'Dokumentasi Kegiatan | TK IT Afiyah Majalengka',
   description:
-    'Galeri foto kegiatan ibadah, Full Day School, pembelajaran STEAM, Nature Learning, Experiential Learning, Outing Class, Parenting, dan keluarga besar TKIT Al-Afiyah Majalengka.',
+    'Galeri foto kegiatan ibadah, Full Day School, pembelajaran STEAM, Nature Learning, Experiential Learning, Outing Class, Parenting, dan keluarga besar TK IT Afiyah Majalengka.',
 };
 
 export default function TkDokumentasiPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-800 font-sans">
-      <Navbar schoolSlug="tk" schoolName="TKIT Al-Afiyah" transparentAtTop={false} />
+      <Navbar schoolSlug="tk" schoolName="TK IT Afiyah" transparentAtTop={false} />
       <main className="flex-1 pt-16 sm:pt-20">
         <section className="bg-[#0C4A6E] text-white py-8 sm:py-10 border-b-4 border-[#e5a93b]">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -29,7 +29,7 @@ export default function TkDokumentasiPage() {
               <span className="text-[#e5a93b] font-semibold">Dokumentasi Kegiatan</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Dokumentasi Kegiatan &amp; Galeri TKIT Al-Afiyah
+              Dokumentasi Kegiatan &amp; Galeri TK IT Afiyah
             </h1>
           </div>
         </section>
@@ -41,7 +41,7 @@ export default function TkDokumentasiPage() {
         </section>
       </main>
       <Footer schoolSlug="tk" />
-      <StickyMobileBar schoolSlug="tk" waPhone={TK_CONTACT.waPrimary} schoolName="TKIT Al-Afiyah" />
+      <StickyMobileBar schoolSlug="tk" waPhone={TK_CONTACT.waPrimary} schoolName="TK IT Afiyah" />
     </div>
   );
 }

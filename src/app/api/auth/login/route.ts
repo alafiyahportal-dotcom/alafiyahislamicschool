@@ -203,7 +203,7 @@ export async function POST(request: NextRequest) {
         : targetUnitSlug === 'smp'
           ? 'Admin SMP IT Al-Afiyah'
           : targetUnitSlug === 'tk'
-            ? 'Admin TK IT Al-Afiyah'
+            ? 'Admin TK IT Afiyah'
             : 'Super Admin Yayasan';
 
     // If logging into a unit admin account and user isn't seeded yet in DB, auto-provision it

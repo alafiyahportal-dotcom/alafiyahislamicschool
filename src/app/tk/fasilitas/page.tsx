@@ -12,15 +12,15 @@ import {
 } from '@/lib/tk-data';
 
 export const metadata: Metadata = {
-  title: 'Sarana & Fasilitas | TKIT Al-Afiyah Majalengka',
+  title: 'Sarana & Fasilitas | TK IT Afiyah Majalengka',
   description:
-    'Fasilitas TKIT Al-Afiyah Majalengka: 3 ruang kelas ber-AC (Kelas A, B1, B2), 2 kamar mandi ikhwan, 2 akhwat, 1 kamar mandi luar, tempat wudhu, tempat cuci tangan, serta area bermain luas aman dan nyaman.',
+    'Fasilitas TK IT Afiyah Majalengka: 3 ruang kelas ber-AC (Kelas A, B1, B2), 2 kamar mandi ikhwan, 2 akhwat, 1 kamar mandi luar, tempat wudhu, tempat cuci tangan, serta area bermain luas aman dan nyaman.',
 };
 
 export default function TkFasilitasPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-800 font-sans">
-      <Navbar schoolSlug="tk" schoolName="TKIT Al-Afiyah" transparentAtTop={false} />
+      <Navbar schoolSlug="tk" schoolName="TK IT Afiyah" transparentAtTop={false} />
       <main className="flex-1 pt-16 sm:pt-20">
         <section className="bg-[#0C4A6E] text-white py-8 sm:py-10 border-b-4 border-[#e5a93b]">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -32,7 +32,7 @@ export default function TkFasilitasPage() {
               <span className="text-[#e5a93b] font-semibold">Sarana &amp; Fasilitas</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Sarana &amp; Fasilitas TKIT Al-Afiyah Majalengka
+              Sarana &amp; Fasilitas TK IT Afiyah Majalengka
             </h1>
           </div>
         </section>
@@ -42,7 +42,7 @@ export default function TkFasilitasPage() {
             {/* Ringkasan Fasilitas */}
             <div className="space-y-4">
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
-                Lingkungan belajar di <strong>TKIT Al-Afiyah Majalengka</strong> dirancang aman,
+                Lingkungan belajar di <strong>TK IT Afiyah Majalengka</strong> dirancang aman,
                 bersih, sejuk, dan lapang sehingga ananda bebas bergerak serta nyaman menjalani
                 pembelajaran sehari penuh.
               </p>
@@ -70,7 +70,7 @@ export default function TkFasilitasPage() {
                   Dokumentasi Ruangan &amp; Area Sekolah
                 </p>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-[#073B5C] mt-1">
-                  Foto Fasilitas TKIT Al-Afiyah
+                  Foto Fasilitas TK IT Afiyah
                 </h2>
               </div>
 
@@ -120,7 +120,7 @@ export default function TkFasilitasPage() {
         </section>
       </main>
       <Footer schoolSlug="tk" />
-      <StickyMobileBar schoolSlug="tk" waPhone={TK_CONTACT.waPrimary} schoolName="TKIT Al-Afiyah" />
+      <StickyMobileBar schoolSlug="tk" waPhone={TK_CONTACT.waPrimary} schoolName="TK IT Afiyah" />
     </div>
   );
 }

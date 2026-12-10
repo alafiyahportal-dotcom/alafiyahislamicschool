@@ -60,7 +60,7 @@ export default function EdukaUnitTable({
   const defaultFoundationRows: UnitRow[] = [
     {
       id: '1',
-      name: 'TK IT Al-Afiyah Majalengka',
+      name: 'TK IT Afiyah Majalengka',
       headmaster: 'Kepala Sekolah TK IT',
       slug: 'tk',
       badgeTag: 'PAUD / TK',
@@ -466,7 +466,7 @@ export default function EdukaUnitTable({
     footerLink = '/admin/sd/ppdb';
     footerLinkText = 'Buka Manajemen PPDB SD';
   } else if (schoolSlug === 'tk') {
-    title = 'Kelompok & Sentra Belajar TK IT Al-Afiyah';
+    title = 'Kelompok & Sentra Belajar TK IT Afiyah';
     subtitle = 'Status keterisian kuota per kelompok usia anak TP 2027/2028';
     footerLabel = 'Pusat Penerimaan TK IT';
     footerLink = '/admin/tk/ppdb';

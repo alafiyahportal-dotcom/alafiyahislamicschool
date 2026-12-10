@@ -34,7 +34,7 @@ interface UnitCardData {
 const unitCards: UnitCardData[] = [
   {
     id: 'tk',
-    name: 'PAUD & TK IT Al-Afiyah',
+    name: 'PAUD & TK IT Afiyah',
     hashtag: '# PAUD & TKIT',
     image: '/images/tk-hero-kids.jpg',
     features: [

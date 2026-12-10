@@ -1,8 +1,8 @@
 {
   "id": "/login-tk",
-  "name": "Portal Masuk TKIT Al-Afiyah",
+  "name": "Portal Masuk TK IT Afiyah",
   "short_name": "Login TKIT",
-  "description": "Portal Masuk Resmi Admin dan Ustadzah TKIT Al-Afiyah Majalengka.",
+  "description": "Portal Masuk Resmi Admin dan Ustadzah TK IT Afiyah Majalengka.",
   "start_url": "/login?unit=tk",
   "scope": "/",
   "display": "standalone",

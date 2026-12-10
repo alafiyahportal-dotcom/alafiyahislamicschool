@@ -52,8 +52,8 @@ const UNIT_THEMES: Record<UnitKey, UnitTheme> = {
   },
   tk: {
     key: 'tk',
-    name: 'TKIT Al-Afiyah',
-    copyrightName: 'TKIT Al-Afiyah',
+    name: 'TK IT Afiyah',
+    copyrightName: 'TK IT Afiyah',
     logo: '/images/tk-logo.png',
     primaryColor: '#0C4A6E',
     accentColor: '#e5a93b',

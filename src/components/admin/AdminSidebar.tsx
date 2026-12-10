@@ -84,7 +84,7 @@ export default function AdminSidebar({
         schoolSlug === 'sd'
           ? 'Admin SDIT Al-Afiyah'
           : schoolSlug === 'tk'
-          ? 'Admin TKIT Al-Afiyah'
+          ? 'Admin TK IT Afiyah'
           : schoolSlug === 'smp'
           ? 'Admin SMP IT Al-Afiyah'
           : 'Super Admin | Yayasan Pendidikan Imam Bonjol';
@@ -329,7 +329,7 @@ export default function AdminSidebar({
               ) : schoolSlug === 'tk' ? (
                 <img
                   src="/images/tk-logo.png"
-                  alt="Logo TKIT Al-Afiyah"
+                  alt="Logo TK IT Afiyah"
                   className="w-7 h-7 object-contain"
                 />
               ) : (
@@ -344,7 +344,7 @@ export default function AdminSidebar({
             <div className="min-w-0">
               <h2 className="text-xs sm:text-sm font-extrabold text-white uppercase tracking-wide truncate leading-tight">
                 {schoolSlug === 'tk'
-                  ? 'TKIT Al-Afiyah'
+                  ? 'TK IT Afiyah'
                   : schoolSlug === 'sd'
                   ? 'SDIT Al-Afiyah'
                   : schoolSlug === 'smp'
@@ -385,7 +385,7 @@ export default function AdminSidebar({
                 className={`w-full text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 pr-7 appearance-none focus:outline-none ${sidebarTheme.selectFocus} cursor-pointer shadow-2xs`}
               >
                 <option value="foundation">Yayasan Pusat</option>
-                <option value="tk">TK IT Al-Afiyah</option>
+                <option value="tk">TK IT Afiyah</option>
                 <option value="sd">SDIT Al-Afiyah</option>
                 <option value="smp">SMP IT Al-Afiyah</option>
               </select>

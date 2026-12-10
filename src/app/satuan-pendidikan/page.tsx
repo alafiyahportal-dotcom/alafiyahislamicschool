@@ -28,7 +28,7 @@ export default function SatuanPendidikanPage() {
   const units = [
     {
       id: 'tk',
-      name: 'TK IT Al-Afiyah',
+      name: 'TK IT Afiyah',
       subdomainLabel: 'tkit.alafiyah.id',
       arabic: 'رَوْضَةُ الأَطْفَالِ الإِسْلَامِيَّةِ',
       level: 'Pendidikan Anak Usia Dini (Usia 4 - 6 Tahun)',
@@ -256,7 +256,7 @@ export default function SatuanPendidikanPage() {
                     Aspek Pembelajaran
                   </th>
                   <th className="py-3 px-4 text-xs font-black text-[#184F48] uppercase tracking-wider w-1/4">
-                    TK IT Al-Afiyah
+                    TK IT Afiyah
                   </th>
                   <th className="py-3 px-4 text-xs font-black text-emerald-800 uppercase tracking-wider w-1/4">
                     SDIT Al-Afiyah

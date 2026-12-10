@@ -1372,7 +1372,7 @@ function PPDBFormContent() {
                         type="text"
                         value={formData.originSchoolName}
                         onChange={(e) => updateField('originSchoolName', e.target.value)}
-                        placeholder="Contoh: TK IT Al-Afiyah Majalengka / RA Al-Hidayah"
+                        placeholder="Contoh: TK IT Afiyah Majalengka / RA Al-Hidayah"
                         className={`w-full px-4 py-3 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-emerald-600/20 ${themeFocusBorder} focus:bg-white transition-all shadow-2xs text-slate-900 font-semibold`}
                       />
                       <span className="text-[11px] text-slate-400 mt-1.5 block">Lembaga pendidikan pra-sekolah atau sekolah sebelumnya</span>

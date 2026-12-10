@@ -221,7 +221,7 @@ export default function AnnouncementBoardClient({
               </div>
               <div>
                 <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-amber-800">
-                  TK IT Al-Afiyah
+                  TK IT Afiyah
                 </p>
                 <p className="text-xl sm:text-2xl font-black text-slate-900">
                   {initialStats.tkCount}{' '}

@@ -43,7 +43,7 @@ const UNIT_CONFIGS: Record<string, UnitTabConfig> = {
   },
   tk: {
     slug: 'tk',
-    name: 'TKIT Al-Afiyah',
+    name: 'TK IT Afiyah',
     shortName: 'TKIT',
     url: '/admin/tk/dashboard',
     activeClass: 'bg-[#0C4A6E] text-white',

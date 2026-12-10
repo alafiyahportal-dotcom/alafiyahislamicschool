@@ -85,7 +85,7 @@ export default function TkRegistrationClient() {
 
   const bankNumber = regResult?.bankAccountNumber?.trim() || '';
   const bankName = regResult?.bankName?.trim() || '';
-  const bankHolder = regResult?.bankAccountHolder?.trim() || 'TKIT Al-Afiyah Majalengka';
+  const bankHolder = regResult?.bankAccountHolder?.trim() || 'TK IT Afiyah Majalengka';
   const panitiaWa = regResult?.waCenterPhone?.replace(/[^0-9]/g, '') || TK_CONTACT.waPrimary;
 
   const handleCopyBank = () => {
@@ -199,7 +199,7 @@ export default function TkRegistrationClient() {
             admissionTrack: 'REGULER',
             classGroup: formData.classGroup,
             classLabel,
-            programInterest: 'TKIT Al-Afiyah Full Day School',
+            programInterest: 'TK IT Afiyah Full Day School',
             dapodikFpdStatus: 'Menyusul saat daftar ulang',
             docsDeferred: deferDocsLater ? 'Disusulkan Nanti' : 'Sebagian/Lengkap Diunggah',
           },
@@ -227,7 +227,7 @@ export default function TkRegistrationClient() {
         studentName: formData.studentName.trim(),
         bankName: data.payment?.bankName || '',
         bankAccountNumber: data.payment?.bankAccountNumber || '',
-        bankAccountHolder: data.payment?.bankAccountHolder || 'TKIT Al-Afiyah Majalengka',
+        bankAccountHolder: data.payment?.bankAccountHolder || 'TK IT Afiyah Majalengka',
         waCenterPhone: data.payment?.waCenterPhone || TK_CONTACT.waPrimary,
       });
 
@@ -280,7 +280,7 @@ export default function TkRegistrationClient() {
             </nav>
 
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Formulir Pendaftaran SPMB TKIT Al-Afiyah
+              Formulir Pendaftaran SPMB TK IT Afiyah
             </h1>
           </div>
 
@@ -309,7 +309,7 @@ export default function TkRegistrationClient() {
                 Data Calon Murid Tersimpan
               </h2>
               <p className="text-xs sm:text-sm text-slate-600">
-                Ananda <strong>{regResult.studentName}</strong> telah terdaftar di TKIT Al-Afiyah
+                Ananda <strong>{regResult.studentName}</strong> telah terdaftar di TK IT Afiyah
                 Majalengka.
               </p>
             </div>
@@ -356,7 +356,7 @@ export default function TkRegistrationClient() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
               <a
                 href={`https://wa.me/${panitiaWa}?text=${encodeURIComponent(
-                  `Assalamu'alaikum Ustadzah Panitia SPMB TKIT Al-Afiyah, saya sudah mendaftar dengan No Registrasi ${regResult.registrationNo} atas nama ananda ${regResult.studentName}.`
+                  `Assalamu'alaikum Ustadzah Panitia SPMB TK IT Afiyah, saya sudah mendaftar dengan No Registrasi ${regResult.registrationNo} atas nama ananda ${regResult.studentName}.`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -390,7 +390,7 @@ export default function TkRegistrationClient() {
             <div className="p-3.5 rounded-sm bg-[#FAF6EC] border border-[#E5D5B2] flex items-center justify-between gap-3 text-xs">
               <div>
                 <strong className="text-[#073B5C] font-extrabold block">
-                  SPMB TKIT Al-Afiyah ({TK_CONTACT.academicYear})
+                  SPMB TK IT Afiyah ({TK_CONTACT.academicYear})
                 </strong>
                 <span className="text-slate-600 text-[11px]">
                   Pengisian awal ringkas. Data F-PD Dapodik &amp; berkas dapat menyusul.

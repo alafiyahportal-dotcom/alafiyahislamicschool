@@ -224,7 +224,7 @@ export function applyPwaIdentityToDocument(
       appTitle = 'Login TKIT';
     } else {
       manifestUrl = '/tk-manifest.json';
-      appTitle = 'TKIT Al-Afiyah';
+      appTitle = 'TK IT Afiyah';
     }
   } else {
     // Yayasan / Foundation / Root Web

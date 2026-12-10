@@ -148,7 +148,7 @@ export default function Navbar({
         return {
           code: 'TK',
           arabic: '',
-          title: 'TKIT AL-AFIYAH',
+          title: 'TK IT AFIYAH',
           subtitle: 'RAHMAH YAQIN BERTUMBUH',
           homeUrl: getUnitHomeUrl('tk'),
           ppdbLink: '/tk/spmb/daftar',
@@ -244,7 +244,7 @@ export default function Navbar({
             href: '/satuan-pendidikan',
             hasDropdown: true,
             items: [
-              { label: 'TK IT Al-Afiyah', href: getSchoolUrl('tk') },
+              { label: 'TK IT Afiyah', href: getSchoolUrl('tk') },
               { label: 'SDIT Al-Afiyah', href: getSchoolUrl('sd') },
               { label: 'SMP IT Al-Afiyah', href: getSchoolUrl('smp') },
               { label: 'Selayang Pandang Unit', href: '/satuan-pendidikan' },
@@ -270,7 +270,7 @@ export default function Navbar({
                   { label: 'Testimoni & Suara Sekolah', href: '/smp/testimoni' },
                 ]
               : [
-                  { label: '9 Program Khas TKIT Al-Afiyah', href: '/tk/program' },
+                  { label: '9 Program Khas TK IT Afiyah', href: '/tk/program' },
                   { label: 'Target Hafalan Ananda', href: '/tk/profil#hafalan' },
                   { label: 'Rasio Anak & Ustadzah', href: '/tk/guru' },
                 ],
@@ -351,7 +351,7 @@ export default function Navbar({
     { title: 'Profil Yayasan Pendidikan Imam Bonjol', url: '/profil', cat: 'Profil' },
     ...(!activeSlug
       ? [
-          { title: 'TK IT Al-Afiyah Majalengka', url: getSchoolUrl('tk'), cat: 'Unit' },
+          { title: 'TK IT Afiyah Majalengka', url: getSchoolUrl('tk'), cat: 'Unit' },
           { title: 'SDIT Al-Afiyah Majalengka', url: getSchoolUrl('sd'), cat: 'Unit' },
           { title: 'SMP IT Al-Afiyah Majalengka', url: getSchoolUrl('smp'), cat: 'Unit' },
         ]

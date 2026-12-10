@@ -21,9 +21,9 @@ async function main() {
   const tk = await prisma.school.create({
     data: {
       slug: 'tk',
-      name: 'TK IT Al-Afiyah',
+      name: 'TK IT Afiyah',
       unitLevel: 'TK',
-      badgeText: 'PAUD / TK IT AL-AFIYAH',
+      badgeText: 'PAUD / TK IT AFIYAH',
       tagline: 'Membentuk Generasi Qur\'ani yang Cerdas, Mandiri & Ceria Sejak Dini',
       primaryColor: '#10B981',
       accentColor: '#FBBF24',
@@ -33,7 +33,7 @@ async function main() {
       isPpdbOpen: true,
       bankName: 'Bank Syariah Indonesia (BSI)',
       bankAccountNumber: '', // belum ada rekening resmi TK — jangan isi angka contoh
-      bankAccountHolder: 'TK IT Al-Afiyah Majalengka',
+      bankAccountHolder: 'TK IT Afiyah Majalengka',
       waCenterPhone: '6281223344551',
       address: 'Jl. Siti Armilah No. 12, Majalengka Kulon, Kec. Majalengka, Kab. Majalengka',
     },
@@ -123,7 +123,7 @@ async function main() {
     },
   });
 
-  // B. Unit TK IT Al-Afiyah
+  // B. Unit TK IT Afiyah
   await prisma.user.create({
     data: {
       email: 'tk@alafiyah.id',
@@ -681,7 +681,7 @@ Dengan suasana kelas yang hangat dan penuh kasih sayang ("Here's Your Second Hom
       {
         schoolId: tk.id,
         title: 'Juara 1 Lomba Hafalan Surat Pendek & Doa Harian Cilik',
-        studentName: 'Murid TK IT Al-Afiyah',
+        studentName: 'Murid TK IT Afiyah',
         category: 'TAHFIDZ',
         level: 'KABUPATEN',
         rank: 'JUARA_1',

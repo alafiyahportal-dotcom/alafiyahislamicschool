@@ -372,7 +372,7 @@ export default function FoundationDashboardClient({
                 className="text-xs bg-slate-50 border border-slate-200 text-slate-700 rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#10B981] font-semibold cursor-pointer"
               >
                 <option value="ALL">Semua Unit Jenjang</option>
-                <option value="tk">TK IT Al-Afiyah</option>
+                <option value="tk">TK IT Afiyah</option>
                 <option value="sd">SDIT Al-Afiyah</option>
                 <option value="smp">SMP IT Al-Afiyah</option>
               </select>

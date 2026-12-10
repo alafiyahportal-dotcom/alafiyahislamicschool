@@ -57,7 +57,7 @@ export async function POST(request: NextRequest) {
     }
 
     // 2. Check referral code (from body or fallback to cookies/referer)
-    // TKIT Al-Afiyah does not have an affiliate program, so skip referral tracking for 'tk'.
+    // TK IT Afiyah does not have an affiliate program, so skip referral tracking for 'tk'.
     let affiliateId: string | null = null;
     if (school.slug !== 'tk') {
       let effectiveRefCode = typeof referralCode === 'string' ? referralCode.trim() : '';

@@ -52,7 +52,7 @@ export default async function SchoolCMSEditorPage({
     ? [
         {
           id: 1,
-          badge: 'PAUD & TK IT AL-AFIYAH MAJALENGKA',
+          badge: 'PAUD & TK IT AFIYAH MAJALENGKA',
           titlePart1: 'Tumbuh Ceria, Mandiri & ',
           titleHighlight: 'Berakhlak Shalih',
           titlePart2: ' Sejak Usia Emas',
@@ -557,7 +557,7 @@ export default async function SchoolCMSEditorPage({
     {
       name: 'Ibu Ratna Dewi, S.Pd',
       role: 'Wali Murid Kelompok B TK IT',
-      quote: 'Alhamdulillah ananda senang sekali sekolah di TK IT Al-Afiyah. Metode sentranya membuat anak ceria, hafal doa harian, dan mandiri tanpa rewel.'
+      quote: 'Alhamdulillah ananda senang sekali sekolah di TK IT Afiyah. Metode sentranya membuat anak ceria, hafal doa harian, dan mandiri tanpa rewel.'
     },
     {
       name: 'Bapak Dedi Suhendar',

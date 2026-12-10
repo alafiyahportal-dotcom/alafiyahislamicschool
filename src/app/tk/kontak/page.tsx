@@ -8,15 +8,15 @@ import { ChevronRight } from 'lucide-react';
 import { TK_CONTACT, getTkWaUrl } from '@/lib/tk-data';
 
 export const metadata: Metadata = {
-  title: 'Kontak & Lokasi | TKIT Al-Afiyah Majalengka',
+  title: 'Kontak & Lokasi | TK IT Afiyah Majalengka',
   description:
-    'Alamat resmi, nomor WhatsApp panitia SPMB, dan Instagram TKIT Al-Afiyah Majalengka di Jl. Gerakan Koperasi, Majalengka Wetan.',
+    'Alamat resmi, nomor WhatsApp panitia SPMB, dan Instagram TK IT Afiyah Majalengka di Jl. Gerakan Koperasi, Majalengka Wetan.',
 };
 
 export default function TkKontakPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-800 font-sans">
-      <Navbar schoolSlug="tk" schoolName="TKIT Al-Afiyah" transparentAtTop={false} />
+      <Navbar schoolSlug="tk" schoolName="TK IT Afiyah" transparentAtTop={false} />
       <main className="flex-1 pt-16 sm:pt-20">
         <section className="bg-[#0C4A6E] text-white py-8 sm:py-10 border-b-4 border-[#e5a93b]">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -28,7 +28,7 @@ export default function TkKontakPage() {
               <span className="text-[#e5a93b] font-semibold">Kontak &amp; Lokasi</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Kontak &amp; Lokasi TKIT Al-Afiyah Majalengka
+              Kontak &amp; Lokasi TK IT Afiyah Majalengka
             </h1>
           </div>
         </section>
@@ -44,7 +44,7 @@ export default function TkKontakPage() {
                 />
                 <img
                   src="/images/tk-logo.png"
-                  alt="Logo TKIT Al-Afiyah Majalengka"
+                  alt="Logo TK IT Afiyah Majalengka"
                   className="w-11 h-11 object-contain border border-slate-200 p-1 rounded-sm"
                 />
                 <div>
@@ -135,7 +135,7 @@ export default function TkKontakPage() {
               <div className="aspect-[4/3] border border-slate-200 rounded-sm overflow-hidden bg-slate-100">
                 <img
                   src="/images/tk-gedung.jpg"
-                  alt="Gedung TKIT Al-Afiyah Majalengka"
+                  alt="Gedung TK IT Afiyah Majalengka"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -152,7 +152,7 @@ export default function TkKontakPage() {
         </section>
       </main>
       <Footer schoolSlug="tk" />
-      <StickyMobileBar schoolSlug="tk" waPhone={TK_CONTACT.waPrimary} schoolName="TKIT Al-Afiyah" />
+      <StickyMobileBar schoolSlug="tk" waPhone={TK_CONTACT.waPrimary} schoolName="TK IT Afiyah" />
     </div>
   );
 }

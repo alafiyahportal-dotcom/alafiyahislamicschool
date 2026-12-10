@@ -97,8 +97,8 @@ export default function UnitVisitorStatsCards({
     },
     tk: {
       key: 'tk',
-      fullName: 'TK IT Al-Afiyah Majalengka',
-      shortName: 'TK IT Al-Afiyah',
+      fullName: 'TK IT Afiyah Majalengka',
+      shortName: 'TK IT Afiyah',
       subText: 'Unit TK IT Terpadu',
       data: stats.units.tk,
       accentBorder: 'border-sky-200 hover:border-sky-400',

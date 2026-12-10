@@ -384,7 +384,7 @@ export default function UserManagerClient({ initialUsers, schools }: UserManager
           >
             <option value="ALL">Semua Penugasan</option>
             <option value="FOUNDATION">Pusat Yayasan (Lintas Unit)</option>
-            <option value="tk">PAUD / TK IT Al-Afiyah</option>
+            <option value="tk">PAUD / TK IT Afiyah</option>
             <option value="sd">SDIT Al-Afiyah</option>
             <option value="smp">SMP IT Al-Afiyah</option>
           </select>

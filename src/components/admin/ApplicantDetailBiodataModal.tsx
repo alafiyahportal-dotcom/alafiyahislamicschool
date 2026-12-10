@@ -616,7 +616,7 @@ export default function ApplicantDetailBiodataModal({
                         {isSmp ? '23. Asal Sekolah (SD / MI / Sederajat)' : '23. Asal Sekolah (TK / BA / RA / PAUD)'}
                       </span>
                       <span className="text-sm font-semibold text-slate-900 mt-0.5 block">
-                        {specific.originSchoolName || specific.previousSchool || (isSmp ? 'SDIT Al-Afiyah Majalengka' : 'TK IT Al-Afiyah Majalengka / RA')}
+                        {specific.originSchoolName || specific.previousSchool || (isSmp ? 'SDIT Al-Afiyah Majalengka' : 'TK IT Afiyah Majalengka / RA')}
                       </span>
                       {specific.originSchoolAddress && (
                         <p className="text-[11px] text-slate-500 mt-1">

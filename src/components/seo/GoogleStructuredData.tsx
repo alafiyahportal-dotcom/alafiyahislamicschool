@@ -46,11 +46,11 @@ export default function GoogleStructuredData() {
       '@type': 'WebSite',
       '@id': 'https://tkit.alafiyah.id/#website',
       url: 'https://tkit.alafiyah.id/',
-      name: 'TK IT Al-Afiyah',
+      name: 'TK IT Afiyah',
       alternateName: [
-        'TK IT Al-Afiyah Majalengka',
-        'TKIT Al-Afiyah',
-        'TKIT Al-Afiyah Majalengka',
+        'TK IT Afiyah Majalengka',
+        'TK IT Afiyah',
+        'TK IT Afiyah Majalengka',
         'PAUD IT Al-Afiyah'
       ],
       description: 'Pendidikan Anak Usia Dini & TK Islam Terpadu Al-Afiyah Majalengka.',

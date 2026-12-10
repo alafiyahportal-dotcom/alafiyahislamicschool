@@ -91,7 +91,7 @@ function CheckStatusTkContent() {
 
   return (
     <div className="min-h-screen bg-white text-slate-800 flex flex-col font-sans">
-      <Navbar schoolSlug="tk" schoolName="TKIT Al-Afiyah" transparentAtTop={false} />
+      <Navbar schoolSlug="tk" schoolName="TK IT Afiyah" transparentAtTop={false} />
 
       <main className="flex-1 pt-16 sm:pt-20">
         {/* Header */}
@@ -114,7 +114,7 @@ function CheckStatusTkContent() {
               </nav>
 
               <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                Cek Status Pendaftaran SPMB TKIT Al-Afiyah
+                Cek Status Pendaftaran SPMB TK IT Afiyah
               </h1>
             </div>
 
@@ -266,7 +266,7 @@ function CheckStatusTkContent() {
                       </Link>
                       <a
                         href={`https://wa.me/${TK_CONTACT.waPrimary}?text=${encodeURIComponent(
-                          `Assalamu'alaikum Ustadzah Panitia SPMB TKIT Al-Afiyah, saya ingin menanyakan status pendaftaran No Registrasi ${item.registrationNo}.`
+                          `Assalamu'alaikum Ustadzah Panitia SPMB TK IT Afiyah, saya ingin menanyakan status pendaftaran No Registrasi ${item.registrationNo}.`
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -300,7 +300,7 @@ function CheckStatusTkContent() {
       <StickyMobileBar
         schoolSlug="tk"
         waPhone={TK_CONTACT.waPrimary}
-        schoolName="TKIT Al-Afiyah"
+        schoolName="TK IT Afiyah"
       />
     </div>
   );

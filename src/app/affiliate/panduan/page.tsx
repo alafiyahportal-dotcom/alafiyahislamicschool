@@ -301,7 +301,7 @@ export default function AffiliateGuidePage() {
             {/* Grid 3 Unit Sekolah */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="p-3.5 rounded-xl border border-dashed border-amber-300 bg-amber-50/60 text-center relative">
-                <span className="text-[10px] font-bold text-amber-800 uppercase tracking-wider block">TK IT Al-Afiyah</span>
+                <span className="text-[10px] font-bold text-amber-800 uppercase tracking-wider block">TK IT Afiyah</span>
                 <p className="text-base font-bold text-amber-900 mt-1">Segera Hadir</p>
                 <span className="text-[10px] text-amber-700/80 block mt-0.5">tahap penetapan panitia</span>
               </div>

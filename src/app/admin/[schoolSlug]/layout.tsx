@@ -37,7 +37,7 @@ export async function generateMetadata({
     schoolSlug === 'sd'
       ? 'Admin SDIT Al-Afiyah'
       : schoolSlug === 'tk'
-      ? 'Admin TK IT Al-Afiyah'
+      ? 'Admin TK IT Afiyah'
       : schoolSlug === 'smp'
       ? 'Admin SMP IT Al-Afiyah'
       : 'Super Admin Yayasan Al-Afiyah';

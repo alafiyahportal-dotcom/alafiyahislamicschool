@@ -8,15 +8,15 @@ import { ChevronRight, ArrowRight } from 'lucide-react';
 import { TK_CONTACT, TK_IDENTITAS } from '@/lib/tk-data';
 
 export const metadata: Metadata = {
-  title: 'Profil Sekolah | TKIT Al-Afiyah Majalengka',
+  title: 'Profil Sekolah | TK IT Afiyah Majalengka',
   description:
-    'Profil resmi TKIT Al-Afiyah Majalengka (NPSN 69894516), Terakreditasi BAN-PDM, di bawah Yayasan Pendidikan Imam Bonjol (YPIB).',
+    'Profil resmi TK IT Afiyah Majalengka (NPSN 69894316), Terakreditasi BAN-PDM, di bawah Yayasan Pendidikan Imam Bonjol (YPIB).',
 };
 
 export default function TkProfilPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-800 font-sans">
-      <Navbar schoolSlug="tk" schoolName="TKIT Al-Afiyah" transparentAtTop={false} />
+      <Navbar schoolSlug="tk" schoolName="TK IT Afiyah" transparentAtTop={false} />
       <main className="flex-1 pt-16 sm:pt-20">
         {/* Header Editorial Matching SDIT & SMP IT */}
         <section className="bg-[#0C4A6E] text-white py-8 sm:py-10 border-b-4 border-[#e5a93b]">
@@ -29,7 +29,7 @@ export default function TkProfilPage() {
               <span className="text-[#e5a93b] font-semibold">Profil</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Profil TKIT Al-Afiyah Majalengka
+              Profil TK IT Afiyah Majalengka
             </h1>
           </div>
         </section>
@@ -43,7 +43,7 @@ export default function TkProfilPage() {
                   Tentang Sekolah
                 </h2>
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  <strong>TKIT Al-Afiyah Majalengka</strong> adalah Taman Kanak-Kanak Islam Terpadu
+                  <strong>TK IT Afiyah Majalengka</strong> adalah Taman Kanak-Kanak Islam Terpadu
                   yang telah <strong>Terakreditasi BAN-PDM</strong> (NPSN {TK_CONTACT.npsn}) di bawah
                   naungan <strong>Yayasan Pendidikan Imam Bonjol (YPIB) Majalengka</strong>. TK IT
                   Afiyah hadir menemani setiap perkembangan yang unik melalui keteladanan dan
@@ -65,7 +65,7 @@ export default function TkProfilPage() {
                 <div className="aspect-[4/3] w-full overflow-hidden rounded-sm bg-slate-100 border border-slate-200">
                   <img
                     src="/images/tk-gedung.jpg"
-                    alt="Gedung TKIT Al-Afiyah Majalengka"
+                    alt="Gedung TK IT Afiyah Majalengka"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -78,7 +78,7 @@ export default function TkProfilPage() {
                     />
                     <img
                       src="/images/tk-logo.png"
-                      alt="Logo TKIT Al-Afiyah"
+                      alt="Logo TK IT Afiyah"
                       className="w-10 h-10 object-contain bg-white p-1 border border-[#E5D5B2] rounded-sm"
                     />
                     <div>
@@ -89,7 +89,7 @@ export default function TkProfilPage() {
                     </div>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                    &ldquo;TKIT Al-Afiyah hadir menemani setiap perkembangan yang unik melalui
+                    &ldquo;TK IT Afiyah hadir menemani setiap perkembangan yang unik melalui
                     keteladanan dan pembiasaan yang shohih.&rdquo;
                   </p>
                 </div>
@@ -107,7 +107,7 @@ export default function TkProfilPage() {
               <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
                 <div className="md:col-span-7 space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
                   <p>
-                    Di <strong>TKIT Al-Afiyah</strong> tidak ditetapkan target jumlah hafalan tertentu.
+                    Di <strong>TK IT Afiyah</strong> tidak ditetapkan target jumlah hafalan tertentu.
                     Ananda dibimbing untuk menghafal <strong>Al-Qur’an Juz 30</strong> sesuai dengan
                     kemampuan dan tahap perkembangan masing-masing. Selain itu, pembelajaran juga
                     mencakup hafalan <strong>doa-doa harian</strong> dan{' '}
@@ -122,7 +122,7 @@ export default function TkProfilPage() {
                 <div className="md:col-span-5 aspect-[4/3] rounded-sm overflow-hidden border border-slate-200 bg-slate-100">
                   <img
                     src="/images/tk-kegiatan/pembiasaan-sholat-dzuhur.jpg"
-                    alt="Pengenalan Pembiasaan Sholat Dzuhur TKIT Al-Afiyah"
+                    alt="Pengenalan Pembiasaan Sholat Dzuhur TK IT Afiyah"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -155,7 +155,7 @@ export default function TkProfilPage() {
         </section>
       </main>
       <Footer schoolSlug="tk" />
-      <StickyMobileBar schoolSlug="tk" waPhone={TK_CONTACT.waPrimary} schoolName="TKIT Al-Afiyah" />
+      <StickyMobileBar schoolSlug="tk" waPhone={TK_CONTACT.waPrimary} schoolName="TK IT Afiyah" />
     </div>
   );
 }

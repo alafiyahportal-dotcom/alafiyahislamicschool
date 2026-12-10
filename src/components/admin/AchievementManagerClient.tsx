@@ -468,7 +468,7 @@ export default function AchievementManagerClient({
               className="px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:border-[#064E3B] focus:outline-hidden"
             >
               <option value="ALL">Semua Unit Sekolah</option>
-              <option value="tk">TK IT Al-Afiyah</option>
+              <option value="tk">TK IT Afiyah</option>
               <option value="sd">SDIT Al-Afiyah</option>
               <option value="smp">SMP IT Al-Afiyah</option>
             </select>

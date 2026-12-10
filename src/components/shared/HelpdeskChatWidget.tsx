@@ -43,11 +43,11 @@ const HELPDESK_UNITS: UnitHelpdesk[] = [
   },
   {
     slug: 'tk',
-    name: 'PAUD / TK IT Al-Afiyah',
+    name: 'PAUD / TK IT Afiyah',
     badge: 'Pondasi Karakter Usia Dini',
     phone: '6281223344551',
     officerName: 'Ibu Guru Panitia PPDB TK IT',
-    greetingTemplate: 'Assalamu\'alaikum Panitia PPDB TK IT Al-Afiyah. Saya ingin berkonsultasi mengenai pendaftaran calon murid baru TK IT untuk Tahun Ajaran 2027/2028.',
+    greetingTemplate: 'Assalamu\'alaikum Panitia PPDB TK IT Afiyah. Saya ingin berkonsultasi mengenai pendaftaran calon murid baru TK IT untuk Tahun Ajaran 2027/2028.',
     primaryColor: '#0284c7',
   },
   {

@@ -8,15 +8,15 @@ import { ChevronRight, ArrowRight } from 'lucide-react';
 import { TK_CONTACT, TK_RASIO_KELAS, TK_RASIO_NOTE } from '@/lib/tk-data';
 
 export const metadata: Metadata = {
-  title: 'Dewan Ustadzah & Rasio Kelas | TKIT Al-Afiyah Majalengka',
+  title: 'Dewan Ustadzah & Rasio Kelas | TK IT Afiyah Majalengka',
   description:
-    'Dewan Ustadzah dan rasio pendampingan Kelas A, Kelas B1, serta Kelas B2 di TKIT Al-Afiyah Majalengka.',
+    'Dewan Ustadzah dan rasio pendampingan Kelas A, Kelas B1, serta Kelas B2 di TK IT Afiyah Majalengka.',
 };
 
 export default function TkGuruPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-800 font-sans">
-      <Navbar schoolSlug="tk" schoolName="TKIT Al-Afiyah" transparentAtTop={false} />
+      <Navbar schoolSlug="tk" schoolName="TK IT Afiyah" transparentAtTop={false} />
       <main className="flex-1 pt-16 sm:pt-20">
         <section className="bg-[#0C4A6E] text-white py-8 sm:py-10 border-b-4 border-[#e5a93b]">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -40,19 +40,19 @@ export default function TkGuruPage() {
               <div className="lg:col-span-6 border border-slate-200 rounded-sm overflow-hidden bg-slate-100">
                 <img
                   src="/images/tk-kegiatan/dewan-ustadzah.jpg"
-                  alt="Dewan Ustadzah TKIT Al-Afiyah Majalengka"
+                  alt="Dewan Ustadzah TK IT Afiyah Majalengka"
                   className="w-full h-auto object-cover"
                 />
               </div>
               <div className="lg:col-span-6 space-y-4">
                 <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#9A6B16]">
-                  Dewan Pendidik TKIT Al-Afiyah
+                  Dewan Pendidik TK IT Afiyah
                 </p>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-[#073B5C] leading-snug">
                   Pendampingan Hangat melalui Keteladanan dan Pembiasaan
                 </h2>
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  Seluruh kelas di TKIT Al-Afiyah Majalengka didampingi langsung oleh jajaran ustadzah
+                  Seluruh kelas di TK IT Afiyah Majalengka didampingi langsung oleh jajaran ustadzah
                   yang berdedikasi dalam menanamkan adab, pembiasaan ibadah harian, kemandirian,
                   serta menjalin komunikasi aktif dengan ayah dan bunda.
                 </p>
@@ -118,7 +118,7 @@ export default function TkGuruPage() {
         </section>
       </main>
       <Footer schoolSlug="tk" />
-      <StickyMobileBar schoolSlug="tk" waPhone={TK_CONTACT.waPrimary} schoolName="TKIT Al-Afiyah" />
+      <StickyMobileBar schoolSlug="tk" waPhone={TK_CONTACT.waPrimary} schoolName="TK IT Afiyah" />
     </div>
   );
 }

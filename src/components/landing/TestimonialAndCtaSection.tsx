@@ -42,9 +42,9 @@ const testimonials: TestimonialItem[] = [
   {
     name: 'Bpk. dr. Ridwan Kamiludin',
     role: 'Wali Murid TK B',
-    unit: 'TK IT Al-Afiyah',
+    unit: 'TK IT Afiyah',
     quote:
-      'Sistem pembiasaan mandiri dan toilet training di TK IT Al-Afiyah sangat luar biasa. Guru-gurunya sabar dan telaten. Sangat merekomendasikan untuk orang tua di Majalengka.',
+      'Sistem pembiasaan mandiri dan toilet training di TK IT Afiyah sangat luar biasa. Guru-gurunya sabar dan telaten. Sangat merekomendasikan untuk orang tua di Majalengka.',
     rating: 5
   }
 ];

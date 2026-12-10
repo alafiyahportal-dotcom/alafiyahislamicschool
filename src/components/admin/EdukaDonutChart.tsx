@@ -37,13 +37,13 @@ export default function EdukaDonutChart({
       : schoolSlug === 'sd'
       ? 'SDIT Al-Afiyah'
       : schoolSlug === 'tk'
-      ? 'TKIT Al-Afiyah'
+      ? 'TK IT Afiyah'
       : 'SMP IT Al-Afiyah';
 
   const effectiveAffiliates = isTk ? 0 : totalAffiliates;
   const totalSum = totalStudents + totalTeachers + totalParents + effectiveAffiliates;
 
-  // Categories (omit Affiliate for TKIT Al-Afiyah)
+  // Categories (omit Affiliate for TK IT Afiyah)
   const segments: SegmentItem[] = useMemo(() => {
     const calcPercent = (n: number) => (totalSum > 0 ? Math.round((n / totalSum) * 100) : 0);
 

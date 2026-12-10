@@ -490,7 +490,7 @@ export const StudentDossierManagerClient: React.FC<StudentDossierManagerClientPr
                 className="px-3 py-2 border border-slate-300 rounded-xl bg-white text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-[#2D7A70]"
               >
                 <option value="ALL">Semua Unit Sekolah</option>
-                <option value="tk">TK IT Al-Afiyah</option>
+                <option value="tk">TK IT Afiyah</option>
                 <option value="sd">SDIT Al-Afiyah</option>
                 <option value="smp">SMP IT Al-Afiyah</option>
               </select>
@@ -794,7 +794,7 @@ export const StudentDossierManagerClient: React.FC<StudentDossierManagerClientPr
                     disabled={!!editingStudent}
                     className="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white"
                   >
-                    <option value="tk">TK IT Al-Afiyah</option>
+                    <option value="tk">TK IT Afiyah</option>
                     <option value="sd">SDIT Al-Afiyah</option>
                     <option value="smp">SMP IT Al-Afiyah</option>
                   </select>

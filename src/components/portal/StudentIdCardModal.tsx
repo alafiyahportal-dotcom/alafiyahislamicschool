@@ -57,7 +57,7 @@ export default function StudentIdCardModal({
           gradient: 'from-amber-600 via-amber-700 to-emerald-800',
           accent: 'border-amber-400 text-amber-300',
           badgeBg: 'bg-amber-400 text-slate-950',
-          badgeText: 'TK IT AL-AFIYAH',
+          badgeText: 'TK IT AFIYAH',
           code: 'TKIT',
         };
       case 'smp':

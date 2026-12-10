@@ -33,7 +33,7 @@ interface SchoolUnitItem {
 const units: SchoolUnitItem[] = [
   {
     slug: 'tk',
-    name: 'TK IT Al-Afiyah Majalengka',
+    name: 'TK IT Afiyah Majalengka',
     subdomainLabel: 'tkit.alafiyah.id',
     levelBadge: 'Pendidikan Anak Usia Dini (PAUD/TK)',
     badgeBg: 'bg-emerald-100 text-emerald-800 border-emerald-300',

@@ -19,13 +19,13 @@ export default function CampusLocationMapSection({ unitSlug = 'foundation' }: Ca
   const sectionTitle = isFoundation
     ? 'Lokasi Lingkungan Sekolah Islam Terpadu Al-Afiyah'
     : `Lokasi ${
-        isSd ? 'SDIT Al-Afiyah' : isTk ? 'TKIT Al-Afiyah' : isSmp ? 'SMP IT Al-Afiyah' : 'Sekolah Al-Afiyah'
+        isSd ? 'SDIT Al-Afiyah' : isTk ? 'TK IT Afiyah' : isSmp ? 'SMP IT Al-Afiyah' : 'Sekolah Al-Afiyah'
       }`;
 
   const sectionSubtitle = isFoundation
     ? 'Seluruh unit pendidikan (PAUD/TK IT, SDIT, dan SMP IT Al-Afiyah) berada berdampingan dalam satu kawasan terpadu yang asri, tenang, dan strategis di Lingkungan Giri Asih / Al-Afiyah, Majalengka.'
     : `Lingkungan sekolah ${
-        isSd ? 'SDIT Al-Afiyah' : isTk ? 'TKIT Al-Afiyah' : 'SMP IT Al-Afiyah'
+        isSd ? 'SDIT Al-Afiyah' : isTk ? 'TK IT Afiyah' : 'SMP IT Al-Afiyah'
       } terletak di kawasan yang asri, tenang, dan mudah diakses di Majalengka.`;
 
   const addressLabel = isFoundation ? 'Alamat Kawasan Lingkungan Terpadu' : 'Alamat Sekolah';

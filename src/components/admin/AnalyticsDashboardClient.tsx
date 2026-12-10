@@ -172,7 +172,7 @@ export default function AnalyticsDashboardClient({
               aria-label="Filter Unit Sekolah"
             >
               <option value="ALL">Semua Unit (TK, SD, SMP)</option>
-              <option value="tk">PAUD / TK IT Al-Afiyah</option>
+              <option value="tk">PAUD / TK IT Afiyah</option>
               <option value="sd">SDIT Al-Afiyah</option>
               <option value="smp">SMP IT Al-Afiyah</option>
             </select>

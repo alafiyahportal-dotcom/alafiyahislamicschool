@@ -932,7 +932,7 @@ export default function EditBiodataModal({
                       value={sdData.originSchoolName}
                       onChange={(e) => updateSd('originSchoolName', e.target.value)}
                       className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs"
-                      placeholder={isSmp ? 'misal: SDIT Al-Afiyah / SDN 1 Majalengka' : 'misal: TK IT Al-Afiyah'}
+                      placeholder={isSmp ? 'misal: SDIT Al-Afiyah / SDN 1 Majalengka' : 'misal: TK IT Afiyah'}
                     />
                   </div>
                   <div>

@@ -499,7 +499,7 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.`;
 
 Tumbuh kembang ananda di usia emas memerlukan pondasi keimanan, cinta ibadah, dan stimulasi belajar yang penuh kasih sayang.
 
-PPDB TK IT Al-Afiyah Majalengka Tahun Ajaran 2026/2027:
+PPDB TK IT Afiyah Majalengka Tahun Ajaran 2026/2027:
 🌸 Pembiasaan Doa Harian, Hadits Pilihan & Hafalan Juz 'Amma
 🌸 Metode Belajar Sambil Bermain yang Menyenangkan & Kreatif
 🌸 Pembentukan Karakter Mandiri, Percaya Diri & Berakhlak Islami
@@ -524,7 +524,7 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.`;
 Penerimaan Peserta Didik Baru (PPDB) Terpadu Yayasan Pendidikan Imam Bonjol Al-Afiyah Majalengka Tahun Ajaran 2026/2027 telah resmi dibuka!
 
 Pilihan Jenjang Pendidikan:
-• PAUD / TK IT Al-Afiyah (Fondasi Karakter & Cinta Ibadah Usia Dini)
+• PAUD / TK IT Afiyah (Fondasi Karakter & Cinta Ibadah Usia Dini)
 • SDIT Al-Afiyah (Adab Islami, Sains & Tahfidz Al-Qur'an)
 • SMP IT Al-Afiyah (Akreditasi A, Program Unggulan Fullday School)
 
@@ -1423,7 +1423,7 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.`;
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-bold text-amber-900 uppercase tracking-wider flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-amber-600" />
-                    <span>TK IT Al-Afiyah</span>
+                    <span>TK IT Afiyah</span>
                   </span>
                   <span className="text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">
                     {clickStats?.clicksByUnit.tk || 0} Klik
