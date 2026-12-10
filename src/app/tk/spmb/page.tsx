@@ -148,13 +148,13 @@ export default function TkSpmbPage() {
             <div id="brosur" className="lg:col-span-5 space-y-3">
               <div className="border border-slate-200 rounded-sm p-2 bg-white">
                 <img
-                  src="/images/tk-brosur-spmb.jpg?v=2"
+                  src="/images/tk-brosur-spmb.jpg?v=3"
                   alt="Brosur Resmi SPMB TKIT Al-Afiyah Majalengka"
                   className="w-full h-auto object-contain"
                 />
               </div>
               <a
-                href="/images/tk-brosur-spmb.jpg?v=2"
+                href="/images/tk-brosur-spmb.jpg?v=3"
                 download="Brosur-SPMB-TKIT-Al-Afiyah-Majalengka.jpg"
                 className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm bg-[#e5a93b] hover:bg-[#d4962a] text-slate-950 text-xs font-extrabold uppercase tracking-wider transition"
               >
