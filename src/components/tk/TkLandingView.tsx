@@ -89,26 +89,137 @@ const HERO_SLIDES = [
   },
 ];
 
+function TkFeatureIllustration({
+  type,
+}: {
+  type: 'school' | 'curriculum' | 'quran' | 'teachers';
+}) {
+  if (type === 'school') {
+    return (
+      <svg className="w-14 h-14 mx-auto" viewBox="0 0 64 64" fill="none">
+        <path d="M8 22L32 12L56 22H8Z" fill="#F5B82E" />
+        <rect x="10" y="22" width="44" height="30" rx="2" fill="#073B5C" />
+        <path d="M22 26L32 18L42 26H22Z" fill="#F5B82E" />
+        <rect x="25" y="28" width="3" height="16" fill="#E2E8F0" />
+        <rect x="30.5" y="28" width="3" height="16" fill="#E2E8F0" />
+        <rect x="36" y="28" width="3" height="16" fill="#E2E8F0" />
+        <rect x="21" y="44" width="22" height="4" fill="#F5B82E" />
+        <rect x="18" y="48" width="28" height="4" fill="#CBD5E1" />
+      </svg>
+    );
+  }
+  if (type === 'curriculum') {
+    return (
+      <svg className="w-14 h-14 mx-auto" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="20" r="9" fill="#38BDF8" />
+        <path
+          d="M26 16C28 14 33 15 35 18C37 21 34 25 30 25C27 25 25 20 26 16Z"
+          fill="#073B5C"
+        />
+        <path
+          d="M23 20A9 9 0 0 0 41 20"
+          stroke="#073B5C"
+          strokeWidth="2.5"
+          fill="none"
+        />
+        <rect x="30.5" y="29" width="3" height="5" fill="#073B5C" />
+        <rect x="25" y="33" width="14" height="2.5" rx="1" fill="#073B5C" />
+        <rect x="16" y="36" width="32" height="7" rx="2" fill="#F5B82E" />
+        <rect x="18" y="38" width="26" height="3" fill="#FFFFFF" />
+        <rect x="14" y="45" width="36" height="7" rx="2" fill="#073B5C" />
+        <rect x="16" y="47" width="30" height="3" fill="#FFFFFF" />
+      </svg>
+    );
+  }
+  if (type === 'quran') {
+    return (
+      <svg className="w-14 h-14 mx-auto" viewBox="0 0 64 64" fill="none">
+        <circle
+          cx="32"
+          cy="18"
+          r="9"
+          fill="#F5B82E"
+          stroke="#D97706"
+          strokeWidth="2"
+        />
+        <path
+          d="M32 13L33.6 16.4L37.3 16.9L34.6 19.5L35.3 23.2L32 21.4L28.7 23.2L29.4 19.5L26.7 16.9L30.4 16.4L32 13Z"
+          fill="#FFFFFF"
+        />
+        <path
+          d="M11 31C11 29.5 12.2 28.5 13.7 28.7L31 32V52L13.2 48.2C11.9 47.9 11 46.8 11 45.5V31Z"
+          fill="#073B5C"
+        />
+        <path
+          d="M53 31C53 29.5 51.8 28.5 50.3 28.7L33 32V52L50.8 48.2C52.1 47.9 53 46.8 53 45.5V31Z"
+          fill="#0C527D"
+        />
+        <path
+          d="M15 33.5L28 36V47.5L15 44.8V33.5Z"
+          fill="#FFFFFF"
+          fillOpacity="0.92"
+        />
+        <path
+          d="M49 33.5L36 36V47.5L49 44.8V33.5Z"
+          fill="#FFFFFF"
+          fillOpacity="0.92"
+        />
+        <rect x="29.5" y="31.5" width="5" height="21.5" rx="1.5" fill="#F5B82E" />
+      </svg>
+    );
+  }
+  return (
+    <svg className="w-14 h-14 mx-auto" viewBox="0 0 64 64" fill="none">
+      <circle cx="19" cy="24" r="5.5" fill="#FDBA74" />
+      <path d="M13 24C13 17.5 25 17.5 25 25V29H13V24Z" fill="#073B5C" />
+      <circle cx="19" cy="24" r="3.6" fill="#FDBA74" />
+      <path
+        d="M10 48C10 40 14 36 19 36C24 36 28 40 28 48H10Z"
+        fill="#0C527D"
+      />
+      <circle cx="45" cy="24" r="5.5" fill="#FDBA74" />
+      <path d="M39 24C39 17.5 51 17.5 51 25V29H39V24Z" fill="#073B5C" />
+      <circle cx="45" cy="24" r="3.6" fill="#FDBA74" />
+      <path
+        d="M36 48C36 40 40 36 45 36C50 36 54 40 54 48H36Z"
+        fill="#0C527D"
+      />
+      <path d="M24 21C24 13 40 13 40 22V28H24V21Z" fill="#073B5C" />
+      <circle cx="32" cy="21" r="4.6" fill="#FDBA74" />
+      <path
+        d="M20 50C20 40 25 34 32 34C39 34 44 40 44 50H20Z"
+        fill="#F5B82E"
+      />
+      <path
+        d="M28 34L32 43L36 34"
+        stroke="#073B5C"
+        strokeWidth="2.5"
+        fill="none"
+      />
+    </svg>
+  );
+}
+
 const FEATURE_STRIP = [
   {
-    label: 'AKREDITASI RESMI',
-    title: 'TERAKREDITASI\nBAN-PDM',
+    title: 'TERAKREDITASI BAN-PDM &\nKELAS BER-AC NYAMAN',
     href: '/tk/profil',
+    iconType: 'school' as const,
   },
   {
-    label: 'KURIKULUM & PEMBIASAAN',
-    title: '9 PROGRAM KHAS\nTK IT AFIYAH',
+    title: '9 PROGRAM KHAS, STEAM &\nNATURE LEARNING',
     href: '/tk/program',
+    iconType: 'curriculum' as const,
   },
   {
-    label: 'PENDAMPINGAN IDEAL',
-    title: 'RASIO ANAK &\nDEWAN USTADZAH',
+    title: 'PENDIDIKAN QURANI,\nHAFALAN JUZ 30 & FULL DAY',
+    href: '/tk/program',
+    iconType: 'quran' as const,
+  },
+  {
+    title: 'RASIO PENDAMPINGAN IDEAL\n& DEWAN USTADZAH',
     href: '/tk/guru',
-  },
-  {
-    label: 'JANUARI – JUNI 2026',
-    title: 'BIAYA & SYARAT\nSPMB 2026/2027',
-    href: '/tk/spmb',
+    iconType: 'teachers' as const,
   },
 ];
 
@@ -267,17 +378,16 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
             <Link
               key={box.title}
               href={box.href}
-              className={`group px-4 py-6 sm:px-6 sm:py-9 flex flex-col items-center justify-center text-center gap-2.5 hover:bg-[#F4ECD8] transition-colors duration-200 border-[#E5D5B2] ${
+              className={`group px-3.5 py-6 sm:px-6 sm:py-10 flex flex-col items-center justify-center text-center gap-3 sm:gap-4 hover:bg-[#F4ECD8] transition-colors duration-200 border-[#E5D5B2] ${
                 idx % 2 === 0 ? 'border-r' : 'lg:border-r'
               } ${idx < 2 ? 'border-b lg:border-b-0' : ''} ${
                 idx === 3 ? 'lg:border-r-0' : ''
               }`}
             >
-              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-[#9A6B16]">
-                {box.label}
-              </span>
-              <div className="w-7 h-[2px] bg-[#e5a93b]" />
-              <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.06em] text-[#073B5C] group-hover:text-[#0C527D] leading-snug whitespace-pre-line">
+              <div className="group-hover:-translate-y-1 transition-transform duration-200 scale-90 sm:scale-100">
+                <TkFeatureIllustration type={box.iconType} />
+              </div>
+              <h2 className="text-[11px] sm:text-[13px] font-extrabold uppercase tracking-[0.06em] sm:tracking-[0.08em] text-[#073B5C] group-hover:text-[#0C527D] leading-snug sm:leading-relaxed whitespace-pre-line">
                 {box.title}
               </h2>
             </Link>
