@@ -39,10 +39,10 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: 'https://tkit.alafiyah.id/images/tk-gedung.jpg',
-        width: 1200,
-        height: 900,
-        alt: 'TK IT Afiyah Majalengka — Terakreditasi BAN-PDM',
+        url: 'https://tkit.alafiyah.id/images/tk-og-flyer-spmb.jpg',
+        width: 800,
+        height: 1000,
+        alt: 'Flyer SPMB TK IT Afiyah Majalengka 2026/2027 — Terakreditasi BAN-PDM',
       },
     ],
   },
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     title: 'TK IT Afiyah Majalengka | SPMB TA 2026/2027',
     description:
       'Rahmah • Yaqin • Bertumbuh. Terakreditasi BAN-PDM (NPSN 69894316). Daftar online di tkit.alafiyah.id/spmb/daftar.',
-    images: ['https://tkit.alafiyah.id/images/tk-gedung.jpg'],
+    images: ['https://tkit.alafiyah.id/images/tk-og-flyer-spmb.jpg'],
   },
 };
 
