@@ -6,7 +6,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'TK IT Afiyah Majalengka | Taman Kanak-Kanak Islam Terpadu Terakreditasi BAN-PDM',
   description:
-    'TK IT Afiyah Majalengka (NPSN 69894316) di bawah naungan Yayasan Pendidikan Imam Bonjol. Hadir menemani setiap perkembangan yang unik melalui keteladanan dan pembiasaan yang shohih.',
+    'TK IT Afiyah Majalengka (NPSN 69894316) di bawah naungan Yayasan Pendidikan Imam Bonjol. Rahmah • Yaqin • Bertumbuh — Full Day School, Kelas Ber-AC, Pendidikan Qurani & STEAM.',
   manifest: '/tk-manifest.json',
   icons: {
     icon: [
@@ -19,10 +19,26 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'TK IT Afiyah Majalengka | Taman Kanak-Kanak Islam Terpadu',
     description:
-      'Membentuk Generasi Islam Cerdas, Terampil, dan Berakhlak Mulia dengan Bermanhaj Salafush Sholeh. Terakreditasi BAN-PDM.',
+      'Rahmah • Yaqin • Bertumbuh. Terakreditasi BAN-PDM (NPSN 69894316). Full Day School, Kelas Ber-AC, Pendidikan Qurani & STEAM.',
+    url: 'https://tkit.alafiyah.id',
     siteName: 'TK IT Afiyah Majalengka',
     locale: 'id_ID',
     type: 'website',
+    images: [
+      {
+        url: 'https://tkit.alafiyah.id/images/tk-gedung.jpg',
+        width: 1200,
+        height: 900,
+        alt: 'TK IT Afiyah Majalengka — Terakreditasi BAN-PDM',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'TK IT Afiyah Majalengka | SPMB TA 2026/2027',
+    description:
+      'Rahmah • Yaqin • Bertumbuh. Terakreditasi BAN-PDM (NPSN 69894316). Daftar online di tkit.alafiyah.id/spmb/daftar.',
+    images: ['https://tkit.alafiyah.id/images/tk-gedung.jpg'],
   },
 };
 
