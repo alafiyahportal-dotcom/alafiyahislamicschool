@@ -22,6 +22,7 @@ const playfairDisplay = Playfair_Display({
 import { Suspense } from "react";
 import ReferralTracker from "@/components/shared/ReferralTracker";
 import DynamicUnitThemeColorSync from "@/components/shared/DynamicUnitThemeColorSync";
+import PwaInstallBanner from "@/components/shared/PwaInstallBanner";
 import WebsiteVisitorTracker from "@/components/shared/WebsiteVisitorTracker";
 import AutoCacheBuster from "@/components/shared/AutoCacheBuster";
 import MobileBackNavigationGuard from "@/components/shared/MobileBackNavigationGuard";
@@ -142,6 +143,7 @@ export default function RootLayout({
           <AutoCacheBuster />
           <ReferralTracker />
           <DynamicUnitThemeColorSync />
+          <PwaInstallBanner />
           <WebsiteVisitorTracker />
           <MobileBackNavigationGuard />
         </Suspense>
