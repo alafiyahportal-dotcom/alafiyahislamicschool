@@ -1,28 +1,52 @@
 import React from 'react';
 import { Metadata } from 'next';
 import { redirect } from 'next/navigation';
+import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import StickyMobileBar from '@/components/layout/StickyMobileBar';
 import ContactFormClient from '@/components/contact/ContactFormClient';
-import { 
-  Phone, 
-  Mail, 
-  MapPin, 
-  Clock, 
-  Building2, 
-  GraduationCap, 
-  Baby, 
-  School, 
-  ExternalLink,
-  ShieldCheck,
-  Headphones
-} from 'lucide-react';
+import CampusLocationMapSection from '@/components/landing/CampusLocationMapSection';
+import { Phone, MapPin, Clock, ChevronRight, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Kontak & Sekretariat Lingkungan Sekolah Al-Afiyah | Yayasan Pendidikan Imam Bonjol',
-  description: 'Alamat lengkap, nomor telepon, WhatsApp konsultasi PPDB, jam operasional kantor, dan peta lokasi sekolah terpadu Al-Afiyah di Majalengka.',
+  title: 'Kontak & Sekretariat Al-Afiyah | Yayasan Pendidikan Imam Bonjol',
+  description:
+    'Alamat resmi, nomor WhatsApp layanan SPMB TK IT Afiyah, SDIT Al-Afiyah, dan SMP IT Al-Afiyah Majalengka serta peta lokasi kampus terpadu.',
 };
+
+const UNIT_CONTACTS = [
+  {
+    unit: 'TK IT Afiyah Majalengka',
+    badge: 'NPSN 69894316 • Terakreditasi BAN-PDM',
+    accent: '#0C527D',
+    phoneDisplay: '0821-1783-5974 / 0896-9935-6863',
+    waHref:
+      'https://wa.me/6282117835974?text=Assalamu%27alaikum%20Admin%20TK%20IT%20Afiyah,%20saya%20ingin%20konsultasi%20SPMB%202026/2027',
+    desc: 'Konsultasi pendaftaran kelas A, B1 & B2, program Full Day School, dan jadwal kunjungan sekolah.',
+    address: 'Jl. Gerakan Koperasi, Majalengka Wetan, Kec. Majalengka',
+  },
+  {
+    unit: 'SDIT Al-Afiyah Majalengka',
+    badge: 'Terakreditasi B Resmi',
+    accent: '#004D40',
+    phoneDisplay: '0813-1013-9001',
+    waHref:
+      'https://wa.me/6281310139001?text=Assalamu%27alaikum%20Panitia%20SPMB%20SDIT%20Al-Afiyah,%20saya%20ingin%20konsultasi%20pendaftaran',
+    desc: 'Konsultasi kurikulum Smart Akhlak Fitrah, jadwal observasi tanpa tes calistung, dan pendaftaran SPMB.',
+    address: 'Lingk. Giri Asih, Jl. Gerakan Koperasi, Majalengka Wetan',
+  },
+  {
+    unit: 'SMP IT Al-Afiyah Majalengka',
+    badge: 'Terakreditasi A • SK BAN-PDM 2025',
+    accent: '#0B2D72',
+    phoneDisplay: '0822-4935-7893',
+    waHref:
+      'https://wa.me/6282249357893?text=Assalamu%27alaikum%20Panitia%20SPMB%20SMP%20IT%20Al-Afiyah,%20saya%20ingin%20konsultasi%20pendaftaran',
+    desc: 'Konsultasi program tahfidz 3–5+ juz, Bahasa Arab aktif, dan promo diskon uang bangunan Gelombang 1.',
+    address: 'Jl. Gerakan Koperasi No. 110, Majalengka Wetan, Kab. Majalengka',
+  },
+];
 
 export default async function KontakPage({
   searchParams,
@@ -31,215 +55,150 @@ export default async function KontakPage({
 }) {
   const params = await searchParams;
   const schoolSlug = (params.school || params.unit || '').toLowerCase();
-  const isSd = schoolSlug === 'sd';
 
-  if (isSd) {
-    redirect('/sd/kontak');
-  }
-
-  const contactChannels = isSd
-    ? [
-        {
-          title: 'Layanan Utama & SPMB SDIT',
-          number: '+62 813-1013-9001',
-          desc: 'Konsultasi kurikulum dasar, Smart Akhlak Fitrah, pendaftaran murid baru (SPMB), dan tata usaha.',
-          link: 'https://wa.me/6281310139001?text=Assalamu%27alaikum%20Panitia%20SPMB%20SDIT%20Al-Afiyah,%20saya%20ingin%20konsultasi%20pendaftaran',
-          cta: 'Chat WhatsApp SDIT',
-          badge: 'Unit SDIT Resmi',
-        },
-        {
-          title: 'Konsultasi Program Tahfidz SDIT',
-          number: '+62 813-1013-9001',
-          desc: 'Informasi kurikulum tahfidz mutqin juz 30, hafalan hadits, dan target capaian ibadah murid.',
-          link: 'https://wa.me/6281310139001?text=Assalamu%27alaikum%20Asatidzah%20SDIT%20Al-Afiyah,%20saya%20ingin%20konsultasi%20tahfidz',
-          cta: 'Konsultasi Tahfidz',
-          badge: 'Tahfidz Qur’an',
-        },
-      ]
-    : [
-        {
-          title: 'Hotline PPDB Terpadu',
-          number: '+62 812-2334-4552',
-          desc: 'Informasi umum, pendaftaran murid baru, jadwal observasi dan tes.',
-          link: 'https://wa.me/6281223344552?text=Bismillah,%20saya%20ingin%20konsultasi%20PPDB%20Al-Afiyah',
-          cta: 'Chat WhatsApp',
-          badge: 'Respon Cepat',
-        },
-        {
-          title: 'Layanan Unit TK IT',
-          number: '+62 853-1122-3341',
-          desc: 'Konsultasi kurikulum sentra, trial class usia dini, dan parenting balita.',
-          link: 'https://wa.me/6281223344552?text=Bismillah,%20konsultasi%20TK%20IT%20Al-Afiyah',
-          cta: 'Hubungi TK IT',
-          badge: 'PAUD/TK',
-        },
-        {
-          title: 'Layanan SPMB SDIT',
-          number: '+62 813-1013-9001',
-          desc: 'Konsultasi kurikulum dasar, Smart Akhlak Fitrah, dan pendaftaran murid baru (SPMB).',
-          link: 'https://wa.me/6281310139001?text=Assalamu%27alaikum%20Panitia%20SPMB%20SDIT%20Al-Afiyah,%20saya%20ingin%20konsultasi%20pendaftaran',
-          cta: 'Hubungi SDIT',
-          badge: 'Sekolah Dasar',
-        },
-        {
-          title: 'Layanan Unit SMP IT',
-          number: '+62 853-1122-3343',
-          desc: 'Konsultasi Full Day School, program mutqin tahfidz, dan beasiswa.',
-          link: 'https://wa.me/6281223344552?text=Bismillah,%20konsultasi%20SMP%20IT%20Al-Afiyah',
-          cta: 'Hubungi SMP IT',
-          badge: 'SMP IT',
-        },
-      ];
+  if (schoolSlug === 'sd') redirect('/sd/kontak');
+  if (schoolSlug === 'tk') redirect('/tk/kontak');
+  if (schoolSlug === 'smp') redirect('/smp/kontak');
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-800 font-sans selection:bg-amber-200 selection:text-amber-950">
-      <Navbar schoolSlug={schoolSlug as any} />
+    <div className="min-h-screen flex flex-col bg-white text-slate-800 font-sans overflow-x-clip">
+      <Navbar />
 
-      {/* Hero Header */}
-      <section className="relative bg-gradient-to-br from-[#123E38] via-[#184F48] to-[#256D63] text-white pt-16 pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto relative z-10 text-center">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-emerald-200 text-xs font-semibold uppercase tracking-wider mb-5">
-            <Headphones className="w-3.5 h-3.5 text-amber-300" />
-            <span>Pusat Informasi &amp; Layanan Wali Murid</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight max-w-4xl mx-auto">
-            Kontak &amp; Sekretariat Lingkungan Sekolah Al-Afiyah
-          </h1>
-          <p className="mt-4 text-base sm:text-lg text-emerald-100/90 max-w-2xl mx-auto leading-relaxed">
-            Kami siap melayani kebutuhan informasi pendaftaran murid baru, jadwal kunjungan survei sekolah, serta konsultasi pendidikan ananda tercinta.
-          </p>
-        </div>
-      </section>
-
-      {/* Main Container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 -mt-8 relative z-20">
-
-        {/* 4 Directory Cards */}
-        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {contactChannels.map((c, idx) => (
-            <div
-              key={idx}
-              className="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 hover:border-[#184F48]/40 hover:shadow-md transition-all flex flex-col justify-between"
-            >
-              <div>
-                <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-[#E8F3F1] text-[#184F48]">
-                  {c.badge}
-                </span>
-                <h3 className="text-base font-bold text-slate-900 mt-3 mb-1">
-                  {c.title}
-                </h3>
-                <p className="text-xs text-slate-500 mb-3 leading-relaxed">
-                  {c.desc}
-                </p>
-                <div className="text-sm font-black text-slate-800 tracking-tight font-mono mb-4">
-                  {c.number}
-                </div>
-              </div>
-
-              <a
-                href={c.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full text-center py-2 px-3 rounded-xl bg-[#184F48] hover:bg-[#123E38] text-white text-xs font-bold transition-colors inline-flex items-center justify-center space-x-1.5"
-              >
-                <span>{c.cta}</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
+      <main className="flex-1 pt-16 sm:pt-20">
+        {/* Editorial Page Header */}
+        <section className="bg-[#064E3B] text-white py-10 sm:py-14 border-b-4 border-[#e5a93b]">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <div className="flex items-center gap-1.5 text-xs text-emerald-100/80 mb-2">
+              <Link href="/" className="hover:text-[#F5B82E] transition-colors">
+                Beranda
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5" />
+              <span className="text-white font-semibold">Kontak &amp; Sekretariat</span>
             </div>
-          ))}
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#F5B82E]">
+              Layanan Informasi &amp; SPMB
+            </p>
+            <h1 className="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-white max-w-3xl leading-tight">
+              Hubungi Sekretariat &amp; Panitia Unit Al-Afiyah
+            </h1>
+            <p className="mt-3 text-sm sm:text-base text-emerald-100/90 max-w-2xl leading-relaxed">
+              Silakan hubungi langsung nomor WhatsApp resmi masing-masing satuan pendidikan atau
+              kunjungi kompleks kampus kami di Majalengka Wetan.
+            </p>
+          </div>
         </section>
 
-        {/* Main Grid: Contact Form & Campus Information */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Form Column */}
-          <div className="lg:col-span-7">
-            <ContactFormClient />
-          </div>
-
-          {/* Location & Info Column */}
-          <div className="lg:col-span-5 space-y-6">
-            {/* Campus Address & Hours Card */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
-              <div>
-                <div className="inline-flex items-center space-x-2 text-xs font-bold text-[#184F48] uppercase tracking-wider mb-2">
-                  <MapPin className="w-4 h-4 text-[#2D7A70]" />
-                  <span>Lokasi Sekolah Terpadu</span>
+        {/* 3 Kartu Kontak Resmi Tiap Unit */}
+        <section className="py-14 sm:py-20 bg-white border-b border-slate-200">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {UNIT_CONTACTS.map((c) => (
+                <div
+                  key={c.unit}
+                  className="bg-white border border-slate-200 flex flex-col justify-between"
+                >
+                  <div>
+                    <div
+                      className="px-5 py-2.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white"
+                      style={{ backgroundColor: c.accent }}
+                    >
+                      {c.badge}
+                    </div>
+                    <div className="p-6">
+                      <h2 className="text-lg font-extrabold text-slate-900">{c.unit}</h2>
+                      <p className="mt-2 text-sm text-slate-600 leading-relaxed">{c.desc}</p>
+                      <div className="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs sm:text-sm text-slate-700">
+                        <div className="flex items-start gap-2">
+                          <Phone
+                            className="w-4 h-4 shrink-0 mt-0.5"
+                            style={{ color: c.accent }}
+                          />
+                          <span className="font-bold">{c.phoneDisplay}</span>
+                        </div>
+                        <div className="flex items-start gap-2">
+                          <MapPin
+                            className="w-4 h-4 shrink-0 mt-0.5"
+                            style={{ color: c.accent }}
+                          />
+                          <span>{c.address}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="px-6 pb-6">
+                    <a
+                      href={c.waHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white hover:opacity-90"
+                      style={{ backgroundColor: c.accent }}
+                    >
+                      Chat WhatsApp Resmi
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
                 </div>
-                <h3 className="text-lg font-bold text-slate-900">
-                  Sekretariat Pusat Yayasan
-                </h3>
-                <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-                  Kompleks Pendidikan Islam Imam Bonjol, Kec. Majalengka, Kabupaten Majalengka, Jawa Barat 45419.
-                </p>
-              </div>
-
-              {/* Operating Hours */}
-              <div className="p-4 rounded-2xl bg-[#F8FAFB] border border-slate-200/70 space-y-2">
-                <div className="flex items-center space-x-2 text-xs font-bold text-slate-800">
-                  <Clock className="w-4 h-4 text-[#184F48]" />
-                  <span>Jam Pelayanan Kantor:</span>
-                </div>
-                <ul className="text-xs text-slate-600 space-y-1 pl-6 list-disc">
-                  <li>Senin – Kamis: 07.30 – 15.30 WIB</li>
-                  <li>Jum’at: 07.30 – 11.30 &amp; 13.30 – 15.30 WIB</li>
-                  <li>Sabtu: 08.00 – 13.00 WIB</li>
-                  <li>Ahad &amp; Hari Libur: Layanan Janji Temu / Online</li>
-                </ul>
-              </div>
-
-              {/* Quick Details */}
-              <div className="space-y-3 text-xs text-slate-600 pt-2 border-t border-slate-100">
-                <div className="flex items-center space-x-3">
-                  <Mail className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                  <span>Email: <strong className="text-slate-800">info@alafiyah.id</strong></span>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <Building2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                  <span>Legalitas: <strong className="text-slate-800">SK Kemenkumham RI Terdaftar</strong></span>
-                </div>
-              </div>
+              ))}
             </div>
 
-            {/* Interactive Direction Link Card */}
-            <div className="bg-gradient-to-br from-[#184F48] to-[#0E3530] text-white rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-48 h-48 bg-white/5 rounded-full blur-2xl pointer-events-none" />
-              <div className="space-y-3 relative z-10">
-                <span className="px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold uppercase tracking-wider inline-block">
-                  Akses Google Maps
-                </span>
-                <h4 className="text-lg font-bold text-white">
-                  Rute Menuju Lingkungan Sekolah Al-Afiyah
-                </h4>
-                <p className="text-xs text-emerald-100/80 leading-relaxed">
-                  Lokasi sekolah mudah dijangkau dari pusat kota Majalengka, dekat dengan sarana umum, serta memiliki area parkir luas dan aman bagi penjemputan murid.
-                </p>
-                <div className="pt-2">
-                  <a
-                    href="https://maps.google.com/?q=Majalengka+Jawa+Barat"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-white text-[#184F48] text-xs font-bold hover:bg-emerald-50 transition-colors shadow-sm"
-                  >
-                    <span>Buka Petunjuk Arah</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+            {/* Jam Operasional & Formulir Pesan */}
+            <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-5 bg-[#FAF6EC] border border-[#E5D5B2] p-6 sm:p-8 space-y-5">
+                <div>
+                  <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#9A6B16]">
+                    Sekretariat Yayasan
+                  </p>
+                  <h2 className="mt-1.5 text-xl font-extrabold text-[#064E3B]">
+                    Jam Layanan &amp; Kunjungan Kampus
+                  </h2>
                 </div>
+                <div className="space-y-3 text-sm text-slate-700">
+                  <div className="flex items-start gap-2.5">
+                    <Clock className="w-4 h-4 text-[#064E3B] shrink-0 mt-1" />
+                    <div>
+                      <p className="font-bold text-slate-900">Senin – Jumat</p>
+                      <p className="text-xs sm:text-sm text-slate-600">07.30 – 15.00 WIB</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <Clock className="w-4 h-4 text-[#064E3B] shrink-0 mt-1" />
+                    <div>
+                      <p className="font-bold text-slate-900">Sabtu (Layanan SPMB)</p>
+                      <p className="text-xs sm:text-sm text-slate-600">08.00 – 12.00 WIB</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <MapPin className="w-4 h-4 text-[#064E3B] shrink-0 mt-1" />
+                    <div>
+                      <p className="font-bold text-slate-900">Alamat Kompleks Pendidikan</p>
+                      <p className="text-xs sm:text-sm text-slate-600">
+                        Jl. Gerakan Koperasi, Majalengka Wetan, Kec. Majalengka, Kab. Majalengka,
+                        Jawa Barat 45411
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 bg-white border border-slate-200 p-6 sm:p-8">
+                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#9A6B16]">
+                  Kirim Pesan Langsung
+                </p>
+                <h2 className="mt-1.5 text-xl font-extrabold text-[#064E3B] mb-5">
+                  Formulir Pertanyaan &amp; Konsultasi
+                </h2>
+                <ContactFormClient />
               </div>
             </div>
           </div>
         </section>
 
+        {/* Peta Lokasi Kampus */}
+        <CampusLocationMapSection unitSlug="foundation" />
       </main>
 
-      <Footer schoolSlug={schoolSlug as any} />
-      <StickyMobileBar 
-        schoolSlug={schoolSlug} 
-        waPhone={isSd ? '6281310139001' : '6281223344552'} 
-        schoolName={isSd ? 'SDIT Al-Afiyah' : 'Al-Afiyah'} 
-      />
+      <Footer />
+      <StickyMobileBar />
     </div>
   );
 }

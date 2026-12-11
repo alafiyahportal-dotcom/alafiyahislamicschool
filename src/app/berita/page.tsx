@@ -6,7 +6,8 @@ import Footer from '@/components/layout/Footer';
 import StickyMobileBar from '@/components/layout/StickyMobileBar';
 import NewsListClient, { NewsArticle } from '@/components/news/NewsListClient';
 import { prisma } from '@/lib/prisma';
-import { Newspaper } from 'lucide-react';
+import Link from 'next/link';
+import { ChevronRight } from 'lucide-react';
 import {
   parseNewsMedia,
   DEFAULT_NEWS_CATEGORIES,
@@ -17,15 +18,15 @@ import { getGlobalNewsCategories } from '@/lib/news-config-server';
 export const revalidate = 30;
 
 export const metadata: Metadata = {
-  title: 'Warta & Kajian Islam Al-Afiyah | Berita, Prestasi & Artikel Edukasi',
-  description: 'Kumpulan berita terkini, pengumuman Sumatif Tengah Semester (STS), prestasi murid, artikel adab dan parenting islami Yayasan Pendidikan Imam Bonjol.',
+  title: 'Warta & Berita Al-Afiyah | Yayasan Pendidikan Imam Bonjol',
+  description: 'Kumpulan berita terkini, pengumuman resmi, prestasi murid, dan kegiatan satuan pendidikan TK IT, SDIT, serta SMP IT Al-Afiyah Majalengka.',
   icons: {
     icon: [
-      { url: '/images/sd-logo.png', type: 'image/png' },
+      { url: '/images/ypib-logo.png', type: 'image/png' },
       { url: '/favicon.ico' },
     ],
-    shortcut: '/images/sd-logo.png',
-    apple: '/images/sd-logo.png',
+    shortcut: '/images/ypib-logo.png',
+    apple: '/images/ypib-logo.png',
   },
 };
 
@@ -460,36 +461,34 @@ export default async function BeritaPage({
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-800 font-sans selection:bg-amber-200 selection:text-amber-950">
+    <div className="min-h-screen flex flex-col bg-white text-slate-800 font-sans">
       <Navbar schoolSlug={schoolSlug as any} />
 
-      {/* Hero Header */}
-      <section className={`relative text-white pt-16 pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden ${
-        isSd
-          ? 'bg-gradient-to-br from-[#008f45] via-[#00A651] to-[#007036]'
-          : 'bg-gradient-to-br from-[#123E38] via-[#184F48] to-[#256D63]'
-      }`}>
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto relative z-10 text-center">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-emerald-200 text-xs font-semibold uppercase tracking-wider mb-5">
-            <Newspaper className="w-3.5 h-3.5 text-amber-300" />
-            <span>{isSd ? 'Warta & Khazanah SDIT Al-Afiyah' : 'Warta Sekolah & Khazanah Keilmuan'}</span>
+      {/* Editorial Page Header */}
+      <section className="pt-16 sm:pt-20 bg-[#064E3B] text-white border-b-4 border-[#e5a93b]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
+          <div className="flex items-center gap-1.5 text-xs text-emerald-100/80 mb-2">
+            <Link href="/" className="hover:text-[#F5B82E] transition-colors">
+              Beranda
+            </Link>
+            <ChevronRight className="w-3.5 h-3.5" />
+            <span className="text-white font-semibold">Berita &amp; Pengumuman</span>
           </div>
-
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight max-w-4xl mx-auto">
-            {isSd ? 'Kabar Berita & Prestasi SDIT' : 'Kabar Berita & Pengumuman Sekolah'}
+          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#F5B82E]">
+            Warta Sekolah &amp; Yayasan
+          </p>
+          <h1 className="mt-2 text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight max-w-3xl">
+            Kabar Berita &amp; Pengumuman Al-Afiyah
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-emerald-100/90 max-w-2xl mx-auto leading-relaxed">
-            {isSd 
-              ? 'Informasi resmi kegiatan belajar mengajar murid, field study, kejuaraan, dan artikel mutiara adab nabawiyah SDIT Al-Afiyah.'
-              : 'Informasi resmi agenda ujian sumatif, dinamika kegiatan belajar murid, dokumentasi sekolah, serta mutiara faedah keilmuan dari para asatidzah.'}
+          <p className="mt-3 text-sm sm:text-base text-emerald-100/90 max-w-2xl leading-relaxed">
+            Informasi resmi kegiatan belajar, prestasi murid, agenda sekolah, dan pengumuman dari
+            seluruh satuan pendidikan di bawah Yayasan Pendidikan Imam Bonjol.
           </p>
         </div>
       </section>
 
       {/* Main Container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 -mt-8 relative z-20">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 py-12">
         <NewsListClient
           initialArticles={articles}
           initialCategories={newsCategories}
@@ -497,10 +496,10 @@ export default async function BeritaPage({
       </main>
 
       <Footer schoolSlug={schoolSlug as any} />
-      <StickyMobileBar 
-        schoolSlug={schoolSlug} 
-        waPhone={isSd ? '6281310139001' : '6281223344552'} 
-        schoolName={isSd ? 'SDIT Al-Afiyah' : 'Al-Afiyah'} 
+      <StickyMobileBar
+        schoolSlug={schoolSlug}
+        waPhone="6281310139001"
+        schoolName="Al-Afiyah"
       />
     </div>
   );

@@ -5,322 +5,277 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import StickyMobileBar from '@/components/layout/StickyMobileBar';
 import { getSchoolUrl } from '@/lib/domain';
-import { 
-  GraduationCap, 
-  BookOpen, 
-  Baby, 
-  Building, 
-  CheckCircle2, 
-  ArrowRight, 
-  ShieldCheck, 
-  Calendar,
-  Languages,
-  Award,
-  Heart
-} from 'lucide-react';
+import { ArrowRight, Check, ChevronRight } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Satuan Pendidikan Terpadu | TK IT, SDIT & SMP IT Al-Afiyah Majalengka',
-  description: 'Program pendidikan berkelanjutan mulai dari jenjang PAUD/TK IT, SDIT, hingga SMP IT Full Day School di Al-Afiyah Yayasan Pendidikan Imam Bonjol.',
+  description:
+    'Informasi resmi tiga satuan pendidikan di bawah Yayasan Pendidikan Imam Bonjol Majalengka: TK IT Afiyah, SDIT Al-Afiyah, dan SMP IT Al-Afiyah.',
 };
 
+const UNITS = [
+  {
+    id: 'tk',
+    name: 'TK IT Afiyah Majalengka',
+    slogan: 'Rahmah • Yaqin • Bertumbuh',
+    badge: 'TERAKREDITASI BAN-PDM • NPSN 69894316',
+    level: 'Pendidikan Anak Usia Dini (Usia 4–6 Tahun • Kelas A, B1 & B2)',
+    accent: '#0C527D',
+    image: '/images/tk-gedung.jpg',
+    targetHafalan: 'Juz 30 sesuai kemampuan ananda, doa harian & hadis pendek',
+    curriculum: 'Pendidikan Qurani & Diniyah, Full Day School, STEAM & Nature Learning',
+    features: [
+      'Pendidikan Qurani, pembiasaan zikir, doa harian & shalat berjamaah',
+      'Full Day School dengan ruang kelas ber-AC yang aman & nyaman',
+      'Rasio pendampingan ideal: Kelas A maks. 15 anak (3 ustadzah), B1 & B2 maks. 15 anak (2 ustadzah)',
+      'Pembelajaran STEAM, Nature Learning, Experiential Learning & Outing Class',
+      'Kemitraan aktif bersama orang tua dalam mendampingi tumbuh kembang ananda',
+    ],
+    webUrl: getSchoolUrl('tk'),
+    spmbUrl: 'https://tkit.alafiyah.id/spmb/daftar',
+    waUrl: 'https://wa.me/6282117835974',
+  },
+  {
+    id: 'sd',
+    name: 'SDIT Al-Afiyah Majalengka',
+    slogan: 'Smart • Akhlak • Fitrah',
+    badge: 'TERAKREDITASI B RESMI',
+    level: 'Sekolah Dasar Islam Terpadu (Kelas 1–6 • Kuota 2 Rombel)',
+    accent: '#004D40',
+    image: '/images/sd-hero-greenhouse.jpg',
+    targetHafalan: 'Tahfidz Juz 30 Mutqin & Iman Sebelum Al-Qur’an',
+    curriculum: 'Kurikulum Nasional + Karakter Nabawiyah Smart Akhlak Fitrah',
+    features: [
+      'Ramah anak, berbasis fitrah, dan tanpa tes calistung',
+      'Metode pendidikan karakter nabawiyah & pembiasaan shalat berjamaah',
+      'Tahfidz Juz 30 mutqin dengan bimbingan harian terstruktur',
+      'Outdoor Learning (Greenhouse & Agro-Sains) & Pelatihan Aqil-Baligh',
+      'Ruang kelas ber-AC, masjid, dan 12+ ekstrakurikuler (memanah, taekwondo, futsal, renang, dll.)',
+    ],
+    webUrl: getSchoolUrl('sd'),
+    spmbUrl: 'https://sdit.alafiyah.id/spmb/daftar',
+    waUrl: 'https://wa.me/6281310139001',
+  },
+  {
+    id: 'smp',
+    name: 'SMP IT Al-Afiyah Majalengka',
+    slogan: 'Be Smart & Religious',
+    badge: 'TERAKREDITASI A • SK BAN-PDM 2025',
+    level: 'Sekolah Menengah Pertama Islam Terpadu (Kelas 7–9)',
+    accent: '#0B2D72',
+    image: '/images/smp-kelulusan-angkatan-3.jpg',
+    targetHafalan: 'Target Tahfidz 3–5+ Juz Mutqin',
+    curriculum: 'Kurikulum Nasional Terpadu + Tahfidz, Bahasa Arab Aktif & SCD',
+    features: [
+      'Terakreditasi A Resmi (SK No. 012/BAN-PDM/SK/2025)',
+      'Target tahfidz 3–5+ juz mutqin dengan halaqah harian intensif',
+      'Bahasa Arab aktif & pembinaan diniyah remaja muslim',
+      'Student Character Development (SCD) & laporan Mutaba’ah Digital',
+      'Futsal Development Program & Promo Gel. 1 diskon uang bangunan s.d. 70%',
+    ],
+    webUrl: getSchoolUrl('smp'),
+    spmbUrl: 'https://smpit.alafiyah.id/spmb/daftar',
+    waUrl: 'https://wa.me/6282249357893',
+  },
+];
+
+const COMPARISON_ROWS = [
+  {
+    label: 'Jenjang & Usia',
+    tk: 'TK A, B1 & B2 (Usia 4–6 Tahun)',
+    sd: 'Kelas 1–6 (Usia 6+ Tahun)',
+    smp: 'Kelas 7–9 (Lulusan SD/MI)',
+  },
+  {
+    label: 'Status Akreditasi',
+    tk: 'Terakreditasi BAN-PDM (NPSN 69894316)',
+    sd: 'Terakreditasi B Resmi',
+    smp: 'Terakreditasi A (SK BAN-PDM 2025)',
+  },
+  {
+    label: 'Program Qurani',
+    tk: 'Juz 30 sesuai kemampuan, doa & hadis',
+    sd: 'Tahfidz Juz 30 Mutqin & Iman Sebelum Qur’an',
+    smp: 'Target Tahfidz 3–5+ Juz Mutqin',
+  },
+  {
+    label: 'Ciri Khas Utama',
+    tk: 'Full Day, Kelas Ber-AC, STEAM & Nature',
+    sd: 'Tanpa Tes Calistung, Greenhouse & Aqil-Baligh',
+    smp: 'Bahasa Arab Aktif, SCD & Mutaba’ah Digital',
+  },
+  {
+    label: 'Portal Web Resmi',
+    tk: 'tkit.alafiyah.id',
+    sd: 'sdit.alafiyah.id',
+    smp: 'smpit.alafiyah.id',
+  },
+];
+
 export default function SatuanPendidikanPage() {
-  const units = [
-    {
-      id: 'tk',
-      name: 'TK IT Afiyah',
-      subdomainLabel: 'tkit.alafiyah.id',
-      arabic: 'رَوْضَةُ الأَطْفَالِ الإِسْلَامِيَّةِ',
-      level: 'Pendidikan Anak Usia Dini (Usia 4 - 6 Tahun)',
-      badge: 'PAUD / TK IT',
-      accentColor: 'from-[#184F48] to-[#2D7A70]',
-      badgeBg: 'bg-[#E8F3F1] text-[#184F48] border-[#A2D2CA]',
-      targetHafalan: 'Juz 30 Mutqin & Doa Harian',
-      curriculum: 'Sentra Karakter Islami + Kurikulum Merdeka PAUD',
-      features: [
-        'Stimulasi Fitrah Keimanan Sejak Usia Emas',
-        'Pembiasaan Adab Makan, Minum & Wudhu Mandiri',
-        'Pengenalan Huruf Hijaiyah Metode Tilawati',
-        'Sentra Eksplorasi Kreativitas & Motorik Anak',
-        'Lingkungan Belajar Ramah Anak & Playground Asri',
-      ],
-      link: getSchoolUrl('tk'),
-      ctaText: 'Kunjungi Web TK IT',
-    },
-    {
-      id: 'sd',
-      name: 'SDIT Al-Afiyah',
-      subdomainLabel: 'sdit.alafiyah.id',
-      arabic: 'المَدْرَسَةُ الابْتِدَائِيَّةُ الإِسْلَامِيَّةِ',
-      level: 'Pendidikan Dasar (Kelas 1 - 6)',
-      badge: 'Sekolah Dasar Islam Terpadu',
-      accentColor: 'from-[#123E38] to-[#1E6B60]',
-      badgeBg: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-      targetHafalan: 'Juz 30 Mutqin + Juz 29 & 28',
-      curriculum: 'Integrasi Kurikulum Nasional (Kemdikbud) & Kurikulum JSIT',
-      features: [
-        'Target Kelulusan Hafal Juz 30 Mutqin + Juz 29 & 28',
-        'Kelas Smart Classroom & Pembelajaran Saintifik',
-        'Penguatan Karakter Salimul Aqidah & Shahihul Ibadah',
-        'Pemberian Makanan Bergizi & Sholat Dzuhur Berjamaah',
-        'Ekstrakurikuler Memanah, Pramuka IT, Robotika & Silat',
-      ],
-      link: getSchoolUrl('sd'),
-      ctaText: 'Kunjungi Web SDIT',
-    },
-    {
-      id: 'smp',
-      name: 'SMP IT Al-Afiyah',
-      subdomainLabel: 'smpit.alafiyah.id',
-      arabic: 'المَعْهَدُ المُتَوَسِّطُ الإِسْلَامِيِّ',
-      level: 'Pendidikan Menengah Pertama Full Day (Kelas 7 - 9)',
-      badge: 'Full Day School',
-      accentColor: 'from-[#184F48] to-[#123E38]',
-      badgeBg: 'bg-emerald-100 text-[#184F48] border-emerald-300',
-      targetHafalan: 'Mutqin Tahfidz Al-Qur’an & Matan Tajwid',
-      curriculum: 'Kurikulum Terpadu SMP Nasional + Penguatan Karakter Islam & Sains',
-      features: [
-        'Sistem Full Day School Terpadu hingga Pukul 15.00 WIB',
-        'Bimbingan Asatidzah Pemegang Sanad Resmi',
-        'Komunikasi Aktif Bahasa Arab & Inggris Harian',
-        'Laboratorium Komputer & Sains Digital Modern',
-        'Latihan Kepemimpinan, Keorganisasian & Prestasi',
-      ],
-      link: getSchoolUrl('smp'),
-      ctaText: 'Kunjungi Web SMP IT',
-    },
-  ];
-
-  const comparisonRows = [
-    {
-      label: 'Jenjang & Usia',
-      tk: 'PAUD / TK (4 - 6 Tahun)',
-      sd: 'SD (7 - 12 Tahun)',
-      smp: 'SMP (13 - 15 Tahun)',
-    },
-    {
-      label: 'Target Tahfidz Utama',
-      tk: 'Juz 30 + Hadits Pilihan',
-      sd: '5 s/d 10 Juz Bersanad',
-      smp: 'Mutqin Tahfidz & Matan Jazariyyah',
-    },
-    {
-      label: 'Sistem Pembelajaran',
-      tk: 'Full Day Sentra (07.30 - 11.30)',
-      sd: 'Full Day School (07.00 - 15.00)',
-      smp: 'Full Day School (07.00 - 15.00)',
-    },
-    {
-      label: 'Bahasa Pengantar',
-      tk: 'Bahasa Indonesia + Arab Dasar',
-      sd: 'Indonesia, Arab & Inggris Aplikatif',
-      smp: 'Bilingual (Arab & Inggris) Harian',
-    },
-    {
-      label: 'Fasilitas Khas',
-      tk: 'Ruang Sentra & Playground Asri',
-      sd: 'Smart Classroom & Lapangan',
-      smp: 'Masjid Jami’, Lab Komputer & Lab Sains',
-    },
-    {
-      label: 'Ijazah Kelulusan',
-      tk: 'Sertifikat PAUD + Syahadah Juz 30',
-      sd: 'Ijazah SD Kemdikbud + Syahadah',
-      smp: 'Ijazah SMP Kemdikbud + Syahadah Tahfidz',
-    },
-  ];
-
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-800 font-sans selection:bg-amber-200 selection:text-amber-950">
+    <div className="min-h-screen flex flex-col bg-white text-slate-800 font-sans overflow-x-clip">
       <Navbar />
 
-      {/* Hero Header */}
-      <section className="relative bg-gradient-to-br from-[#123E38] via-[#184F48] to-[#256D63] text-white pt-16 pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
-        
-        <div className="max-w-7xl mx-auto relative z-10 text-center">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-emerald-200 text-xs font-semibold uppercase tracking-wider mb-5">
-            <GraduationCap className="w-3.5 h-3.5 text-amber-300" />
-            <span>Jenjang Pendidikan Berkelanjutan</span>
+      <main className="flex-1 pt-16 sm:pt-20">
+        {/* Editorial Page Header */}
+        <section className="bg-[#064E3B] text-white py-10 sm:py-14 border-b-4 border-[#e5a93b]">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <div className="flex items-center gap-1.5 text-xs text-emerald-100/80 mb-2">
+              <Link href="/" className="hover:text-[#F5B82E] transition-colors">
+                Beranda
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5" />
+              <span className="text-white font-semibold">Satuan Pendidikan</span>
+            </div>
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#F5B82E]">
+              Yayasan Pendidikan Imam Bonjol Majalengka
+            </p>
+            <h1 className="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-white max-w-3xl leading-tight">
+              Satuan Pendidikan Terpadu Al-Afiyah
+            </h1>
+            <p className="mt-3 text-sm sm:text-base text-emerald-100/90 max-w-2xl leading-relaxed">
+              Tiga jenjang pendidikan berkesinambungan dari usia dini hingga sekolah menengah
+              pertama dengan standar mutu akreditasi resmi BAN-PDM.
+            </p>
           </div>
+        </section>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight max-w-4xl mx-auto">
-            Satuan Pendidikan Terpadu Al-Afiyah
-          </h1>
-          <p className="mt-4 text-base sm:text-lg text-emerald-100/90 max-w-2xl mx-auto leading-relaxed">
-            Menyediakan jalur pendidikan berjenjang dari usia dini, dasar, hingga menengah Full Day School dengan pondasi tahfidz Al-Qur’an dan sains modern.
-          </p>
-        </div>
-      </section>
-
-      {/* Main Content */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16 -mt-8 relative z-20">
-
-        {/* 3 Unit Educational Cards */}
-        <section className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {units.map((unit) => (
-            <div 
-              key={unit.id}
-              className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className={`px-3 py-1 rounded-full text-xs font-bold border ${unit.badgeBg}`}>
-                    {unit.badge}
-                  </span>
-                  <div className="flex items-center space-x-2">
-                    <span className="text-[10px] font-mono text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200 font-bold">
-                      {unit.subdomainLabel}
-                    </span>
-                  </div>
-                </div>
-
-                <h3 className="text-2xl font-extrabold text-slate-900 mb-1">
-                  <a 
-                    href={unit.link} 
-                    className="hover:text-[#184F48] transition-colors"
+        {/* Detail 3 Satuan Pendidikan */}
+        <section className="py-14 sm:py-20 bg-white border-b border-slate-200">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
+            {UNITS.map((unit) => (
+              <article
+                key={unit.id}
+                className="grid grid-cols-1 lg:grid-cols-12 border border-slate-200 bg-white overflow-hidden shadow-sm"
+              >
+                <div className="lg:col-span-5 relative min-h-[260px] bg-slate-100">
+                  <img
+                    src={unit.image}
+                    alt={unit.name}
+                    className="w-full h-full object-cover"
+                  />
+                  <div
+                    className="absolute bottom-0 left-0 right-0 px-4 py-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white"
+                    style={{ backgroundColor: unit.accent }}
                   >
-                    {unit.name}
-                  </a>
-                </h3>
-                <p className="text-xs font-semibold text-[#184F48] mb-4">
-                  {unit.level}
-                </p>
-
-                {/* Target Hafalan Highlight */}
-                <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80 mb-6">
-                  <div className="text-[11px] font-bold text-amber-900 uppercase tracking-wider">
-                    Target Tahfidz Al-Qur’an
-                  </div>
-                  <div className="text-xs font-extrabold text-slate-800 mt-1">
-                    {unit.targetHafalan}
+                    {unit.badge}
                   </div>
                 </div>
 
-                {/* Key Features List */}
-                <div className="space-y-3 mb-8">
-                  <div className="text-xs font-bold text-slate-700 uppercase tracking-wider">
-                    Karakteristik &amp; Keunggulan:
-                  </div>
-                  <ul className="space-y-2.5">
-                    {unit.features.map((feat, fIdx) => (
-                      <li key={fIdx} className="flex items-start space-x-2.5 text-xs text-slate-600">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+                <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+                  <div>
+                    <p
+                      className="text-xs font-extrabold uppercase tracking-[0.14em]"
+                      style={{ color: unit.accent }}
+                    >
+                      {unit.slogan}
+                    </p>
+                    <h2 className="mt-1 text-2xl font-extrabold text-slate-900">{unit.name}</h2>
+                    <p className="mt-1 text-xs sm:text-sm font-medium text-slate-500">
+                      {unit.level}
+                    </p>
 
-              {/* Bottom Card Action */}
-              <div className="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center gap-3">
-                <a
-                  href={unit.link}
-                  className="w-full text-center py-2.5 px-4 rounded-xl bg-[#184F48] hover:bg-[#123E38] text-white text-xs font-bold transition-colors flex items-center justify-center space-x-1.5"
-                >
-                  <span>{unit.ctaText}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </a>
-                <Link
-                  href={`/ppdb/daftar?school=${unit.id}`}
-                  className="w-full sm:w-auto text-center py-2.5 px-4 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors"
-                >
-                  Daftar
-                </Link>
-              </div>
-            </div>
-          ))}
+                    <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 bg-[#FAF6EC]/70 border border-[#E5D5B2] text-xs">
+                      <div>
+                        <span className="font-extrabold uppercase tracking-wider text-[#9A6B16] block">
+                          Pembinaan Qurani
+                        </span>
+                        <span className="text-slate-800 font-medium mt-0.5 block">
+                          {unit.targetHafalan}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="font-extrabold uppercase tracking-wider text-[#9A6B16] block">
+                          Kurikulum &amp; Program
+                        </span>
+                        <span className="text-slate-800 font-medium mt-0.5 block">
+                          {unit.curriculum}
+                        </span>
+                      </div>
+                    </div>
+
+                    <ul className="mt-4 space-y-2 text-sm text-slate-700">
+                      {unit.features.map((feat) => (
+                        <li key={feat} className="flex items-start gap-2">
+                          <Check
+                            className="w-4 h-4 shrink-0 mt-0.5"
+                            style={{ color: unit.accent }}
+                          />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-6 pt-5 border-t border-slate-100 flex flex-wrap gap-2.5">
+                    <a
+                      href={unit.webUrl}
+                      className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white hover:opacity-90"
+                      style={{ backgroundColor: unit.accent }}
+                    >
+                      Buka Website Resmi
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </a>
+                    <a
+                      href={unit.spmbUrl}
+                      className="inline-flex items-center px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider border border-slate-300 text-slate-800 hover:bg-slate-50"
+                    >
+                      Daftar SPMB Online
+                    </a>
+                    <a
+                      href={unit.waUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center px-4 py-2.5 text-xs font-bold text-slate-600 hover:text-slate-900 underline underline-offset-4"
+                    >
+                      Konsultasi WA
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
         </section>
 
-        {/* Matrix Comparison Section */}
-        <section className="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200/80 overflow-hidden">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <div className="inline-flex items-center space-x-2 text-xs font-bold text-[#184F48] uppercase tracking-wider mb-2">
-              <BookOpen className="w-4 h-4 text-[#2D7A70]" />
-              <span>Tabel Komparasi Unit</span>
+        {/* Tabel Perbandingan Ringkas */}
+        <section className="py-14 sm:py-20 bg-[#FAF6EC]/60 border-b border-[#E5D5B2]">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <div className="mb-8">
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#9A6B16]">
+                Ringkasan Jenjang
+              </p>
+              <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#064E3B]">
+                Perbandingan Program Antar Unit
+              </h2>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-              Perbandingan Kurikulum &amp; Fasilitas
-            </h2>
-            <p className="mt-2 text-xs sm:text-sm text-slate-600">
-              Menampilkan kesinambungan target kurikulum, metode asuh, serta output lulusan di setiap tahapan pendidikan.
-            </p>
-          </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[650px]">
-              <thead>
-                <tr className="border-b-2 border-slate-200">
-                  <th className="py-3 px-4 text-xs font-black text-slate-500 uppercase tracking-wider w-1/4">
-                    Aspek Pembelajaran
-                  </th>
-                  <th className="py-3 px-4 text-xs font-black text-[#184F48] uppercase tracking-wider w-1/4">
-                    TK IT Afiyah
-                  </th>
-                  <th className="py-3 px-4 text-xs font-black text-emerald-800 uppercase tracking-wider w-1/4">
-                    SDIT Al-Afiyah
-                  </th>
-                  <th className="py-3 px-4 text-xs font-black text-amber-900 uppercase tracking-wider w-1/4">
-                    SMP IT Al-Afiyah (Full Day)
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 text-xs text-slate-700">
-                {comparisonRows.map((row, idx) => (
-                  <tr key={idx} className={idx % 2 === 0 ? 'bg-slate-50/50' : 'bg-white'}>
-                    <td className="py-3.5 px-4 font-bold text-slate-900">
-                      {row.label}
-                    </td>
-                    <td className="py-3.5 px-4 text-slate-600">
-                      {row.tk}
-                    </td>
-                    <td className="py-3.5 px-4 text-slate-600">
-                      {row.sd}
-                    </td>
-                    <td className="py-3.5 px-4 text-slate-600 font-medium">
-                      {row.smp}
-                    </td>
+            <div className="overflow-x-auto bg-white border border-[#E5D5B2]">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr className="bg-[#064E3B] text-white text-xs uppercase tracking-wider">
+                    <th className="py-3.5 px-4 font-extrabold">Aspek</th>
+                    <th className="py-3.5 px-4 font-extrabold">TK IT Afiyah</th>
+                    <th className="py-3.5 px-4 font-extrabold">SDIT Al-Afiyah</th>
+                    <th className="py-3.5 px-4 font-extrabold">SMP IT Al-Afiyah</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        {/* Program Khusus: Mutqin Tahfidz & Sanad */}
-        <section className="bg-gradient-to-br from-[#184F48] to-[#0D2F2B] text-white rounded-3xl p-8 sm:p-10 shadow-lg relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-white/5 rounded-full blur-3xl pointer-events-none" />
-          
-          <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold uppercase tracking-wider">
-              <Award className="w-4 h-4 text-amber-300" />
-              <span>Program Unggulan Tahfidz</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white leading-snug">
-              Program Mutqin Tahfidz 30 Juz &amp; Sanad Qira’ah
-            </h2>
-            <p className="text-xs sm:text-sm text-emerald-100/80 leading-relaxed">
-              Murid yang menyelesaikan hafalan 30 juz diuji melalui tasmi’ bil ghaib (sekali duduk 5, 10, hingga 30 juz) dan berkesempatan mengambil sanad qira’ah riwayat Hafsh ‘an ‘Ashim yang bersambung sampai kepada Rasulullah ﷺ melalui bimbingan masyaikh dan asatidzah berkompeten.
-            </p>
-            <div className="pt-4 flex flex-wrap gap-4">
-              <Link
-                href="/ppdb"
-                className="px-6 py-3 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-bold text-xs shadow-md transition-all inline-flex items-center space-x-2"
-              >
-                <span>Daftar Seleksi Beasiswa Tahfidz</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-              <Link
-                href="/kontak"
-                className="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-xs transition-colors"
-              >
-                Konsultasi Pendaftaran
-              </Link>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  {COMPARISON_ROWS.map((row) => (
+                    <tr key={row.label} className="hover:bg-[#FAF6EC]/40">
+                      <td className="py-3.5 px-4 font-bold text-[#064E3B] whitespace-nowrap">
+                        {row.label}
+                      </td>
+                      <td className="py-3.5 px-4 text-slate-700">{row.tk}</td>
+                      <td className="py-3.5 px-4 text-slate-700">{row.sd}</td>
+                      <td className="py-3.5 px-4 text-slate-700">{row.smp}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         </section>
-
       </main>
 
       <Footer />
