@@ -319,19 +319,19 @@ export default async function ProfilPage({
                 href={getSchoolUrl('tk')}
                 className="inline-flex items-center gap-2 px-5 py-3 bg-[#0C527D] text-white text-xs font-extrabold uppercase tracking-wider hover:opacity-90"
               >
-                Portal TK IT Afiyah <ArrowRight className="w-3.5 h-3.5" />
+                Website TK IT Afiyah <ArrowRight className="w-3.5 h-3.5" />
               </a>
               <a
                 href={getSchoolUrl('sd')}
                 className="inline-flex items-center gap-2 px-5 py-3 bg-[#004D40] text-white text-xs font-extrabold uppercase tracking-wider hover:opacity-90"
               >
-                Portal SDIT Al-Afiyah <ArrowRight className="w-3.5 h-3.5" />
+                Website SDIT Al-Afiyah <ArrowRight className="w-3.5 h-3.5" />
               </a>
               <a
                 href={getSchoolUrl('smp')}
                 className="inline-flex items-center gap-2 px-5 py-3 bg-[#0B2D72] text-white text-xs font-extrabold uppercase tracking-wider hover:opacity-90"
               >
-                Portal SMP IT Al-Afiyah <ArrowRight className="w-3.5 h-3.5" />
+                Website SMP IT Al-Afiyah <ArrowRight className="w-3.5 h-3.5" />
               </a>
             </div>
           </div>

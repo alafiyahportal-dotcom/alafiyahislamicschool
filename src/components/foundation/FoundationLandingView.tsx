@@ -230,7 +230,7 @@ const EDUCATION_UNITS = [
     subtitle: 'Be Smart & Religious',
     badge: 'TERAKREDITASI A • SK BAN-PDM 2025',
     accent: '#0B2D72',
-    image: '/images/smp-kelulusan-angkatan-3.jpg',
+    image: '/images/smp-halaqah-tahfidz-quran.jpg',
     description:
       'Sekolah menengah pertama Islam terpadu terakreditasi A yang membina kemandirian remaja muslim melalui tahfidz 3–5+ juz, Bahasa Arab aktif, dan penguatan karakter.',
     points: [
@@ -508,7 +508,7 @@ export default function FoundationLandingView({
                     {unit.description}
                   </p>
 
-                  <ul className="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs sm:text-[13px] text-slate-700">
+                  <ul className="mt-4 mb-6 pt-4 border-t border-slate-100 space-y-2 text-xs sm:text-[13px] text-slate-700">
                     {unit.points.map((pt) => (
                       <li key={pt} className="flex items-start gap-2">
                         <Check
@@ -520,18 +520,18 @@ export default function FoundationLandingView({
                     ))}
                   </ul>
 
-                  <div className="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row gap-2.5">
+                  <div className="mt-auto pt-4 border-t border-slate-100 flex flex-col sm:flex-row gap-2.5">
                     <a
                       href={unit.webUrl}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white transition-opacity hover:opacity-90"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white transition-opacity hover:opacity-90 whitespace-nowrap"
                       style={{ backgroundColor: unit.accent }}
                     >
-                      Portal {unit.name.split(' ')[0]}
+                      Website {unit.name.split(' ')[0]}
                       <ArrowRight className="w-3.5 h-3.5" />
                     </a>
                     <a
                       href={unit.spmbUrl}
-                      className="flex-1 inline-flex items-center justify-center px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider border border-slate-300 text-slate-800 hover:bg-slate-50 transition-colors"
+                      className="flex-1 inline-flex items-center justify-center px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider border border-slate-300 text-slate-800 hover:bg-slate-50 transition-colors whitespace-nowrap"
                     >
                       Daftar SPMB
                     </a>

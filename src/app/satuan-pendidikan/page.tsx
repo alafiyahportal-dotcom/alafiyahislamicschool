@@ -63,7 +63,7 @@ const UNITS = [
     badge: 'TERAKREDITASI A • SK BAN-PDM 2025',
     level: 'Sekolah Menengah Pertama Islam Terpadu (Kelas 7–9)',
     accent: '#0B2D72',
-    image: '/images/smp-kelulusan-angkatan-3.jpg',
+    image: '/images/smp-halaqah-tahfidz-quran.jpg',
     targetHafalan: 'Target Tahfidz 3–5+ Juz Mutqin',
     curriculum: 'Kurikulum Nasional Terpadu + Tahfidz, Bahasa Arab Aktif & SCD',
     features: [
