@@ -347,9 +347,7 @@ export default function LoginPage() {
         <p className="text-slate-500">
           Designed &amp; Developed by{' '}
           <a
-            href={`https://wa.me/62895352886394?text=${encodeURIComponent(
-              `Halo modulasystems.com, saya tertarik menanyakan informasi seputar jasa pembuatan website seperti yang digunakan di website ${currentTheme.name}. Boleh minta info detail dan paketnya?`
-            )}`}
+            href="https://modulasystems.com"
             target="_blank"
             rel="noopener noreferrer"
             className="font-bold text-slate-800 hover:underline"

@@ -383,9 +383,7 @@ export default function Footer({ schoolSlug }: FooterProps = {}) {
         <p className="text-[11px] sm:text-xs text-[#2c3e50]/90 font-normal tracking-wide">
           Designed &amp; Developed by{' '}
           <a
-            href={`https://wa.me/62895352886394?text=${encodeURIComponent(
-              `Halo modulasystems.com, saya tertarik menanyakan informasi seputar jasa pembuatan website seperti yang digunakan di website ${current.displayName}. Boleh minta info detail dan paketnya?`
-            )}`}
+            href="https://modulasystems.com"
             target="_blank"
             rel="noopener noreferrer"
             className="font-bold text-[#1a252f] hover:underline transition-colors"
