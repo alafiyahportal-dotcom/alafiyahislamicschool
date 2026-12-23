@@ -15,8 +15,8 @@ export const TK_CONTACT = {
   instagram: 'tkit.afiyah',
   instagramUrl: 'https://instagram.com/tkit.afiyah',
   email: 'tkit@alafiyah.id',
-  spmbPeriod: 'Januari s.d. Juni 2026',
-  academicYear: '2026/2027',
+  spmbPeriod: 'Januari s.d. Juni 2027',
+  academicYear: '2027/2028',
 };
 
 export function getTkWaUrl(phone: string = TK_CONTACT.waPrimary, customText?: string): string {

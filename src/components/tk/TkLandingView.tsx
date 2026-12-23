@@ -407,7 +407,7 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
               className="block w-full border border-slate-200 bg-white p-2 rounded-sm shadow-sm hover:shadow-md transition cursor-pointer text-left"
             >
               <img
-                src="/images/tk-brosur-spmb.jpg?v=4"
+                src="/images/tk-brosur-spmb.jpg?v=5"
                 alt="Flyer Resmi SPMB TK IT Afiyah Majalengka 2026/2027"
                 className="w-full h-auto object-contain"
               />
@@ -914,7 +914,7 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
             </button>
             <div className="max-h-[82vh] overflow-auto bg-black flex justify-center">
               <img
-                src="/images/tk-brosur-spmb.jpg?v=4"
+                src="/images/tk-brosur-spmb.jpg?v=5"
                 alt="Brosur Resmi SPMB TK IT Afiyah Majalengka"
                 className="max-h-[82vh] w-auto object-contain"
               />
@@ -922,7 +922,7 @@ export default function TkLandingView({ school }: { school: SchoolData }) {
             <div className="p-3 bg-slate-900 flex items-center justify-between text-white text-xs">
               <span className="font-bold">Brosur Resmi SPMB TK IT Afiyah Majalengka</span>
               <a
-                href="/images/tk-brosur-spmb.jpg?v=4"
+                href="/images/tk-brosur-spmb.jpg?v=5"
                 download="Brosur-SPMB-TKIT-Al-Afiyah-Majalengka.jpg"
                 className="px-3 py-1.5 bg-[#e5a93b] text-slate-950 font-bold rounded-sm"
               >

@@ -19,10 +19,10 @@ const SPMB_UNITS = [
   {
     id: 'tk',
     name: 'TK IT Afiyah Majalengka',
-    period: 'TA 2026 / 2027 • Januari – Juni 2026',
+    period: 'TA 2027 / 2028 • Januari – Juni 2027',
     badge: 'TERAKREDITASI BAN-PDM • NPSN 69894316',
     accent: '#0C527D',
-    brochure: '/images/tk-brosur-spmb.jpg?v=4',
+    brochure: '/images/tk-brosur-spmb.jpg?v=5',
     regFee: 'Rp 200.000',
     totalInfo: 'Putra Rp 2.433.500 | Putri Rp 2.563.500',
     highlights: [
