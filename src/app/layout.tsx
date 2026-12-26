@@ -75,18 +75,19 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/sd-hero-greenhouse.jpg",
+        url: "https://www.alafiyah.id/images/og-yayasan-1200x630.jpg",
         width: 1200,
         height: 630,
-        alt: "SDIT Al-Afiyah Majalengka Lingkungan Giri Asih",
+        type: "image/jpeg",
+        alt: "Ekosistem Pendidikan Terpadu Al-Afiyah Majalengka — YPIB",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SDIT Al-Afiyah Majalengka | SPMB TA 2027/2028",
-    description: "Sekolah Dasar Islam Terpadu Terakreditasi B resmi di Lingkungan Giri Asih Majalengka.",
-    images: ["/images/sd-hero-greenhouse.jpg"],
+    title: "Yayasan Pendidikan Imam Bonjol Majalengka | Al-Afiyah",
+    description: "Ekosistem pendidikan Islam terpadu menaungi TK IT Afiyah, SDIT Al-Afiyah, dan SMP IT Al-Afiyah Majalengka.",
+    images: ["https://www.alafiyah.id/images/og-yayasan-1200x630.jpg"],
   },
   robots: {
     index: true,

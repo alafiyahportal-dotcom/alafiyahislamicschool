@@ -18,9 +18,10 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: 'https://www.alafiyah.id/images/sd-field-study-banner.jpg',
+        url: 'https://www.alafiyah.id/images/og-yayasan-1200x630.jpg',
         width: 1200,
         height: 630,
+        type: 'image/jpeg',
         alt: 'Ekosistem Pendidikan Terpadu Al-Afiyah Majalengka — YPIB',
       },
     ],
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
     title: 'Yayasan Pendidikan Imam Bonjol Majalengka | Al-Afiyah',
     description:
       'Ekosistem pendidikan Islam terpadu menaungi TK IT Afiyah, SDIT Al-Afiyah, dan SMP IT Al-Afiyah Majalengka.',
-    images: ['https://www.alafiyah.id/images/sd-field-study-banner.jpg'],
+    images: ['https://www.alafiyah.id/images/og-yayasan-1200x630.jpg'],
   },
 };
 

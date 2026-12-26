@@ -1,18 +1,36 @@
 /**
  * Social share (Open Graph) images per unit.
- * Keep each file < 300 KB and 1200x630 — WhatsApp silently drops larger images
- * and falls back to twitter:image, which leaks another unit's photo.
+ * Must be 1200x630 landscape (1.91:1) and < 300 KB JPEG so WhatsApp renders
+ * the full-width large banner link preview instead of a tiny square thumbnail.
  */
-export const SMP_OG_IMAGE = {
-  url: 'https://smpit.alafiyah.id/images/smp-og-brosur-spmb.jpg',
-  width: 800,
-  height: 1000,
-  alt: 'Brosur SPMB SMP IT Al-Afiyah Majalengka T.A. 2027/2028 — Terakreditasi A',
+export const FOUNDATION_OG_IMAGE = {
+  url: 'https://www.alafiyah.id/images/og-yayasan-1200x630.jpg',
+  width: 1200,
+  height: 630,
+  type: 'image/jpeg',
+  alt: 'Ekosistem Pendidikan Terpadu Al-Afiyah Majalengka — Yayasan Pendidikan Imam Bonjol',
+};
+
+export const TK_OG_IMAGE = {
+  url: 'https://tkit.alafiyah.id/images/og-tk-1200x630.jpg',
+  width: 1200,
+  height: 630,
+  type: 'image/jpeg',
+  alt: 'TK IT Afiyah Majalengka — Rahmah • Yaqin • Bertumbuh',
 };
 
 export const SD_OG_IMAGE = {
-  url: 'https://sdit.alafiyah.id/images/sd-og-brosur-spmb.jpg',
-  width: 800,
-  height: 1133,
-  alt: 'Brosur SPMB SDIT Al-Afiyah Majalengka T.A. 2027/2028 — Smart Akhlak Fitrah',
+  url: 'https://sdit.alafiyah.id/images/og-sd-1200x630.jpg',
+  width: 1200,
+  height: 630,
+  type: 'image/jpeg',
+  alt: 'SDIT Al-Afiyah Majalengka — Outdoor Learning Greenhouse & Smart Akhlak Fitrah',
+};
+
+export const SMP_OG_IMAGE = {
+  url: 'https://smpit.alafiyah.id/images/og-smp-1200x630.jpg',
+  width: 1200,
+  height: 630,
+  type: 'image/jpeg',
+  alt: 'SMP IT Al-Afiyah Majalengka — Halaqah Tahfidz Santri & Terakreditasi A',
 };
