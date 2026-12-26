@@ -344,47 +344,50 @@ export default function FoundationLandingView({
         ))}
 
         {/* Hero Foreground Content */}
-        <div className="relative z-20 h-full max-w-5xl mx-auto px-5 sm:px-8 flex flex-col items-center justify-center text-center pb-8 sm:pb-24 pt-6 sm:pt-20">
-          <div className="flex items-center gap-3 mb-4 sm:mb-5">
+        <div className="relative z-20 h-full max-w-5xl mx-auto px-6 sm:px-8 flex flex-col items-center justify-center text-center pb-10 sm:pb-24 pt-6 sm:pt-20">
+          {/* Logo Lockup matching Header (transparent logo, Arabic title + YPIB, no Majalengka • Jawa Barat) */}
+          <div className="flex items-center gap-2.5 sm:gap-3.5 mb-4 sm:mb-6">
             <img
               src="/images/ypib-logo.png"
               alt="Logo Yayasan Pendidikan Imam Bonjol"
-              className="w-11 h-11 sm:w-14 sm:h-14 object-contain bg-white rounded-full p-1 shadow-md"
+              className="w-10 h-10 sm:w-14 sm:h-14 object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]"
             />
-            <div className="text-left border-l border-white/30 pl-3">
-              <p className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#F5B82E]">
-                Yayasan Pendidikan Imam Bonjol
+            <div className="text-left leading-tight">
+              <p
+                dir="rtl"
+                className="text-sm sm:text-xl font-bold text-white tracking-normal drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]"
+              >
+                معهد العافية الإسلامي
               </p>
-              <p className="text-[11px] sm:text-xs font-medium text-white/90">
-                Majalengka • Jawa Barat
+              <p className="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.14em] text-[#F5B82E] mt-0.5">
+                Yayasan Pendidikan Imam Bonjol
               </p>
             </div>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-extrabold uppercase tracking-tight text-white leading-[1.12] drop-shadow-[0_2px_12px_rgba(0,0,0,0.4)]">
+          <h1 className="text-[24px] sm:text-5xl lg:text-[54px] font-extrabold uppercase tracking-tight text-white leading-[1.18] sm:leading-[1.12] drop-shadow-[0_2px_12px_rgba(0,0,0,0.4)]">
             Ekosistem Pendidikan
             <span className="block text-[#F5B82E] mt-1">Al-Afiyah Majalengka</span>
           </h1>
 
-          <p className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-[17px] text-white/95 max-w-2xl leading-relaxed font-medium drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]">
-            Menaungi jenjang pendidikan Islam terpadu berkesinambungan dari{' '}
-            <strong className="text-white">TK IT Afiyah</strong>,{' '}
-            <strong className="text-white">SDIT Al-Afiyah</strong>, hingga{' '}
+          <p className="mt-3.5 sm:mt-5 text-[13px] sm:text-base lg:text-[17px] text-white/95 max-w-[320px] sm:max-w-2xl leading-relaxed font-medium drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]">
+            Menaungi <strong className="text-white">TK IT Afiyah</strong>,{' '}
+            <strong className="text-white">SDIT Al-Afiyah</strong>, dan{' '}
             <strong className="text-white">SMP IT Al-Afiyah</strong> — memadukan pendidikan Qurani,
-            karakter nabawiyah, dan wawasan sains modern.
+            karakter nabawiyah, dan sains modern.
           </p>
 
-          <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto">
+          <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 w-full max-w-[260px] sm:max-w-none sm:w-auto">
             <Link
               href="/ppdb"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#e5a93b] hover:bg-[#d69828] text-[#042F26] font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-colors shadow-lg"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:px-7 sm:py-3.5 bg-[#e5a93b] hover:bg-[#d69828] text-[#042F26] font-extrabold text-[11px] sm:text-sm uppercase tracking-wider transition-colors shadow-lg"
             >
               Pendaftaran SPMB Online
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
               href="#satuan-pendidikan"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white/10 hover:bg-white/20 text-white border border-white/45 font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:px-7 sm:py-3.5 bg-white/10 hover:bg-white/20 text-white border border-white/45 font-bold text-[11px] sm:text-sm uppercase tracking-wider transition-colors"
             >
               Lihat Satuan Pendidikan
             </a>
