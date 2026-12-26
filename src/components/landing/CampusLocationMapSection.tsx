@@ -93,10 +93,9 @@ export default function CampusLocationMapSection({ unitSlug = 'foundation' }: Ca
               {/* Alamat */}
               <div>
                 {isFoundation && (
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200/80 mb-3">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />
-                    <span>Satu Kompleks Berdampingan: TK IT • SDIT • SMP IT</span>
-                  </div>
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#064E3B] mb-2">
+                    Satu Kompleks Berdampingan: TK IT • SDIT • SMP IT
+                  </p>
                 )}
                 <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                   {addressLabel}
