@@ -365,9 +365,9 @@ export default function FoundationLandingView({
             </div>
           </div>
 
-          <h1 className="text-[24px] sm:text-5xl lg:text-[54px] font-extrabold uppercase tracking-tight text-white leading-[1.18] sm:leading-[1.12] drop-shadow-[0_2px_12px_rgba(0,0,0,0.4)]">
-            Ekosistem Pendidikan
-            <span className="block text-[#F5B82E] mt-1">Al-Afiyah Majalengka</span>
+          <h1 className="text-[28px] sm:text-5xl lg:text-[56px] font-extrabold uppercase tracking-tight text-white leading-[1.15] sm:leading-[1.1] drop-shadow-[0_2px_12px_rgba(0,0,0,0.4)]">
+            Al-Afiyah
+            <span className="block text-[#F5B82E] mt-1">Islamic School</span>
           </h1>
 
           <p className="mt-3.5 sm:mt-5 text-[13px] sm:text-base lg:text-[17px] text-white/95 max-w-[320px] sm:max-w-2xl leading-relaxed font-medium drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]">
