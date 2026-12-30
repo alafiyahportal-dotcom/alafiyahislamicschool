@@ -344,13 +344,8 @@ Daftar sekarang di:
         </div>
 
         {/* Card 2: Kunjungan Tautan / Klik */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 hover:border-teal-300 transition-colors">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Klik Tautan</span>
-            <div className="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center">
-              <MousePointerClick className="w-4 h-4" />
-            </div>
-          </div>
+        <div className="bg-white p-5 rounded-2xl border border-slate-200 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
+          <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Klik Tautan</span>
           <div className="mt-3 flex items-baseline space-x-2">
             <span className="text-2xl sm:text-3xl font-bold text-slate-900 tabular-nums font-mono">
               {overallUnitClicks.toLocaleString('id-ID')}
@@ -637,18 +632,12 @@ Daftar sekarang di:
                           </div>
                         </td>
 
-                        <td className="py-3.5 px-4">
-                          <div className="space-y-1">
-                            <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-800">
-                              <MousePointerClick className="w-3.5 h-3.5 text-teal-600" />
-                              <span className="font-mono">{aff.clicksCount || 0}</span>
-                              <span className="text-slate-400 font-normal text-[11px]">klik</span>
-                            </div>
-                            <div>
-                              <span className="inline-block px-1.5 py-0.5 rounded text-[10px] bg-emerald-50 text-emerald-700 font-semibold font-mono border border-emerald-100">
-                                {aff.conversionRate || 0}% konversi
-                              </span>
-                            </div>
+                        <td className="py-3.5 px-4 whitespace-nowrap">
+                          <div className="font-mono text-xs font-bold text-slate-800">
+                            {aff.clicksCount || 0} <span className="font-sans font-normal text-slate-400">klik</span>
+                          </div>
+                          <div className="text-[11px] font-semibold text-emerald-700 mt-0.5">
+                            {aff.conversionRate || 0}% konversi
                           </div>
                         </td>
 

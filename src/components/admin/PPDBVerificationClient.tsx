@@ -597,15 +597,15 @@ export default function PPDBVerificationClient({
         </div>
 
         {/* Table */}
-        <div className="overflow-x-auto -mx-4 sm:mx-0 px-4 sm:px-0">
-          <table className="w-full text-left text-xs text-slate-600 min-w-[800px]">
-            <thead className="bg-slate-100/70 border-b border-slate-200 text-xs font-semibold text-slate-700 uppercase tracking-wider">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs text-slate-600">
+            <thead className="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
               <tr>
-                <th className="py-3 px-4 whitespace-nowrap">Calon Murid &amp; No. Reg</th>
-                <th className="py-3 px-4 whitespace-nowrap">Wali Murid &amp; Kontak</th>
-                <th className="py-3 px-4 whitespace-nowrap">Berkas Persyaratan</th>
-                <th className="py-3 px-4 whitespace-nowrap">Status Seleksi</th>
-                <th className="py-3 px-4 text-right whitespace-nowrap">Tindakan Seleksi</th>
+                <th className="py-3 px-3.5">Calon Murid</th>
+                <th className="py-3 px-3.5">Wali &amp; WA</th>
+                <th className="py-3 px-3.5">Berkas</th>
+                <th className="py-3 px-3.5">Status</th>
+                <th className="py-3 px-3.5 text-right">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -619,69 +619,35 @@ export default function PPDBVerificationClient({
                 </tr>
               ) : (
                 filteredApplicants.map((item) => (
-                  <tr key={item.id} className="hover:bg-slate-50/70 transition-colors">
-                    {/* Calon Murid */}
-                    <td className="py-3.5 px-4">
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="font-bold text-slate-900 text-sm">{item.studentName}</span>
-                          {item.schoolSpecificDetails?.nickname && (
-                            <span className="text-[10px] text-slate-500 font-medium italic">
-                              ({item.schoolSpecificDetails.nickname})
-                            </span>
-                          )}
-                        </div>
-                        <div className="flex items-center space-x-2 mt-0.5 flex-wrap gap-y-1">
-                          <span className="font-mono text-[11px] text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded font-semibold">
-                            {item.registrationNo}
-                          </span>
-                          <span className="text-slate-300">•</span>
-                          <span className="text-[11px] text-slate-600">{item.gender === 'L' ? 'Laki-Laki' : 'Perempuan'}</span>
-                          <span className="text-slate-300">•</span>
-                          <span className="text-[11px] text-emerald-700 font-bold">{item.registrationPath}</span>
-                          {item.dob && (
-                            <>
-                              <span className="text-slate-300">•</span>
-                              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">
-                                Usia: {calculateAgePerJuly2027(item.dob).text}
-                              </span>
-                            </>
-                          )}
-                          {item.assessment && (
-                            <>
-                              <span className="text-slate-300">•</span>
-                              <span className="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.2 rounded bg-amber-50 text-amber-900 border border-amber-300">
-                                <Award className="w-3 h-3 text-amber-600" />
-                                <span>Skor: {item.assessment.totalScore}</span>
-                              </span>
-                            </>
-                          )}
-                        </div>
-                        {item.schoolSpecificDetails?.originSchoolName && (
-                          <div className="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
-                            <Building className="w-3 h-3 text-slate-400 shrink-0" />
-                            <span className="truncate max-w-[240px]">TK/Asal: {item.schoolSpecificDetails.originSchoolName}</span>
-                          </div>
-                        )}
+                  <tr key={item.id} className="hover:bg-slate-50/90 transition-colors">
+                    {/* Calon Murid — Minimalis 2 Baris Tanpa Tumpukan Badge */}
+                    <td className="py-3 px-3.5 max-w-[240px]">
+                      <div className="font-bold text-slate-900 text-[13px] truncate">
+                        {item.studentName}
+                      </div>
+                      <div className="mt-0.5 text-[11px] text-slate-500 truncate">
+                        <span className="font-mono font-medium text-slate-600">{item.registrationNo}</span>
+                        {' • '}
+                        {item.gender === 'L' ? 'Laki-Laki' : 'Perempuan'}
+                        {item.dob ? ` • ${calculateAgePerJuly2027(item.dob).text}` : ''}
                       </div>
                     </td>
 
                     {/* Wali & Kontak */}
-                    <td className="py-3.5 px-4 whitespace-nowrap">
-                      <div className="font-medium text-slate-800">{item.parentName}</div>
+                    <td className="py-3 px-3.5 max-w-[190px]">
+                      <div className="font-semibold text-slate-800 truncate">{item.parentName}</div>
                       <a
                         href={`https://wa.me/${item.parentPhone.startsWith('0') ? '62' + item.parentPhone.slice(1) : item.parentPhone}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center space-x-1 text-emerald-700 hover:text-emerald-800 font-mono mt-0.5"
+                        className="inline-flex items-center space-x-1 text-emerald-700 hover:text-emerald-900 font-mono text-[11px] mt-0.5"
                       >
-                        <Phone className="w-3 h-3 text-emerald-600" />
                         <span>{item.parentPhone}</span>
                       </a>
                     </td>
 
-                      {/* Berkas */}
-                    <td className="py-3.5 px-4 whitespace-nowrap">
+                    {/* Berkas — 1 Tombol Ringkas */}
+                    <td className="py-3 px-3.5 whitespace-nowrap">
                       {(() => {
                         const uploadedCount = item.documents.filter(
                           (d) =>
@@ -693,60 +659,45 @@ export default function PPDBVerificationClient({
                             !d.fileName.toLowerCase().includes('belum diunggah')
                         ).length;
                         return (
-                          <div className="flex flex-col gap-1.5 items-start">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setSelectedApplicant(item);
-                                setIsDocModalOpen(true);
-                              }}
-                              className={`inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-xs text-xs font-bold transition-colors border cursor-pointer ${
-                                uploadedCount > 0
-                                  ? 'bg-emerald-50 hover:bg-emerald-100 text-[#00594f] border-emerald-200'
-                                  : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200'
-                              }`}
-                            >
-                              <FileText className="w-3.5 h-3.5" />
-                              <span>
-                                {uploadedCount > 0
-                                  ? `${uploadedCount}/${item.documents.length} Berkas Diunggah`
-                                  : `Periksa / Unggah Berkas (${item.documents.length})`}
-                              </span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setSelectedApplicantForDetail(item);
-                                setIsDetailModalOpen(true);
-                              }}
-                              className="inline-flex items-center space-x-1 text-[11px] font-semibold text-emerald-700 hover:text-emerald-900 cursor-pointer"
-                            >
-                              <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                              <span>Checklist Berkas &amp; Biodata →</span>
-                            </button>
-                          </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSelectedApplicant(item);
+                              setIsDocModalOpen(true);
+                            }}
+                            className={`inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-colors border cursor-pointer ${
+                              uploadedCount > 0
+                                ? 'bg-emerald-50 hover:bg-emerald-100 text-[#004D40] border-emerald-200'
+                                : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
+                            }`}
+                          >
+                            <FileText className="w-3.5 h-3.5 shrink-0" />
+                            <span>
+                              {uploadedCount > 0
+                                ? `${uploadedCount}/${item.documents.length} Berkas`
+                                : `Berkas (${item.documents.length})`}
+                            </span>
+                          </button>
                         );
                       })()}
                     </td>
 
                     {/* Status */}
-                    <td className="py-3.5 px-4 whitespace-nowrap">{getStatusBadge(item.status)}</td>
+                    <td className="py-3 px-3.5 whitespace-nowrap">{getStatusBadge(item.status)}</td>
 
                     {/* Tindakan */}
-                    <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                    <td className="py-3 px-3.5 text-right whitespace-nowrap">
                       <div className="inline-flex items-center space-x-1.5">
-                        {/* Tombol Detail Lengkap (28 Butir Formulir) */}
                         <button
                           type="button"
                           onClick={() => {
                             setSelectedApplicantForDetail(item);
                             setIsDetailModalOpen(true);
                           }}
-                          className="px-2.5 py-1 rounded-md bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-all flex items-center space-x-1 shadow-2xs cursor-pointer"
-                          title="Buka Lembar Lengkap Formulir 28 Butir & Dokumen Murid"
+                          className="px-3 py-1.5 rounded-lg bg-[#004D40] hover:bg-[#00382e] text-white text-[11px] font-bold transition-colors cursor-pointer"
+                          title="Buka Detail Formulir & Dokumen Murid"
                         >
-                          <FileText className="w-3.5 h-3.5" />
-                          <span>Detail Lengkap</span>
+                          Detail
                         </button>
 
                         {/* Assessment / Rubric Button */}

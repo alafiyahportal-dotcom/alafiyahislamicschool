@@ -60,7 +60,7 @@ export default function EdukaStatCards({
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {/* CARD 1: TOTAL PENDAFTAR (Solid Unit Primary) */}
       <div
-        className="rounded-2xl p-5 text-white shadow-sm flex flex-col justify-between min-h-[126px]"
+        className="group rounded-2xl p-5 text-white shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[126px]"
         style={{ backgroundColor: card1Color }}
       >
         <div className="flex items-center justify-between">
@@ -84,7 +84,7 @@ export default function EdukaStatCards({
       </div>
 
       {/* CARD 2: KAS MASUK SPMB (Warm Amber/Ochre) */}
-      <div className="rounded-2xl p-5 text-white shadow-sm flex flex-col justify-between min-h-[126px] bg-[#C97A10]">
+      <div className="group rounded-2xl p-5 text-white shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[126px] bg-[#C97A10]">
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-bold uppercase tracking-wider text-white/85">
             {isFoundation ? 'Total Kas SPMB' : `Kas Masuk ${unitLabel}`}
@@ -102,7 +102,7 @@ export default function EdukaStatCards({
       </div>
 
       {/* CARD 3: TENAGA PENDIDIK / VERIFIKASI (Fresh Emerald) */}
-      <div className="rounded-2xl p-5 text-white shadow-sm flex flex-col justify-between min-h-[126px] bg-[#15803D]">
+      <div className="group rounded-2xl p-5 text-white shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[126px] bg-[#15803D]">
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-bold uppercase tracking-wider text-white/85">
             {isFoundation ? 'Dewan Guru & Staf' : `Pendidik ${unitLabel}`}
@@ -120,7 +120,7 @@ export default function EdukaStatCards({
       </div>
 
       {/* CARD 4: KUOTA TERISI (Deep Charcoal) */}
-      <div className="rounded-2xl p-5 text-white shadow-sm flex flex-col justify-between min-h-[126px] bg-[#1E293B]">
+      <div className="group rounded-2xl p-5 text-white shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[126px] bg-[#1E293B]">
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-bold uppercase tracking-wider text-white/80">
             {isFoundation ? 'Kuota Terisi' : `Kuota ${unitLabel}`}

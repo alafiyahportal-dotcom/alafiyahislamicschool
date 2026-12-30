@@ -146,17 +146,11 @@ export default function UnitVisitorStatsCards({
           </p>
         </div>
 
-        {/* Live Tracker Status Pill - Independent per unit */}
-        <div className="flex items-center gap-2.5 bg-emerald-50/80 px-3.5 py-2.5 rounded-xl border border-emerald-200/90 shrink-0">
-          <div className="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse shrink-0" />
-          <div>
-            <div className="text-[11px] text-emerald-950 font-bold leading-tight">
-              Live Tracker Aktif
-            </div>
-            <div className="text-[10px] text-emerald-700 font-medium">
-              {currentSingleUnit ? `Unit Mandiri ${currentSingleUnit.shortName}` : 'Pencatatan Mandiri per Unit'}
-            </div>
-          </div>
+        {/* Plain Status Subtitle (No Pill Box / No Pulsing Dot) */}
+        <div className="text-right shrink-0">
+          <p className="text-[11px] font-bold text-slate-600">
+            {currentSingleUnit ? `Data Mandiri ${currentSingleUnit.shortName}` : 'Pencatatan Mandiri per Unit'}
+          </p>
         </div>
       </div>
 

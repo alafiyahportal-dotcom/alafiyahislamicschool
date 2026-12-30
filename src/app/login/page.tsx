@@ -185,15 +185,15 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F3F5F8] flex flex-col justify-between py-10 px-4 sm:px-6 font-sans antialiased text-slate-800">
-      <div className="flex-1 flex flex-col items-center justify-center w-full max-w-[420px] mx-auto">
+    <div className="h-[100dvh] overflow-hidden overscroll-none sm:h-auto sm:min-h-screen sm:overflow-visible bg-[#F3F5F8] flex flex-col justify-between py-5 sm:py-10 px-4 sm:px-6 font-sans antialiased text-slate-800">
+      <div className="flex-1 flex flex-col items-center justify-center w-full max-w-[400px] sm:max-w-[420px] mx-auto">
         {/* Top Unit Logo Badge + Title + Subtitle (Clean Minimalist Executive Style) */}
-        <div className="text-center mb-7">
+        <div className="text-center mb-4 sm:mb-7">
           <div
-            className="w-16 h-16 rounded-full mx-auto flex items-center justify-center shadow-md"
+            className="w-14 h-14 sm:w-16 sm:h-16 rounded-full mx-auto flex items-center justify-center shadow-md"
             style={{ backgroundColor: currentTheme.primaryColor }}
           >
-            <div className="w-11 h-11 rounded-full bg-white p-1.5 flex items-center justify-center">
+            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white p-1.5 flex items-center justify-center">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={currentTheme.logo}
@@ -203,16 +203,16 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <h1 className="mt-4 text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="mt-3 sm:mt-4 text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight">
             {currentTheme.adminTitle}
           </h1>
-          <p className="mt-1.5 text-xs sm:text-[13px] text-slate-500 font-medium">
+          <p className="mt-1 text-[11px] sm:text-[13px] text-slate-500 font-medium px-2">
             {currentTheme.subtitle}
           </p>
         </div>
 
         {/* Clean White Login Card */}
-        <div className="w-full bg-white rounded-2xl border border-slate-200/80 shadow-[0_8px_30px_rgba(15,23,42,0.06)] p-6 sm:p-8">
+        <div className="w-full bg-white rounded-2xl border border-slate-200/80 shadow-[0_8px_30px_rgba(15,23,42,0.06)] p-5 sm:p-8">
           {errorMsg && (
             <div
               className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700 flex items-center gap-2"
@@ -318,7 +318,7 @@ export default function LoginPage() {
       </div>
 
       {/* Clean Copyright Footer */}
-      <footer className="max-w-sm mx-auto w-full pt-8 text-center space-y-1 text-[11px] text-slate-500">
+      <footer className="max-w-sm mx-auto w-full pt-3 sm:pt-8 text-center space-y-0.5 sm:space-y-1 text-[11px] text-slate-500">
         <p className="font-semibold text-slate-600">
           © 2026 {currentTheme.copyrightName}
         </p>
