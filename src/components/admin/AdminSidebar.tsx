@@ -269,109 +269,90 @@ export default function AdminSidebar({
     }
   ];
 
-  // Dynamic color palette per school unit for active links, hover states, and indicators
+  // Dynamic color palette per school unit — Solid Executive Sidebar matching Reference
   const isSmp = schoolSlug === 'smp';
   const isTk = schoolSlug === 'tk';
-  const isSd = schoolSlug === 'sd';
 
   const sidebarTheme = isSmp
     ? {
-        headerBg: 'bg-[#030164] border-b-2 border-[#ffd51e] text-white',
-        activeText: 'text-[#030164] font-extrabold',
-        activeBg: 'bg-[#FAF6EC]',
-        activeBar: 'bg-[#030164]',
-        activeIcon: 'text-[#030164]',
-        hoverClass: 'hover:text-[#030164] hover:bg-slate-50',
-        badgeClass: 'bg-[#030164] text-[#ffd51e]',
-        selectFocus: 'focus:border-[#030164]',
+        sidebarBg: '#0B2D72',
+        activeText: 'text-[#0B2D72] font-bold',
+        activeIcon: 'text-[#0B2D72]',
+        accentText: 'text-[#ffd51e]',
+        badgeClass: 'bg-[#ffd51e] text-[#0B2D72]',
       }
     : isTk
     ? {
-        headerBg: 'bg-[#0C4A6E] border-b-2 border-[#e5a93b] text-white',
-        activeText: 'text-[#0C4A6E] font-extrabold',
-        activeBg: 'bg-[#FAF6EC]',
-        activeBar: 'bg-[#0C4A6E]',
+        sidebarBg: '#0C4A6E',
+        activeText: 'text-[#0C4A6E] font-bold',
         activeIcon: 'text-[#0C4A6E]',
-        hoverClass: 'hover:text-[#0C4A6E] hover:bg-sky-50/50',
-        badgeClass: 'bg-[#0C4A6E] text-white',
-        selectFocus: 'focus:border-[#0C4A6E]',
+        accentText: 'text-[#F5B82E]',
+        badgeClass: 'bg-[#F5B82E] text-[#0C4A6E]',
       }
     : {
-        headerBg: 'bg-[#00594f] border-b-2 border-[#e5a93b] text-white',
-        activeText: 'text-[#00594f] font-extrabold',
-        activeBg: 'bg-[#FAF6EC]',
-        activeBar: 'bg-[#00594f]',
-        activeIcon: 'text-[#00594f]',
-        hoverClass: 'hover:text-[#00594f] hover:bg-slate-50',
-        badgeClass: 'bg-[#00594f] text-white',
-        selectFocus: 'focus:border-[#00594f]',
+        sidebarBg: '#004D40',
+        activeText: 'text-[#004D40] font-bold',
+        activeIcon: 'text-[#004D40]',
+        accentText: 'text-[#F5B82E]',
+        badgeClass: 'bg-[#F5B82E] text-[#004D40]',
       };
 
+  const unitLogoSrc =
+    schoolSlug === 'smp'
+      ? '/images/smp-logo.png'
+      : schoolSlug === 'sd'
+      ? '/images/sd-logo.png'
+      : schoolSlug === 'tk'
+      ? '/images/tk-logo.png'
+      : '/images/ypib-logo.png';
+
+  const unitDisplayName =
+    schoolSlug === 'tk'
+      ? 'TK IT Afiyah'
+      : schoolSlug === 'sd'
+      ? 'SDIT Al-Afiyah'
+      : schoolSlug === 'smp'
+      ? 'SMP IT Al-Afiyah'
+      : 'Yayasan Al-Afiyah';
+
   const renderSidebarContent = (isMobileDrawer: boolean) => (
-    <div className="flex flex-col h-full justify-between min-h-0 bg-white">
+    <div
+      className="flex flex-col h-full justify-between min-h-0 text-white"
+      style={{ backgroundColor: sidebarTheme.sidebarBg }}
+    >
       <div className="flex flex-col flex-1 min-h-0">
-        {/* Minimalist Unit Header Matching Website Identity */}
-        <div className={`h-14 sm:h-16 flex-shrink-0 flex items-center justify-between px-4 gap-3 ${sidebarTheme.headerBg}`}>
-          <div className="flex items-center space-x-2.5 min-w-0">
-            <div className="bg-white p-1 rounded-xs shrink-0">
-              {schoolSlug === 'smp' ? (
-                <img
-                  src="/images/smp-logo.png"
-                  alt="Logo SMP IT Al-Afiyah"
-                  className="w-7 h-7 object-contain"
-                />
-              ) : schoolSlug === 'sd' ? (
-                <img
-                  src="/images/sd-logo.png"
-                  alt="Logo SDIT Al-Afiyah"
-                  className="w-7 h-7 object-contain"
-                />
-              ) : schoolSlug === 'tk' ? (
-                <img
-                  src="/images/tk-logo.png"
-                  alt="Logo TK IT Afiyah"
-                  className="w-7 h-7 object-contain"
-                />
-              ) : (
-                <img
-                  src="/images/ypib-logo.png"
-                  alt="Logo YPIB"
-                  className="w-7 h-7 object-contain"
-                />
-              )}
-            </div>
-
-            <div className="min-w-0">
-              <h2 className="text-xs sm:text-sm font-extrabold text-white uppercase tracking-wide truncate leading-tight">
-                {schoolSlug === 'tk'
-                  ? 'TK IT Afiyah'
-                  : schoolSlug === 'sd'
-                  ? 'SDIT Al-Afiyah'
-                  : schoolSlug === 'smp'
-                  ? 'SMP IT Al-Afiyah'
-                  : 'Yayasan Al-Afiyah'}
-              </h2>
-              <p className="text-[10px] text-white/80 font-semibold truncate">
-                ADMIN PANEL
-              </p>
-            </div>
-          </div>
-
+        {/* Centered Unit Brand Header (Matching Reference Video) */}
+        <div className="relative flex-shrink-0 pt-6 pb-5 px-5 text-center border-b border-white/10">
           {isMobileDrawer && (
             <button
               type="button"
               onClick={() => setIsMobileOpen(false)}
               aria-label="Tutup Navigasi"
-              className="p-1 text-white/80 hover:text-white rounded-xs cursor-pointer"
+              className="absolute top-3.5 right-3.5 p-1.5 text-white/80 hover:text-white hover:bg-white/10 rounded-lg cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
           )}
+
+          <div className="w-14 h-14 rounded-full bg-white p-2 shadow-md mx-auto flex items-center justify-center">
+            <img
+              src={unitLogoSrc}
+              alt={`Logo ${unitDisplayName}`}
+              className="w-full h-full object-contain"
+            />
+          </div>
+
+          <h2 className="mt-3 text-base font-extrabold text-white tracking-tight truncate">
+            {unitDisplayName}
+          </h2>
+          <p className={`text-[10px] font-bold uppercase tracking-[0.2em] mt-0.5 ${sidebarTheme.accentText}`}>
+            Panel Admin
+          </p>
         </div>
 
-        {/* Optional Superadmin Switcher (Shown cleanly only for Superadmin) */}
+        {/* Optional Superadmin Switcher */}
         {isFoundation && currentRole === 'SUPERADMIN' && (
-          <div className="flex-shrink-0 px-4 py-2.5 bg-slate-50/70 border-b border-slate-100">
+          <div className="flex-shrink-0 px-4 py-3 border-b border-white/10">
             <div className="relative">
               <select
                 value={schoolSlug}
@@ -382,31 +363,30 @@ export default function AdminSidebar({
                   if (isMobileDrawer) setIsMobileOpen(false);
                 }}
                 aria-label="Pilih Unit Sekolah"
-                className={`w-full text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 pr-7 appearance-none focus:outline-none ${sidebarTheme.selectFocus} cursor-pointer shadow-2xs`}
+                className="w-full text-xs font-semibold text-white bg-white/10 border border-white/20 rounded-xl px-3 py-2 pr-8 appearance-none focus:outline-none focus:bg-white/15 cursor-pointer"
               >
-                <option value="foundation">Yayasan Pusat</option>
-                <option value="tk">TK IT Afiyah</option>
-                <option value="sd">SDIT Al-Afiyah</option>
-                <option value="smp">SMP IT Al-Afiyah</option>
+                <option value="foundation" className="text-slate-900">Yayasan Pusat</option>
+                <option value="tk" className="text-slate-900">TK IT Afiyah</option>
+                <option value="sd" className="text-slate-900">SDIT Al-Afiyah</option>
+                <option value="smp" className="text-slate-900">SMP IT Al-Afiyah</option>
               </select>
-              <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-2.5 pointer-events-none" />
+              <ChevronDown className="w-3.5 h-3.5 text-white/75 absolute right-2.5 top-2.5 pointer-events-none" />
             </div>
           </div>
         )}
-        {/* Navigation Items (Scrollable Middle Section) */}
-        <nav className="p-3 space-y-0.5 flex-1 min-h-0 overflow-y-auto overscroll-contain">
+
+        {/* Navigation Items (Scrollable Middle Section — White Active Pill) */}
+        <nav className="p-3.5 space-y-1 flex-1 min-h-0 overflow-y-auto overscroll-contain">
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
               <React.Fragment key={item.name}>
-                {/* Section Divider Label (e.g. SIAKAD — Akademik) */}
                 {'sectionLabel' in item && item.sectionLabel && (
-                  <div className="pt-3 pb-1 px-4 flex items-center gap-2">
-                    <div className="flex-1 h-px bg-slate-100" />
-                    <span className="text-[9px] font-bold uppercase tracking-widest text-slate-400 whitespace-nowrap">
+                  <div className="pt-3.5 pb-1 px-3 flex items-center gap-2">
+                    <span className="text-[9.5px] font-bold uppercase tracking-[0.14em] text-white/45 whitespace-nowrap">
                       {item.sectionLabel}
                     </span>
-                    <div className="flex-1 h-px bg-slate-100" />
+                    <div className="flex-1 h-px bg-white/10" />
                   </div>
                 )}
                 <Link
@@ -415,27 +395,25 @@ export default function AdminSidebar({
                   onClick={() => {
                     if (isMobileDrawer) setIsMobileOpen(false);
                   }}
-                  className={`relative flex items-center justify-between px-3.5 py-2.5 rounded-xs text-xs transition-colors ${
+                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] transition-all ${
                     item.active
-                      ? `${sidebarTheme.activeText} ${sidebarTheme.activeBg}`
-                      : `text-slate-600 font-semibold ${sidebarTheme.hoverClass}`
+                      ? `bg-white shadow-sm ${sidebarTheme.activeText}`
+                      : 'text-white/85 font-medium hover:bg-white/10 hover:text-white'
                   }`}
                 >
-                  {item.active && (
-                    <span className={`absolute left-0 top-1 bottom-1 w-1 ${sidebarTheme.activeBar}`} />
-                  )}
-
-                  <div className="flex items-center space-x-2.5 truncate">
+                  <div className="flex items-center space-x-3 truncate">
                     <Icon
-                      className={`w-4 h-4 flex-shrink-0 transition-colors ${
-                        item.active ? sidebarTheme.activeIcon : 'text-slate-400'
+                      className={`w-4 h-4 flex-shrink-0 ${
+                        item.active ? sidebarTheme.activeIcon : 'text-white/75'
                       }`}
                     />
                     <span className="truncate">{item.name}</span>
                   </div>
 
                   {'badge' in item && item.badge && (
-                    <span className={`px-1.5 py-0.5 rounded-xs text-[10px] font-bold flex-shrink-0 ${sidebarTheme.badgeClass}`}>
+                    <span
+                      className={`px-1.5 py-0.5 rounded-md text-[10px] font-extrabold flex-shrink-0 ${sidebarTheme.badgeClass}`}
+                    >
                       {item.badge}
                     </span>
                   )}
@@ -446,38 +424,28 @@ export default function AdminSidebar({
         </nav>
       </div>
 
-      {/* Bottom Section: User Info / Logout & Copyright */}
-      <div className="flex-shrink-0 p-3.5 border-t border-slate-200 bg-slate-50/70 space-y-2">
-        <div className="flex items-center justify-between">
-          <div className="truncate pr-2">
-            <p className="text-xs font-extrabold text-slate-900 truncate">{userName}</p>
-            <p className="text-[10px] text-slate-500 uppercase font-semibold truncate">{currentRole}</p>
-          </div>
-          <button
-            onClick={handleLogout}
-            title="Keluar"
-            aria-label="Keluar"
-            className="p-2 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-xs transition-colors cursor-pointer flex-shrink-0"
-          >
-            <LogOut className="w-4 h-4" />
-          </button>
-        </div>
-        <p className="text-[10px] text-slate-400 font-semibold pt-1 border-t border-slate-200/80">
-          © {schoolSlug === 'smp' ? 'SMP IT' : 'SD IT'} Al-Afiyah x modula.studio
-        </p>
+      {/* Bottom Section: Clean Keluar / Logout */}
+      <div className="flex-shrink-0 p-3.5 border-t border-white/10">
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-white/85 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+        >
+          <LogOut className="w-4 h-4 flex-shrink-0" />
+          <span>Keluar / Logout</span>
+        </button>
       </div>
     </div>
   );
 
   return (
     <>
-      {/* 1. Desktop Fixed/Sticky Sidebar (Stays pinned on the left, full viewport height, never scrolls away!) */}
-      <aside className="hidden lg:flex w-64 bg-white border-r border-slate-100 flex-col justify-between flex-shrink-0 h-screen sticky top-0 self-start z-30 select-none shadow-2xs overflow-hidden">
+      {/* 1. Desktop Fixed/Sticky Sidebar */}
+      <aside className="hidden lg:flex w-64 flex-col justify-between flex-shrink-0 h-screen sticky top-0 self-start z-30 select-none overflow-hidden shadow-md">
         {renderSidebarContent(false)}
       </aside>
 
       {/* 2. Mobile & Tablet Slide-Out Drawer */}
-      {/* Dark Backdrop */}
       {isMobileOpen && (
         <div
           className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40 lg:hidden transition-opacity duration-300"
@@ -486,9 +454,8 @@ export default function AdminSidebar({
         />
       )}
 
-      {/* Drawer Content */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] bg-white shadow-2xl flex flex-col justify-between select-none lg:hidden transform transition-transform duration-300 ease-in-out overflow-hidden ${
+        className={`fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] shadow-2xl flex flex-col justify-between select-none lg:hidden transform transition-transform duration-300 ease-in-out overflow-hidden ${
           isMobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
         aria-label="Navigasi Menu Mobile"

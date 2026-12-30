@@ -5218,9 +5218,8 @@ export default function CMSEditorClient({
               <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-5">
                 <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
                   <div>
-                    <h4 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-amber-500" />
-                      <span>4 Pilar Pembinaan Karakter &amp; Kedisiplinan Remaja</span>
+                    <h4 className="text-sm font-extrabold text-slate-900">
+                      4 Pilar Pembinaan Karakter &amp; Kedisiplinan Remaja
                     </h4>
                     <p className="text-xs text-slate-500 mt-0.5">
                       Pilar pembinaan akidah, adab sebelum ilmu, kepemimpinan (leadership), dan kemandirian murid SMP IT.

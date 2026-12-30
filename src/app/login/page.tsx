@@ -3,7 +3,6 @@
 export const dynamic = 'force-dynamic';
 
 import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -11,6 +10,9 @@ import {
   Eye,
   EyeOff,
   AlertCircle,
+  User,
+  Lock,
+  ShieldCheck,
 } from 'lucide-react';
 import { extractSubdomain } from '@/lib/domain';
 import { applyPwaIdentityToDocument } from '@/components/shared/DynamicUnitThemeColorSync';
@@ -21,54 +23,54 @@ type UnitKey = 'yayasan' | 'sd' | 'smp' | 'tk';
 interface UnitTheme {
   key: UnitKey;
   name: string;
+  adminTitle: string;
+  subtitle: string;
   copyrightName: string;
   logo: string;
   primaryColor: string;
-  accentColor: string;
   homeUrl: string;
-  registerUrl: string;
 }
 
 const UNIT_THEMES: Record<UnitKey, UnitTheme> = {
   sd: {
     key: 'sd',
     name: 'SDIT Al-Afiyah',
+    adminTitle: 'SDIT Al-Afiyah Admin',
+    subtitle: 'Silakan masuk untuk mengelola SPMB, Mitra, & Konten Website',
     copyrightName: 'SDIT Al-Afiyah',
     logo: '/images/sd-logo.png',
-    primaryColor: '#00594f',
-    accentColor: '#e5a93b',
+    primaryColor: '#004D40',
     homeUrl: '/sd',
-    registerUrl: '/sd/spmb/daftar',
   },
   smp: {
     key: 'smp',
     name: 'SMP IT Al-Afiyah',
+    adminTitle: 'SMP IT Al-Afiyah Admin',
+    subtitle: 'Silakan masuk untuk mengelola SPMB, Mitra, & Konten Website',
     copyrightName: 'SMP IT Al-Afiyah',
     logo: '/images/smp-logo.png',
-    primaryColor: '#030164',
-    accentColor: '#ffd51e',
+    primaryColor: '#0B2D72',
     homeUrl: '/smp',
-    registerUrl: '/smp/spmb/daftar',
   },
   tk: {
     key: 'tk',
     name: 'TK IT Afiyah',
+    adminTitle: 'TK IT Afiyah Admin',
+    subtitle: 'Silakan masuk untuk mengelola SPMB & Konten Website',
     copyrightName: 'TK IT Afiyah',
     logo: '/images/tk-logo.png',
     primaryColor: '#0C4A6E',
-    accentColor: '#e5a93b',
     homeUrl: '/tk',
-    registerUrl: '/tk/spmb/daftar',
   },
   yayasan: {
     key: 'yayasan',
-    name: 'Yayasan Imam Bonjol',
+    name: 'Yayasan Pendidikan Imam Bonjol',
+    adminTitle: 'Yayasan Al-Afiyah Admin',
+    subtitle: 'Silakan masuk untuk mengelola Ekosistem Unit, SPMB, & Konten Website',
     copyrightName: 'Yayasan Pendidikan Imam Bonjol (YPIB) Majalengka',
     logo: '/images/ypib-logo.png',
-    primaryColor: '#00594f',
-    accentColor: '#e5a93b',
+    primaryColor: '#064E3B',
     homeUrl: '/',
-    registerUrl: '/ppdb/daftar',
   },
 };
 
@@ -102,7 +104,7 @@ export default function LoginPage() {
 
       if (sub) setIsSubdomainHost(true);
 
-      let resolved: UnitKey = 'sd';
+      let resolved: UnitKey = 'yayasan';
       if (paramUnit && ['sd', 'smp', 'tk', 'yayasan'].includes(paramUnit)) {
         resolved = paramUnit;
       } else if (sub && ['sd', 'smp', 'tk'].includes(sub)) {
@@ -112,18 +114,17 @@ export default function LoginPage() {
       }
 
       setActiveUnit(resolved);
-      applyPwaIdentityToDocument(resolved === 'yayasan' ? 'sd' : resolved, '/login');
+      applyPwaIdentityToDocument(resolved, '/login');
     }
   }, []);
 
-  const currentTheme = UNIT_THEMES[activeUnit] || UNIT_THEMES.sd;
+  const currentTheme = UNIT_THEMES[activeUnit] || UNIT_THEMES.yayasan;
   const effectiveHomeUrl = isSubdomainHost ? '/' : currentTheme.homeUrl;
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
-    document.title = `Login | ${currentTheme.name}`;
-    const pwaUnit = activeUnit === 'yayasan' ? 'sd' : activeUnit;
-    applyPwaIdentityToDocument(pwaUnit, '/login');
+    document.title = `Login | ${currentTheme.adminTitle}`;
+    applyPwaIdentityToDocument(activeUnit, '/login');
 
     try {
       localStorage.setItem('alafiyah_active_unit', activeUnit);
@@ -184,87 +185,60 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 flex flex-col justify-between py-6 sm:py-10 px-4 sm:px-6 font-sans antialiased text-slate-800">
-      {/* Top Back Link */}
-      <header className="max-w-sm mx-auto w-full flex items-center justify-between">
-        <Link
-          href={effectiveHomeUrl}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-950 bg-white py-1.5 px-3.5 rounded-full border border-slate-200 shadow-2xs transition-colors"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Beranda</span>
-        </Link>
-        <span className="text-xs font-semibold text-slate-600 bg-white py-1.5 px-3 rounded-full border border-slate-200 shadow-2xs">
-          {currentTheme.name}
-        </span>
-      </header>
-
-      {/* Login Card with Colored Top Half & Clean Copywriting */}
-      <main className="max-w-sm mx-auto w-full my-auto py-6">
-        <div className="rounded-[28px] overflow-hidden shadow-xl border border-slate-200/80 bg-white">
-          {/* Card Top Half in Identical Unit Color — Logos Directly Without Rigid White Box */}
+    <div className="min-h-screen bg-[#F3F5F8] flex flex-col justify-between py-10 px-4 sm:px-6 font-sans antialiased text-slate-800">
+      <div className="flex-1 flex flex-col items-center justify-center w-full max-w-[420px] mx-auto">
+        {/* Top Unit Logo Badge + Title + Subtitle (Clean Minimalist Executive Style) */}
+        <div className="text-center mb-7">
           <div
-            className="relative px-6 pt-8 pb-7 text-center text-white border-b-4 flex flex-col items-center space-y-3 overflow-hidden"
-            style={{
-              backgroundColor: currentTheme.primaryColor,
-              borderBottomColor: currentTheme.accentColor,
-            }}
+            className="w-16 h-16 rounded-full mx-auto flex items-center justify-center shadow-md"
+            style={{ backgroundColor: currentTheme.primaryColor }}
           >
-            <div className="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-white/10 blur-2xl pointer-events-none" />
-
-            <div className="relative z-10 flex items-center justify-center gap-3">
+            <div className="w-11 h-11 rounded-full bg-white p-1.5 flex items-center justify-center">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/ypib-logo.png"
-                alt="YPIB"
-                className="w-12 h-12 object-contain drop-shadow-md"
-              />
-              <Image
                 src={currentTheme.logo}
                 alt={currentTheme.name}
-                width={52}
-                height={52}
-                className="object-contain w-13 h-13 drop-shadow-md"
-                priority
+                className="w-full h-full object-contain"
               />
-            </div>
-
-            <div className="relative z-10">
-              <h1 className="text-lg sm:text-xl font-extrabold text-white tracking-tight">
-                {currentTheme.name}
-              </h1>
-              <p className="text-xs text-white/85 font-medium mt-0.5">
-                Login Portal
-              </p>
             </div>
           </div>
 
-          {/* Card Form Body */}
-          <div className="p-6 sm:p-7 space-y-4 bg-white">
-            {errorMsg && (
-              <div
-                className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700 flex items-center gap-2"
-                role="alert"
-              >
-                <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
-                <span>{errorMsg}</span>
-              </div>
-            )}
+          <h1 className="mt-4 text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            {currentTheme.adminTitle}
+          </h1>
+          <p className="mt-1.5 text-xs sm:text-[13px] text-slate-500 font-medium">
+            {currentTheme.subtitle}
+          </p>
+        </div>
 
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                handleLogin();
-              }}
-              className="space-y-4"
+        {/* Clean White Login Card */}
+        <div className="w-full bg-white rounded-2xl border border-slate-200/80 shadow-[0_8px_30px_rgba(15,23,42,0.06)] p-6 sm:p-8">
+          {errorMsg && (
+            <div
+              className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700 flex items-center gap-2"
+              role="alert"
             >
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-xs font-bold text-slate-700 mb-1.5"
-                >
-                  ID / Email
-                </label>
+              <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
+              <span>{errorMsg}</span>
+            </div>
+          )}
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleLogin();
+            }}
+            className="space-y-4"
+          >
+            <div>
+              <label
+                htmlFor="email"
+                className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-1.5"
+              >
+                ID / Username
+              </label>
+              <div className="relative">
+                <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="email"
                   type="text"
@@ -275,82 +249,86 @@ export default function LoginPage() {
                   spellCheck={false}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="ID atau Email"
-                  className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-slate-900 transition-colors"
+                  placeholder="Masukkan ID Admin atau Email"
+                  className="w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl bg-white border border-slate-300/90 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-800 transition-colors"
                 />
               </div>
-
-              <div>
-                <label
-                  htmlFor="password"
-                  className="block text-xs font-bold text-slate-700 mb-1.5"
-                >
-                  Kata Sandi
-                </label>
-                <div className="relative">
-                  <input
-                    id="password"
-                    type={showPassword ? 'text' : 'password'}
-                    required
-                    autoComplete="current-password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••"
-                    className="w-full pl-3.5 pr-10 py-2.5 text-sm rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-slate-900 transition-colors"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer"
-                    aria-label={showPassword ? 'Sembunyikan sandi' : 'Tampilkan sandi'}
-                  >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                disabled={isLoading || isRedirecting}
-                className="w-full py-3 px-4 rounded-xl text-white font-extrabold text-xs uppercase tracking-wider shadow-sm transition-opacity hover:opacity-95 disabled:opacity-70 flex items-center justify-center gap-2 cursor-pointer"
-                style={{ backgroundColor: currentTheme.primaryColor }}
-              >
-                {isLoading || isRedirecting ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin text-white" />
-                    <span>Memproses...</span>
-                  </>
-                ) : (
-                  <span>Masuk</span>
-                )}
-              </button>
-            </form>
-
-            <div className="pt-3 border-t border-slate-100 text-center">
-              <Link
-                href={currentTheme.registerUrl}
-                className="text-xs font-bold hover:underline"
-                style={{ color: currentTheme.primaryColor }}
-              >
-                Daftar SPMB Online →
-              </Link>
             </div>
+
+            <div>
+              <label
+                htmlFor="password"
+                className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-1.5"
+              >
+                Password
+              </label>
+              <div className="relative">
+                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  id="password"
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Masukkan Password"
+                  className="w-full pl-10 pr-10 py-2.5 text-sm rounded-xl bg-white border border-slate-300/90 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-800 transition-colors"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer"
+                  aria-label={showPassword ? 'Sembunyikan sandi' : 'Tampilkan sandi'}
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={isLoading || isRedirecting}
+              className="mt-2 w-full py-3 px-4 rounded-xl text-white font-bold text-sm shadow-sm transition-opacity hover:opacity-95 disabled:opacity-70 flex items-center justify-center gap-2 cursor-pointer"
+              style={{ backgroundColor: currentTheme.primaryColor }}
+            >
+              {isLoading || isRedirecting ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin text-white" />
+                  <span>Memproses...</span>
+                </>
+              ) : (
+                <>
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>Masuk Dashboard</span>
+                </>
+              )}
+            </button>
+          </form>
+
+          <div className="mt-6 pt-5 border-t border-slate-100 text-center">
+            <Link
+              href={effectiveHomeUrl}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Kembali ke Beranda Website</span>
+            </Link>
           </div>
         </div>
-      </main>
+      </div>
 
       {/* Clean Copyright Footer */}
-      <footer className="max-w-sm mx-auto w-full text-center space-y-1 text-[11px] text-slate-500">
-        <p className="font-semibold text-slate-700">
+      <footer className="max-w-sm mx-auto w-full pt-8 text-center space-y-1 text-[11px] text-slate-500">
+        <p className="font-semibold text-slate-600">
           © 2026 {currentTheme.copyrightName}
         </p>
-        <p className="text-slate-500">
+        <p className="text-slate-400">
           Designed &amp; Developed by{' '}
           <a
             href="https://modulasystems.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-bold text-slate-800 hover:underline"
+            className="font-bold text-slate-700 hover:underline"
           >
             modulasystems.com
           </a>

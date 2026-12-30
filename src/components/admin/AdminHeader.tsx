@@ -167,16 +167,9 @@ export default function AdminHeader({
   const currentTheme = UNIT_CONFIGS[activeSlug] || UNIT_CONFIGS.foundation;
 
   return (
-    <header
-      className={`sticky top-0 z-40 bg-white border-b-2 transition-all ${
-        activeSlug === 'smp' ? 'border-b-[#ffd51e]' : 'border-b-[#e5a93b]'
-      }`}
-    >
-      {/* Solid Minimalist Top Accent Bar */}
-      <div className={`h-1 w-full ${currentTheme.topAccent}`} />
-
-      {/* Main Header Row */}
-      <div className="h-14 sm:h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+    <header className="sticky top-0 z-40 bg-white border-b border-slate-200/80 transition-all">
+      {/* Main Header Row — Clean Executive White Bar */}
+      <div className="h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
         {/* Left: Mobile Hamburger Button + Title */}
         <div className="flex items-center space-x-2.5 min-w-0">
           <button
@@ -188,13 +181,13 @@ export default function AdminHeader({
             }}
             title="Buka Menu"
             aria-label="Buka Menu"
-            className="lg:hidden p-1.5 -ml-1 text-slate-700 hover:bg-slate-100 rounded-xs transition-colors flex-shrink-0 cursor-pointer"
+            className="lg:hidden p-1.5 -ml-1 text-slate-700 hover:bg-slate-100 rounded-lg transition-colors flex-shrink-0 cursor-pointer"
           >
             <Menu className="w-5 h-5" />
           </button>
 
           <div className="min-w-0">
-            <h1 className="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight truncate uppercase">
+            <h1 className="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight truncate">
               {title}
             </h1>
           </div>
@@ -204,7 +197,7 @@ export default function AdminHeader({
         {showUnitTabs && activeSlug === 'foundation' && (
           <nav
             aria-label="Pindah Unit Sekolah"
-            className="hidden xl:flex items-center p-1 bg-slate-100/90 rounded-2xl border border-slate-200/80 shadow-2xs space-x-1 flex-shrink-0"
+            className="hidden xl:flex items-center p-1 bg-[#F4F6F9] rounded-xl border border-slate-200/80 space-x-1 flex-shrink-0"
           >
             {UNIT_TABS_LIST.map((tab) => {
               const isActive = activeSlug === tab.slug;
@@ -215,7 +208,7 @@ export default function AdminHeader({
                   prefetch={true}
                   onMouseEnter={() => router.prefetch(tab.url)}
                   onTouchStart={() => router.prefetch(tab.url)}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all duration-200 ${
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all duration-200 ${
                     isActive ? tab.activeClass : tab.inactiveClass
                   }`}
                 >
@@ -226,56 +219,45 @@ export default function AdminHeader({
           </nav>
         )}
 
-        {/* Right: Search Bar + Notification Bell + Profile Avatar */}
-        <div className="flex items-center space-x-2.5 sm:space-x-3.5 flex-shrink-0">
-          
+        {/* Right: Rounded Search Pill + Profile Button */}
+        <div className="flex items-center space-x-3 flex-shrink-0">
           {/* Rounded Search Bar */}
-          <div className="relative hidden 2xl:block w-56">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-3 pointer-events-none" />
+          <div className="relative hidden md:block w-56 lg:w-64">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
-              placeholder="Cari data... (/)"
-              className={`w-full bg-slate-50 hover:bg-slate-100 focus:bg-white text-xs text-slate-800 placeholder-slate-400 rounded-full pl-9 pr-8 py-2 border border-slate-200 outline-none transition-all ${
-                activeSlug === 'smp'
-                  ? 'focus:border-[#030164] focus:ring-4 focus:ring-[#030164]/10'
-                  : activeSlug === 'tk'
-                  ? 'focus:border-[#0284c7] focus:ring-4 focus:ring-[#0284c7]/10'
-                  : 'focus:border-[#10B981] focus:ring-4 focus:ring-[#10B981]/10'
-              }`}
+              placeholder="Cari santri, mitra, atau menu..."
+              className="w-full bg-[#F4F6F9] hover:bg-slate-100 focus:bg-white text-xs text-slate-800 placeholder-slate-400 rounded-full pl-10 pr-4 py-2 border border-slate-200/80 outline-none focus:border-slate-400 transition-all"
             />
-            <kbd className="absolute right-2.5 top-2 text-[9px] font-mono text-slate-400 bg-white border border-slate-200 px-1 py-0.2 rounded shadow-2xs">
-              /
-            </kbd>
           </div>
 
-          {/* Notification Bell */}
-          <button
-            title="Notifikasi Masuk"
-            aria-label="Notifikasi Masuk"
-            className="relative p-2 sm:p-2.5 text-slate-500 hover:text-slate-800 bg-slate-50 hover:bg-slate-100 rounded-full border border-slate-200/80 transition-colors cursor-pointer"
-          >
-            <Bell className="w-4 h-4 text-slate-700" />
-            <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full ring-2 ring-white" />
-          </button>
-
-          {/* User Profile - Minimalist Initials Avatar & Clickable to Edit Name */}
+          {/* User Profile Pill */}
           <button
             type="button"
             onClick={() => {
               setTempName(currentName);
               setIsProfileModalOpen(true);
             }}
-            className="flex items-center space-x-2.5 pl-1 sm:pl-2 border-l border-slate-200 hover:bg-slate-50/80 p-1 rounded-xl transition-all text-left cursor-pointer group"
+            className="flex items-center space-x-2.5 hover:bg-slate-50 py-1 px-2 rounded-full transition-colors text-left cursor-pointer group"
             title="Klik untuk melihat atau mengedit nama akun Anda"
           >
-            {/* Minimalist Icon/Initials Badge - No Photos! */}
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-100 group-hover:bg-emerald-50 border border-slate-200/90 group-hover:border-emerald-300 flex items-center justify-center text-slate-700 group-hover:text-emerald-700 font-bold text-xs shadow-2xs flex-shrink-0 transition-colors">
+            <div
+              className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-xs shadow-xs flex-shrink-0"
+              style={{
+                backgroundColor:
+                  activeSlug === 'smp'
+                    ? '#0B2D72'
+                    : activeSlug === 'tk'
+                    ? '#0C4A6E'
+                    : '#004D40',
+              }}
+            >
               {initials}
             </div>
             <div className="hidden lg:block text-left">
-              <div className="text-xs font-bold text-slate-900 leading-tight group-hover:text-emerald-700 transition-colors flex items-center gap-1.5">
+              <div className="text-xs font-bold text-slate-800 leading-tight flex items-center gap-1.5">
                 <span>{currentName}</span>
-                <Pencil className="w-2.5 h-2.5 text-slate-400 group-hover:text-emerald-600 transition-colors" />
+                <Pencil className="w-2.5 h-2.5 text-slate-400 group-hover:text-slate-700 transition-colors" />
               </div>
               <div className="text-[10px] text-slate-400 font-medium">
                 {userRole}
