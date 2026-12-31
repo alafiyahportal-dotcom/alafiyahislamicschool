@@ -138,6 +138,7 @@ export default function BroadcastManagerClient({
 }: BroadcastManagerClientProps) {
   const [segment, setSegment] = useState<string>('ACCEPTED');
   const [schoolSlug, setSchoolSlug] = useState<string>(defaultSchoolSlug);
+  const isTk = defaultSchoolSlug === 'tk' || schoolSlug === 'tk';
   const [counts, setCounts] = useState<SegmentCounts>(initialCounts);
   const [recipients, setRecipients] = useState<RecipientItem[]>(initialRecipients);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
@@ -279,7 +280,9 @@ export default function BroadcastManagerClient({
             WhatsApp Broadcast Center
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-            Kirimkan notifikasi massal terarah kepada kelompok calon wali murid dan anggota Affiliate Al-Afiyah dalam 1-klik.
+            {isTk
+              ? 'Kirimkan notifikasi massal terarah kepada kelompok calon wali murid TK IT Afiyah dalam 1-klik.'
+              : 'Kirimkan notifikasi massal terarah kepada kelompok calon wali murid dan anggota Affiliate Al-Afiyah dalam 1-klik.'}
           </p>
         </div>
 
@@ -331,7 +334,7 @@ export default function BroadcastManagerClient({
       )}
 
       {/* Segment Selector & School Filter */}
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
+      <div className={`grid grid-cols-1 ${isTk ? 'md:grid-cols-4' : 'md:grid-cols-5'} gap-3`}>
         {/* Button Segment 1: Lolos Seleksi */}
         <button
           onClick={() => setSegment('ACCEPTED')}
@@ -416,26 +419,28 @@ export default function BroadcastManagerClient({
           <p className="text-[11px] text-slate-500 mt-0.5">Seluruh Pendaftar PPDB</p>
         </button>
 
-        {/* Button Segment 5: Affiliate Al-Afiyah */}
-        <button
-          onClick={() => setSegment('AFFILIATE_ACTIVE')}
-          className={`p-4 rounded-2xl border text-left transition-all ${
-            segment === 'AFFILIATE_ACTIVE'
-              ? 'bg-[#E8F3F1] border-[#2D7A70] ring-2 ring-[#2D7A70]/20 shadow-xs'
-              : 'bg-white border-slate-200 hover:border-slate-300'
-          }`}
-        >
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
-              Affiliate Al-Afiyah
-            </span>
-            <Share2 className="w-4 h-4 text-amber-500" />
-          </div>
-          <div className="text-2xl font-bold tracking-tight text-slate-900 tabular-nums">
-            {counts.AFFILIATE_ACTIVE}
-          </div>
-          <p className="text-[11px] text-slate-500 mt-0.5">Guru, Alumni &amp; Umum</p>
-        </button>
+        {/* Button Segment 5: Affiliate Al-Afiyah (hidden for TK IT Afiyah) */}
+        {!isTk && (
+          <button
+            onClick={() => setSegment('AFFILIATE_ACTIVE')}
+            className={`p-4 rounded-2xl border text-left transition-all ${
+              segment === 'AFFILIATE_ACTIVE'
+                ? 'bg-[#E8F3F1] border-[#2D7A70] ring-2 ring-[#2D7A70]/20 shadow-xs'
+                : 'bg-white border-slate-200 hover:border-slate-300'
+            }`}
+          >
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                Affiliate Al-Afiyah
+              </span>
+              <Share2 className="w-4 h-4 text-amber-500" />
+            </div>
+            <div className="text-2xl font-bold tracking-tight text-slate-900 tabular-nums">
+              {counts.AFFILIATE_ACTIVE}
+            </div>
+            <p className="text-[11px] text-slate-500 mt-0.5">Guru, Alumni &amp; Umum</p>
+          </button>
+        )}
       </div>
 
       {/* Main Workspace Grid (Editor Left, WhatsApp Live Preview Right) */}
@@ -487,7 +492,9 @@ export default function BroadcastManagerClient({
                 Pilih Template Pesan Siaran Cepat:
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {Object.entries(CANNED_TEMPLATES).map(([key, t]) => (
+                {Object.entries(CANNED_TEMPLATES)
+                  .filter(([key]) => !(isTk && key.startsWith('AFFILIATE')))
+                  .map(([key, t]) => (
                   <button
                     key={key}
                     onClick={() => handleSelectTemplate(key)}

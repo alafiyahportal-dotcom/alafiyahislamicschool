@@ -139,7 +139,7 @@ export default async function SchoolUnitAdminPage({
               totalStudents,
               totalRevenue,
               totalVerified,
-              totalAffiliates
+              totalAffiliates: schoolSlug === 'tk' ? 0 : totalAffiliates
             }}
             schools={schoolStat}
             initialApplicants={applicantRecords}

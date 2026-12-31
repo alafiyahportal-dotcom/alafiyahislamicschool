@@ -71,6 +71,7 @@ export default function FinanceConsoleClient({
   initialInvoices,
   initialPayouts
 }: FinanceConsoleClientProps) {
+  const isTk = schoolSlug === 'tk';
   const [activeTab, setActiveTab] = useState<'invoices' | 'payouts'>('invoices');
   const [invoices, setInvoices] = useState<InvoiceItem[]>(initialInvoices);
   const [payouts, setPayouts] = useState<PayoutItem[]>(initialPayouts);
@@ -94,7 +95,7 @@ export default function FinanceConsoleClient({
     .filter((p) => p.status === 'PENDING')
     .reduce((sum, p) => sum + p.commissionAmount, 0);
 
-  const netBalance = totalPaidRevenue - totalPendingPayouts;
+  const netBalance = isTk ? totalPaidRevenue : totalPaidRevenue - totalPendingPayouts;
 
   // Filter Invoices
   const filteredInvoices = invoices.filter((item) => {
@@ -299,7 +300,7 @@ export default function FinanceConsoleClient({
       )}
 
       {/* Top Financial Metric Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className={`grid grid-cols-1 sm:grid-cols-2 ${isTk ? 'lg:grid-cols-3' : 'lg:grid-cols-4'} gap-4`}>
         {/* Total Kas Masuk */}
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
           <div className="flex items-center justify-between">
@@ -332,21 +333,23 @@ export default function FinanceConsoleClient({
           </p>
         </div>
 
-        {/* Komisi Afiliasi Pending */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Pencairan Komisi Affiliate</span>
-            <div className="w-8 h-8 rounded-lg bg-purple-50 text-purple-700 flex items-center justify-center">
-              <Share2 className="w-4 h-4" />
+        {/* Komisi Afiliasi Pending (hidden for TK IT Afiyah) */}
+        {!isTk && (
+          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold text-slate-500">Pencairan Komisi Affiliate</span>
+              <div className="w-8 h-8 rounded-lg bg-purple-50 text-purple-700 flex items-center justify-center">
+                <Share2 className="w-4 h-4" />
+              </div>
             </div>
+            <p className="text-2xl font-bold tracking-tight text-slate-900 mt-2 tabular-nums">
+              Rp {totalPendingPayouts.toLocaleString('id-ID')}
+            </p>
+            <p className="text-[11px] text-purple-700 font-semibold mt-1">
+              {payouts.filter((p) => p.status === 'PENDING').length} Permohonan Pencairan
+            </p>
           </div>
-          <p className="text-2xl font-bold tracking-tight text-slate-900 mt-2 tabular-nums">
-            Rp {totalPendingPayouts.toLocaleString('id-ID')}
-          </p>
-          <p className="text-[11px] text-purple-700 font-semibold mt-1">
-            {payouts.filter((p) => p.status === 'PENDING').length} Permohonan Pencairan
-          </p>
-        </div>
+        )}
 
         {/* Saldo Bersih */}
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
@@ -360,7 +363,7 @@ export default function FinanceConsoleClient({
             Rp {netBalance.toLocaleString('id-ID')}
           </p>
           <p className="text-[11px] text-slate-500 font-medium mt-1">
-            Penerimaan formulir setelah komisi
+            {isTk ? 'Total penerimaan kas formulir' : 'Penerimaan formulir setelah komisi'}
           </p>
         </div>
       </div>
@@ -386,24 +389,26 @@ export default function FinanceConsoleClient({
           </span>
         </button>
 
-        <button
-          type="button"
-          onClick={() => {
-            setActiveTab('payouts');
-            setStatusFilter('ALL');
-          }}
-          className={`py-3 px-4 text-xs font-bold transition-colors border-b-2 flex items-center space-x-2 flex-shrink-0 whitespace-nowrap cursor-pointer ${
-            activeTab === 'payouts'
-              ? 'border-[#2D7A70] text-[#2D7A70]'
-              : 'border-transparent text-slate-500 hover:text-slate-800'
-          }`}
-        >
-          <Share2 className="w-4 h-4" />
-          <span>Pencairan Komisi Affiliate Al-Afiyah</span>
-          <span className="ml-1.5 px-2 py-0.5 rounded-full text-[10px] bg-purple-100 text-purple-700 font-bold">
-            {payouts.filter((p) => p.status === 'PENDING').length} Baru
-          </span>
-        </button>
+        {!isTk && (
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('payouts');
+              setStatusFilter('ALL');
+            }}
+            className={`py-3 px-4 text-xs font-bold transition-colors border-b-2 flex items-center space-x-2 flex-shrink-0 whitespace-nowrap cursor-pointer ${
+              activeTab === 'payouts'
+                ? 'border-[#2D7A70] text-[#2D7A70]'
+                : 'border-transparent text-slate-500 hover:text-slate-800'
+            }`}
+          >
+            <Share2 className="w-4 h-4" />
+            <span>Pencairan Komisi Affiliate Al-Afiyah</span>
+            <span className="ml-1.5 px-2 py-0.5 rounded-full text-[10px] bg-purple-100 text-purple-700 font-bold">
+              {payouts.filter((p) => p.status === 'PENDING').length} Baru
+            </span>
+          </button>
+        )}
       </div>
 
       {/* Main Table Container */}

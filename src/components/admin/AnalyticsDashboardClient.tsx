@@ -109,6 +109,7 @@ export default function AnalyticsDashboardClient({
   const [data] = useState<AnalyticsData>(initialData);
   const [selectedUnit, setSelectedUnit] = useState<string>(initialSelectedUnit);
   const [timeRange, setTimeRange] = useState<'ALL' | '30D' | '7D'>('ALL');
+  const isTk = selectedUnit === 'tk' || initialSelectedUnit === 'tk';
 
   const filteredUnits = useMemo(() => {
     if (selectedUnit === 'ALL') return data.unitComparison;
@@ -157,7 +158,9 @@ export default function AnalyticsDashboardClient({
             Analitik & Corong Konversi PPDB
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
-            Pantau pergerakan calon murid, efektivitas Affiliate Al-Afiyah, dan rekonsiliasi keterisian kuota terpadu.
+            {isTk
+              ? 'Pantau pergerakan calon murid TK IT Afiyah dan rekonsiliasi keterisian kuota terpadu.'
+              : 'Pantau pergerakan calon murid, efektivitas Affiliate Al-Afiyah, dan rekonsiliasi keterisian kuota terpadu.'}
           </p>
         </div>
 
@@ -234,8 +237,8 @@ export default function AnalyticsDashboardClient({
         </p>
       </div>
 
-      {/* 3. 4 Executive KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* 3. Executive KPI Cards */}
+      <div className={`grid grid-cols-1 sm:grid-cols-2 ${isTk ? 'lg:grid-cols-3' : 'lg:grid-cols-4'} gap-4`}>
         {/* Card 1: Total Applicants */}
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs flex flex-col justify-between">
           <div className="flex items-center justify-between">
@@ -304,28 +307,30 @@ export default function AnalyticsDashboardClient({
           </div>
         </div>
 
-        {/* Card 4: Affiliate Contribution */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs flex flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Affiliate Al-Afiyah</span>
-            <div className="w-8 h-8 rounded-xl bg-purple-50 flex items-center justify-center text-purple-700">
-              <Share2 className="w-4 h-4" />
+        {/* Card 4: Affiliate Contribution (hidden for TK IT Afiyah) */}
+        {!isTk && (
+          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs flex flex-col justify-between">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold text-slate-500">Affiliate Al-Afiyah</span>
+              <div className="w-8 h-8 rounded-xl bg-purple-50 flex items-center justify-center text-purple-700">
+                <Share2 className="w-4 h-4" />
+              </div>
+            </div>
+            <div className="mt-3">
+              <div className="flex items-baseline space-x-2">
+                <span className="text-3xl font-bold tracking-tight text-slate-900 tabular-nums">
+                  {data.sourceAttribution.affiliateCount}
+                </span>
+                <span className="text-xs font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md">
+                  {data.sourceAttribution.affiliatePercentage}% dari Total
+                </span>
+              </div>
+              <p className="text-[11px] text-slate-500 mt-2">
+                Didorong oleh {data.overview.totalAffiliates} Affiliate aktif.
+              </p>
             </div>
           </div>
-          <div className="mt-3">
-            <div className="flex items-baseline space-x-2">
-              <span className="text-3xl font-bold tracking-tight text-slate-900 tabular-nums">
-                {data.sourceAttribution.affiliateCount}
-              </span>
-              <span className="text-xs font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md">
-                {data.sourceAttribution.affiliatePercentage}% dari Total
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-500 mt-2">
-              Didorong oleh {data.overview.totalAffiliates} Affiliate aktif.
-            </p>
-          </div>
-        </div>
+        )}
       </div>
 
       {/* 4. 5-Stage Conversion Funnel Visualization */}
@@ -481,23 +486,25 @@ export default function AnalyticsDashboardClient({
             </div>
 
             <div className="mt-4 space-y-3">
-              {/* Affiliate Channel Bar */}
-              <div>
-                <div className="flex justify-between text-xs font-semibold mb-1">
-                  <span className="text-purple-700 font-bold flex items-center space-x-1">
-                    <span>🔗 Rujukan Affiliate Al-Afiyah (Guru & Alumni)</span>
-                  </span>
-                  <span className="text-slate-900">
-                    {data.sourceAttribution.affiliateCount} ({data.sourceAttribution.affiliatePercentage}%)
-                  </span>
+              {/* Affiliate Channel Bar (hidden for TK IT Afiyah) */}
+              {!isTk && (
+                <div>
+                  <div className="flex justify-between text-xs font-semibold mb-1">
+                    <span className="text-purple-700 font-bold flex items-center space-x-1">
+                      <span>🔗 Rujukan Affiliate Al-Afiyah (Guru & Alumni)</span>
+                    </span>
+                    <span className="text-slate-900">
+                      {data.sourceAttribution.affiliateCount} ({data.sourceAttribution.affiliatePercentage}%)
+                    </span>
+                  </div>
+                  <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                    <div
+                      className="bg-purple-600 h-2.5 rounded-full transition-all duration-500"
+                      style={{ width: `${data.sourceAttribution.affiliatePercentage}%` }}
+                    />
+                  </div>
                 </div>
-                <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
-                  <div
-                    className="bg-purple-600 h-2.5 rounded-full transition-all duration-500"
-                    style={{ width: `${data.sourceAttribution.affiliatePercentage}%` }}
-                  />
-                </div>
-              </div>
+              )}
 
               {/* Organic Direct Channel Bar */}
               <div>
@@ -506,51 +513,53 @@ export default function AnalyticsDashboardClient({
                     <span>🌐 Pendaftaran Langsung (Organik & Sosmed)</span>
                   </span>
                   <span className="text-slate-900">
-                    {data.sourceAttribution.directCount} ({data.sourceAttribution.directPercentage}%)
+                    {data.sourceAttribution.directCount} ({isTk ? (data.sourceAttribution.directCount > 0 ? 100 : 0) : data.sourceAttribution.directPercentage}%)
                   </span>
                 </div>
                 <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
                   <div
                     className="bg-[#2D7A70] h-2.5 rounded-full transition-all duration-500"
-                    style={{ width: `${data.sourceAttribution.directPercentage}%` }}
+                    style={{ width: `${isTk ? (data.sourceAttribution.directCount > 0 ? 100 : 0) : data.sourceAttribution.directPercentage}%` }}
                   />
                 </div>
               </div>
             </div>
 
-            {/* Top Affiliates List */}
-            <div className="mt-5">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2">
-                Top 3 Affiliate Berkinerja Tinggi
-              </span>
-              <div className="space-y-2">
-                {data.sourceAttribution.topAffiliates.length > 0 ? (
-                  data.sourceAttribution.topAffiliates.slice(0, 3).map((aff, i) => (
-                    <div
-                      key={aff.id}
-                      className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between text-xs"
-                    >
-                      <div className="flex items-center space-x-2">
-                        <span className="w-5 h-5 rounded-full bg-purple-100 text-purple-700 font-bold text-[10px] flex items-center justify-center">
-                          {i + 1}
-                        </span>
-                        <div>
-                          <span className="font-bold text-slate-900">{aff.name}</span>
-                          <span className="text-slate-400 text-[10px] ml-1.5 font-mono">
-                            ({aff.referralCode})
+            {/* Top Affiliates List (hidden for TK IT Afiyah) */}
+            {!isTk && (
+              <div className="mt-5">
+                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2">
+                  Top 3 Affiliate Berkinerja Tinggi
+                </span>
+                <div className="space-y-2">
+                  {data.sourceAttribution.topAffiliates.length > 0 ? (
+                    data.sourceAttribution.topAffiliates.slice(0, 3).map((aff, i) => (
+                      <div
+                        key={aff.id}
+                        className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between text-xs"
+                      >
+                        <div className="flex items-center space-x-2">
+                          <span className="w-5 h-5 rounded-full bg-purple-100 text-purple-700 font-bold text-[10px] flex items-center justify-center">
+                            {i + 1}
                           </span>
+                          <div>
+                            <span className="font-bold text-slate-900">{aff.name}</span>
+                            <span className="text-slate-400 text-[10px] ml-1.5 font-mono">
+                              ({aff.referralCode})
+                            </span>
+                          </div>
                         </div>
+                        <span className="font-semibold text-purple-700">
+                          {aff.referredCount} Murid
+                        </span>
                       </div>
-                      <span className="font-semibold text-purple-700">
-                        {aff.referredCount} Murid
-                      </span>
-                    </div>
-                  ))
-                ) : (
-                  <p className="text-xs text-slate-400 italic">Belum ada rujukan affiliate tercatat.</p>
-                )}
+                    ))
+                  ) : (
+                    <p className="text-xs text-slate-400 italic">Belum ada rujukan affiliate tercatat.</p>
+                  )}
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
 

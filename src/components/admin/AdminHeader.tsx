@@ -226,7 +226,11 @@ export default function AdminHeader({
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
-              placeholder="Cari santri, mitra, atau menu..."
+              placeholder={
+                activeSlug === 'tk'
+                  ? 'Cari ananda, berita, atau menu...'
+                  : 'Cari santri, mitra, atau menu...'
+              }
               className="w-full bg-[#F4F6F9] hover:bg-slate-100 focus:bg-white text-xs text-slate-800 placeholder-slate-400 rounded-full pl-10 pr-4 py-2 border border-slate-200/80 outline-none focus:border-slate-400 transition-all"
             />
           </div>
