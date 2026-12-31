@@ -13,9 +13,34 @@ import {
 } from '@/lib/tk-data';
 
 export const metadata: Metadata = {
-  title: 'Informasi & Biaya SPMB | TK IT Afiyah Majalengka',
+  title: 'Informasi & Biaya SPMB 2027/2028 | TK IT Afiyah Majalengka',
   description:
-    'Sistem Penerimaan Murid Baru (SPMB) TK IT Afiyah Majalengka Januari s.d. Juni 2027: syarat pendaftaran, rincian biaya awal masuk Putra & Putri, dan brosur resmi.',
+    'Sistem Penerimaan Murid Baru (SPMB) TK IT Afiyah Majalengka Tahun Ajaran 2027/2028 (Januari–Juni 2027): syarat pendaftaran, rincian biaya awal masuk Putra & Putri, dan brosur resmi.',
+  openGraph: {
+    title: 'SPMB 2027/2028 TK IT Afiyah Majalengka | Pendaftaran Dibuka',
+    description:
+      'Rahmah • Yaqin • Bertumbuh. Pendaftaran Januari–Juni 2027 untuk usia 4–6 tahun. Full Day School, Kelas Ber-AC, Qurani & STEAM. Terakreditasi BAN-PDM.',
+    url: 'https://tkit.alafiyah.id/spmb',
+    siteName: 'TK IT Afiyah Majalengka',
+    locale: 'id_ID',
+    type: 'website',
+    images: [
+      {
+        url: 'https://tkit.alafiyah.id/images/og-tk-spmb-flyer-2027.jpg',
+        width: 1200,
+        height: 630,
+        type: 'image/jpeg',
+        alt: 'Flyer SPMB 2027/2028 TK IT Afiyah Majalengka',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'SPMB 2027/2028 TK IT Afiyah Majalengka',
+    description:
+      'Pendaftaran Januari–Juni 2027. Full Day School, Kelas Ber-AC, Qurani & STEAM.',
+    images: ['https://tkit.alafiyah.id/images/og-tk-spmb-flyer-2027.jpg'],
+  },
 };
 
 export default function TkSpmbPage() {

@@ -12,11 +12,11 @@ export const FOUNDATION_OG_IMAGE = {
 };
 
 export const TK_OG_IMAGE = {
-  url: 'https://tkit.alafiyah.id/images/og-tk-1200x630.jpg',
+  url: 'https://tkit.alafiyah.id/images/og-tk-spmb-flyer-2027.jpg',
   width: 1200,
   height: 630,
   type: 'image/jpeg',
-  alt: 'TK IT Afiyah Majalengka — Rahmah • Yaqin • Bertumbuh',
+  alt: 'SPMB 2027/2028 TK IT Afiyah Majalengka — Rahmah • Yaqin • Bertumbuh',
 };
 
 export const SD_OG_IMAGE = {
